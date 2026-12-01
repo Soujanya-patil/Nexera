@@ -78,7 +78,7 @@ const GLIDE_MS = 1400; // auto-play: knob from one stop to the next
 const HOLD_MS = 2600; // auto-play: time at a stop (≈ 4 s per stop with the glide)
 const COUNT_MS = 1200; // the first figure counting up to 128
 
-/** One scene (ScenePicture: AVIF → WebP → JPG) filling its layer. */
+/** One scene (ScenePicture: AVIF → WebP) filling its layer. */
 function Scene({ s, first, active, imgRef }) {
   return (
     <ScenePicture
@@ -105,7 +105,7 @@ function Scene({ s, first, active, imgRef }) {
  * pre-rendered page (and no JavaScript) shows the Residential stop, with all three Explore links in
  * the markup.
  */
-export default function ScaleHeader({ title, aside = null }) {
+export default function ScaleHeader({ title, lead, aside = null }) {
   const [active, setActive] = useState(0);
   const [loadOthers, setLoadOthers] = useState(false);
   const root = useRef(null);
@@ -366,6 +366,14 @@ export default function ScaleHeader({ title, aside = null }) {
         </div>
       </div>
 
+      {/* The lead: right after the h1 in the source. Phones (up to 768 px) show it under the photo, slider and
+          button (CSS order only), so the headline stays clear of the contact bar on the first screen. */}
+      {lead && (
+        <div className="relative z-10 w-full container-site max-[769px]:order-1">
+          <p className="max-w-[35rem] pb-8 text-small text-paper/85 min-[769px]:py-4 lg:pb-0">{lead}</p>
+        </div>
+      )}
+
       {/* The scenes: behind everything on desktop, on top of the text on phones. */}
       <div ref={sceneBox} className="sh-scenes relative aspect-[5/4] overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
         {/* The layers stack among themselves (the newest stop on top); the shade and ring stay above. */}
@@ -487,7 +495,7 @@ export default function ScaleHeader({ title, aside = null }) {
       </div>
 
       {/* Bottom line. */}
-      <div aria-hidden="true" className="relative z-10 container-site">
+      <div aria-hidden="true" className="relative z-10 container-site max-[769px]:order-1">
         <div className="flex justify-between border-t border-white/15 py-3.5 eyebrow tracking-[0.16em] text-accent">
           <span>
             0{active + 1} / {s.short}

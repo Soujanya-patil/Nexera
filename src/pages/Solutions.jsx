@@ -1,16 +1,18 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { ArrowUnderline, PartnerStrip } from "../components/solutions/Interactive";
+import { ArrowLink, ArrowUnderline, PartnerStrip } from "../components/solutions/Interactive";
 import ScaleHeader from "../components/solutions/ScaleHeader";
-import { SOLUTION_PAGES } from "../data/solutions";
+import { CardGrid, FaqList, Section } from "../components/solutions/SolutionBlocks";
+import { getProduct, productLabel } from "../data/products";
+import { HUB_FAQ, HUB_LEAD, HUB_SEGMENTS, SOLUTION_PAGES } from "../data/solutions";
 import { useScrollReveal } from "../lib/scrollReveal";
 import { useRouteTransition } from "../lib/viewTransition";
 import { usePanels } from "../lib/panels";
 
-// The cards' photos: each exported at 600 / 900 / 1200 px or its full width as AVIF, WebP and JPG
+// The cards' photos: each exported at 600 / 900 / 1200 px or its full width as AVIF and WebP
 // (src/assets/solutions-cards), all 3:4 portraits.
-const cardFiles = import.meta.glob("../assets/solutions-cards/*.{avif,webp,jpg}", { eager: true, query: "?url", import: "default" });
+const cardFiles = import.meta.glob("../assets/solutions-cards/*.{avif,webp}", { eager: true, query: "?url", import: "default" });
 function cardImage(name) {
   const set = (ext) =>
     Object.entries(cardFiles)
@@ -18,10 +20,10 @@ function cardImage(name) {
       .filter(([m]) => m && m[1] === name && m[3] === ext)
       .map(([m, url]) => ({ w: Number(m[2]), url }))
       .sort((a, b) => a.w - b.w);
-  const jpg = set("jpg");
-  const top = jpg[jpg.length - 1];
+  const webp = set("webp");
+  const top = webp[webp.length - 1];
   const srcSet = (list) => list.map((v) => `${v.url} ${v.w}w`).join(", ");
-  return { avif: srcSet(set("avif")), webp: srcSet(set("webp")), jpg: srcSet(jpg), src: top.url, width: top.w, height: Math.round((top.w * 4) / 3) };
+  return { avif: srcSet(set("avif")), webp: srcSet(webp), src: top.url, width: top.w, height: Math.round((top.w * 4) / 3) };
 }
 
 // The Solutions hub: one card per segment, each opening its own page. The card ids are the old
@@ -81,10 +83,9 @@ function SegmentCard({ s }) {
       <div data-vt-img className="absolute inset-0 overflow-hidden">
         <picture>
           <source type="image/avif" srcSet={img.avif} sizes={sizes} />
-          <source type="image/webp" srcSet={img.webp} sizes={sizes} />
           <img
             src={img.src}
-            srcSet={img.jpg}
+            srcSet={img.webp}
             sizes={sizes}
             width={img.width}
             height={img.height}
@@ -127,6 +128,7 @@ export default function Solutions() {
       {/* The scale slider header: the page's h1 in its top line, with the BESS primer link beside it. */}
       <ScaleHeader
         title="Storage built for how you'll actually use it"
+        lead={HUB_LEAD}
         aside={
           <Link to="/blog/what-is-bess" className="group/new hit-area inline-flex items-center gap-1.5 text-small font-semibold text-accent underline-offset-4 hover:underline focus-visible:underline">
             New to battery storage? Read: What Is a BESS?
@@ -146,6 +148,37 @@ export default function Solutions() {
         </ul>
         <PartnerStrip partners={["tcl", "hithium"]} className="container-site mt-14" />
       </section>
+
+      {/* Each segment in short, with its page and its systems (data/solutions.js names the source of every line). */}
+      <Section id="systems" tone="ice" title="Choose the Battery System That Fits Your Site">
+        <CardGrid columns={3}>
+          {HUB_SEGMENTS.map((s) => (
+            <article key={s.id} className="flex h-full flex-col rounded-card border border-line bg-white p-6 md:p-7">
+              <h3 className="text-h4 font-semibold text-ink">{s.title}</h3>
+              <p className="mt-2 text-small text-copy">{s.text}</p>
+              <ul aria-label={`${s.title}: systems`} className="mt-5 divide-y divide-line border-y border-line">
+                {s.products.map((id) => (
+                  <li key={id}>
+                    <Link
+                      to={`/products/${id}`}
+                      className="flex min-h-11 items-center py-2 text-small font-semibold text-ink underline-offset-4 hover:text-link hover:underline focus-visible:text-link focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                      {productLabel(getProduct(id))}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-4">
+                <ArrowLink to={SOLUTION_PAGES[s.id].path} className="min-h-11">
+                  {s.cta}
+                </ArrowLink>
+              </div>
+            </article>
+          ))}
+        </CardGrid>
+      </Section>
+
+      <FaqList id="faq" tone="paper" title="BESS Solutions — Frequently Asked Questions" items={HUB_FAQ} />
     </div>
   );
 }

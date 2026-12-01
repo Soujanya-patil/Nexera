@@ -23,7 +23,7 @@
  * one <h1> (scripts/seo-pages.mjs), so a page that stops rendering its heading fails the build.
  */
 import { PRODUCTS, partnerOf, productLabel, applicationLabel } from "../data/products";
-import { SOLUTION_PAGES, UTILITY_FAQ, CI_FAQ, RESIDENTIAL_FAQ } from "../data/solutions";
+import { SOLUTION_PAGES, HUB_FAQ, UTILITY_FAQ, CI_FAQ, RESIDENTIAL_FAQ } from "../data/solutions";
 import { SERVICE_TRAINING_FAQ } from "../data/serviceTraining";
 import { partnerFaq } from "../data/partners";
 import { ARTICLES, DRAFT_ARTICLES, REVIEW_ARTICLES } from "../data/articleMeta";
@@ -98,8 +98,10 @@ const PAGES = [
   },
   {
     path: "/solutions",
+    modified: "2026-12-01",
     h1: "Storage built for how you'll actually use it",
     label: "Solutions",
+    faq: HUB_FAQ,
     title: "Energy Storage Solutions: Home, C&I & Utility | NEXERA",
     description:
       "Energy storage solutions for Indian homes, C&I sites and utility-scale projects: TCL and Hithium battery storage systems supplied by NEXERA.",
