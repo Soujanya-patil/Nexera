@@ -17,6 +17,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # www -> the bare host, https, in one hop (first, so nothing else rewrites before it).
+  RewriteCond %{HTTP_HOST} ^www\.nexerapower\.com$ [NC]
+  RewriteRule ^(.*)$ https://nexerapower.com/$1 [R=301,L,NE]
   # The Our Brands page became the product catalogue (the app also redirects in the browser).
   RewriteRule ^brands/?$ /products [R=301,L]
   # /partners has no page of its own (only /partners/hithium, /partners/tcl …): to the catalogue.
@@ -70,6 +73,15 @@ ErrorDocument 404 /404.html
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ $1.html [L]
 </IfModule>
+
+# --- HTTPS only ----------------------------------------------------------------------------------
+# HSTS: browsers that have visited over HTTPS use HTTPS for the next year. This host only: no
+# includeSubDomains, no preload.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+# /llms.txt is UTF-8 (it has characters such as the infinity sign).
+AddCharset utf-8 .txt
 
 # --- Video -------------------------------------------------------------------------------------
 # Correct type, never compressed (compression breaks byte ranges), and byte ranges advertised so

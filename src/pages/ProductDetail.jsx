@@ -34,6 +34,7 @@ import { ARTICLES } from "../data/articleMeta";
 import { docHref } from "../lib/contactLinks";
 import { datasheetHref } from "../data/datasheets";
 import PillLink from "../components/PillLink";
+import LinkedText from "../components/LinkedText";
 import AnimatedTabs from "@/components/smoothui/animated-tabs";
 import MagneticButton from "../components/ui/MagneticButton";
 import AnimatedText from "../components/ui/AnimatedText";
@@ -247,7 +248,7 @@ function ProductView({ product }) {
               {/* The summary; where to get it is the intro line under the h1, or (a product kept off the
                   catalogue) the partner pages' own line (data/partners.js). */}
               <p data-a="desc" className="mt-6 max-w-lg text-body text-paper/80">
-                {product.summary}
+                <LinkedText text={product.summary} links={pg?.links} dark />
                 {!pg && ` ${PARTNER_LINE}`}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -419,7 +420,9 @@ function ProductView({ product }) {
                   {pg.audience.map((a) => (
                     <li data-sr key={a} className="flex gap-3">
                       <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-label" strokeWidth={2.4} />
-                      {a}
+                      <span>
+                        <LinkedText text={a} links={pg.links} />
+                      </span>
                     </li>
                   ))}
                 </ul>

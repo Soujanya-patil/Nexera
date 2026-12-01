@@ -5,6 +5,7 @@ import { KineticEyebrow, KineticHeading } from "./Kinetic";
 import { ArrowLink, SEGMENT_OFFSET, Spotlight, useTilt } from "./Interactive";
 import MagneticButton from "../ui/MagneticButton";
 import PillLink from "../PillLink";
+import LinkedText from "../LinkedText";
 import ScenePicture from "../ScenePicture";
 import CountUp from "../CountUp";
 import { depth, usePointerDepth } from "../../lib/pointerDepth";
@@ -62,7 +63,7 @@ const HERO_OVERLAY = {
  * fractional device-pixel ratios (125 % / 150 % display scaling) the GPU-composited photo used to leak
  * a 1-device-pixel bright line at that edge, past the painted overlay.
  */
-export function SolutionHero({ segment, crumb, eyebrow, line1, line2, subheading, body = [], tagline, cta, image, overlay = "strong" }) {
+export function SolutionHero({ segment, crumb, eyebrow, line1, line2, subheading, body = [], bodyLinks, tagline, cta, image, overlay = "strong" }) {
   const root = useRef(null);
   const parallax = useRef(null);
   const accent = useRef(null);
@@ -191,7 +192,7 @@ export function SolutionHero({ segment, crumb, eyebrow, line1, line2, subheading
             </p>
             {body.map((p) => (
               <p data-a="desc" key={p} className="mt-4 max-w-xl text-body text-paper/90">
-                {p}
+                <LinkedText text={p} links={bodyLinks} dark />
               </p>
             ))}
             {tagline && (
@@ -283,11 +284,13 @@ export function BenefitStrip({ items }) {
  * A section with the site's standard heading: eyebrow (rule + settle), kinetic h2 with an optional
  * marker on one key phrase (`mark`), intro paragraph(s).
  *
+ * `introLinks`: words of the intro to show as links (LinkedText).
+ *
  * `push`: a light section that follows a dark one slides up over it — a 24 px rounded top edge, a soft
  * shadow and a short 24 px overlap; on desktop (motion allowed) it rises 40 px into place as it
  * enters. Dark (`night`) sections get the cursor spotlight.
  */
-export function Section({ id, tone = "paper", eyebrow, title, mark, intro, push = false, children, className = "" }) {
+export function Section({ id, tone = "paper", eyebrow, title, mark, intro, introLinks, push = false, children, className = "" }) {
   const dark = tone === "night";
   const intros = intro ? [].concat(intro) : [];
   const ref = useRef(null);
@@ -321,7 +324,7 @@ export function Section({ id, tone = "paper", eyebrow, title, mark, intro, push 
           </KineticHeading>
           {intros.map((p) => (
             <p key={p} className={`mt-heading max-w-measure text-body ${dark ? "text-paper/75" : "text-copy"}`}>
-              {p}
+              <LinkedText text={p} links={introLinks} dark={dark} />
             </p>
           ))}
         </div>
@@ -331,7 +334,7 @@ export function Section({ id, tone = "paper", eyebrow, title, mark, intro, push 
   );
 }
 
-/** Icon-circle items (the product page's "Why this system" pattern): icon, h3 (or `level`), text. */
+/** Icon-circle items (the product page's "Why this system" pattern): icon, h3 (or `level`), text (and its `links`). */
 export function FeatureGrid({ items, columns = 3, dark = false, level = 3, className = "mt-12" }) {
   const Heading = `h${level}`;
   const list = useRef(null);
@@ -339,7 +342,7 @@ export function FeatureGrid({ items, columns = 3, dark = false, level = 3, class
   const cols = columns === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
     <ul ref={list} data-sr-state={reveal} className={`grid gap-x-8 gap-y-10 ${cols} ${className}`}>
-      {items.map(({ icon: Icon, title, text }) => (
+      {items.map(({ icon: Icon, title, text, links }) => (
         <li data-sr key={title} className="group/hl">
           {Icon && (
             <span
@@ -351,7 +354,9 @@ export function FeatureGrid({ items, columns = 3, dark = false, level = 3, class
             </span>
           )}
           <Heading className={`${Icon ? "mt-4" : ""} font-semibold ${dark ? "text-white" : "text-ink"}`}>{title}</Heading>
-          <p className={`mt-1.5 text-small ${dark ? "text-paper/70" : "text-copy"}`}>{text}</p>
+          <p className={`mt-1.5 text-small ${dark ? "text-paper/70" : "text-copy"}`}>
+            <LinkedText text={text} links={links} dark={dark} />
+          </p>
         </li>
       ))}
     </ul>
@@ -455,7 +460,9 @@ function Timeline({ items, cols, variant, surface = "bg-paper", className }) {
             {variant === "card" ? (
               <div className="flex-1 rounded-card border border-line bg-white p-6">
                 <h3 className="font-semibold text-ink">{title}</h3>
-                <p className="mt-1.5 text-small text-copy">{it.text}</p>
+                <p className="mt-1.5 text-small text-copy">
+                  <LinkedText text={it.text} links={it.links} />
+                </p>
               </div>
             ) : (
               <span className="rounded-full border border-line bg-white px-4 py-2 text-small font-semibold text-ink">{title}</span>
@@ -870,7 +877,7 @@ export function FaqList({ id, title, items, tone = "ice", guide }) {
                 </span>
               </summary>
               <p className="px-5 pb-5 text-small text-copy sm:px-6">
-                <AnswerText text={a} links={links} />
+                <LinkedText text={a} links={links} />
               </p>
             </details>
           ))}
@@ -892,30 +899,6 @@ export function FaqList({ id, title, items, tone = "ice", guide }) {
       </div>
     </section>
   );
-}
-
-const ANSWER_LINK = "font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2";
-
-/** An answer with the first appearance of each link's words as that link (internal `to` or a plain `href`). */
-function AnswerText({ text, links = [] }) {
-  let parts = [text];
-  links.forEach((l, n) => {
-    const at = parts.findIndex((p) => typeof p === "string" && p.includes(l.text));
-    if (at < 0) return;
-    const p = parts[at];
-    const i = p.indexOf(l.text);
-    const link = l.to ? (
-      <Link key={n} to={l.to} className={ANSWER_LINK}>
-        {l.text}
-      </Link>
-    ) : (
-      <a key={n} href={l.href} className={ANSWER_LINK}>
-        {l.text}
-      </a>
-    );
-    parts = [...parts.slice(0, at), p.slice(0, i), link, p.slice(i + l.text.length), ...parts.slice(at + 1)];
-  });
-  return parts;
 }
 
 /**

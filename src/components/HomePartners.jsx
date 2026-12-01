@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import AnimatedText from "./ui/AnimatedText";
 import { useEntrance } from "../lib/entrance";
 import { APPLICATIONS, LISTED_PRODUCTS, applicationLabel } from "../data/products";
-// Lossless WebP copies of the partner PNGs (same pixels; the About page and the catalogue still use the PNGs).
+// Lossless WebP (the same files as the About page and the catalogue).
 import tclLogo from "../assets/partners/tcl-logo.webp?no-inline"; // ?no-inline: a file, not base64 in the page (it is under Vite's 4 KB inline limit)
 import hithiumLogo from "../assets/partners/hithium-logo.webp?no-inline";
 import { DUR, EASE } from "../lib/tokens";

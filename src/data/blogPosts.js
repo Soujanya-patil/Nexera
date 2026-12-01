@@ -134,7 +134,8 @@ export const POST_CONTENT = {
             "ul": [
               [
                 {
-                  "b": "Residential (home battery storage):"
+                  "b": "Residential (home battery storage):",
+                  "to": "/products/tcl-blueark-x1"
                 },
                 " a few kWh to about 20 kWh, paired with rooftop solar for evening use and backup."
               ],
@@ -189,19 +190,22 @@ export const POST_CONTENT = {
               ],
               [
                 {
-                  "b": "Peak shaving:"
+                  "b": "Peak shaving:",
+                  "to": "/blog/peak-shaving-demand-charges-bess"
                 },
                 " use stored energy when your demand is highest to reduce demand-related charges."
               ],
               [
                 {
-                  "b": "Time-of-day (ToD) tariff savings:"
+                  "b": "Time-of-day (ToD) tariff savings:",
+                  "to": "/blog/tod-tariff-karnataka-battery-storage"
                 },
                 " charge when power is cheaper and discharge in peak-rate hours."
               ],
               [
                 {
-                  "b": "Solar plus storage for zero-export or export-limited sites:"
+                  "b": "Solar plus storage for zero-export or export-limited sites:",
+                  "to": "/blog/solar-plus-storage-zero-export-epc-guide"
                 },
                 " store surplus instead of curtailing the solar array."
               ],
@@ -379,7 +383,13 @@ export const POST_CONTENT = {
       },
       {
         "q": "How long does a BESS last?",
-        "a": "It depends on chemistry, how often it cycles, temperature and operating mode. Datasheets state cycle life, for example 8000 cycles to 70% state of health for the TCL BlueArk W10, and the warranty sets what the manufacturer will stand behind."
+        "a": "It depends on chemistry, how often it cycles, temperature and operating mode. Datasheets state cycle life, for example 8000 cycles to 70% state of health for the TCL BlueArk W10, and the warranty sets what the manufacturer will stand behind.",
+        "links": [
+          {
+            "text": "TCL BlueArk W10",
+            "to": "/products/tcl-blueark-w10"
+          }
+        ]
       },
       {
         "q": "How much does a BESS cost in India?",
@@ -586,7 +596,14 @@ export const POST_CONTENT = {
         "h2": "Why storage matters for homes",
         "blocks": [
           {
-            "p": "A home battery lets a rooftop solar system serve the evening load and keeps lights and essential appliances on during outages. As ToD tariffs spread to more consumer categories, evening-shifted solar becomes more valuable."
+            "p": [
+              "A ",
+              {
+                "a": "home battery",
+                "to": "/products/tcl-blueark-x1"
+              },
+              " lets a rooftop solar system serve the evening load and keeps lights and essential appliances on during outages. As ToD tariffs spread to more consumer categories, evening-shifted solar becomes more valuable."
+            ]
           }
         ]
       },
@@ -632,7 +649,12 @@ export const POST_CONTENT = {
         "blocks": [
           {
             "p": [
-              "Nexera Powertech supplies TCL and Hithium battery storage across India, from home systems to utility-scale blocks, with design, commissioning and service support. ",
+              "Nexera Powertech supplies ",
+              {
+                "a": "TCL and Hithium battery storage",
+                "to": "/blog/tcl-blueark-hithium-bess-solutions-india"
+              },
+              " across India, from home systems to utility-scale blocks, with design, commissioning and service support. ",
               {
                 "a": "Talk to our BESS team",
                 "to": "/contact"
@@ -680,7 +702,13 @@ export const POST_CONTENT = {
       },
       {
         "q": "Can I add a battery to my existing solar plant?",
-        "a": "Usually yes. The method depends on whether the system is AC-coupled or DC-coupled. Read DC-coupled vs AC-coupled vs hybrid BESS."
+        "a": "Usually yes. The method depends on whether the system is AC-coupled or DC-coupled. Read DC-coupled vs AC-coupled vs hybrid BESS.",
+        "links": [
+          {
+            "text": "DC-coupled vs AC-coupled vs hybrid BESS",
+            "to": "/blog/dc-coupled-vs-ac-coupled-vs-hybrid-bess"
+          }
+        ]
       }
     ],
     "related": [
@@ -1098,13 +1126,15 @@ export const POST_CONTENT = {
               ],
               [
                 {
-                  "b": "ToD arbitrage"
+                  "b": "ToD arbitrage",
+                  "to": "/blog/tod-tariff-karnataka-battery-storage"
                 },
                 " to move energy from low-tariff to peak-tariff hours"
               ],
               [
                 {
-                  "b": "Solar shifting or zero-export"
+                  "b": "Solar shifting or zero-export",
+                  "to": "/blog/solar-plus-storage-zero-export-epc-guide"
                 },
                 " to store surplus solar"
               ],
@@ -1222,7 +1252,12 @@ export const POST_CONTENT = {
                 {
                   "b": "Duration (C-rate):"
                 },
-                " a 0.5P system such as the W10 delivers its full power for about two hours; a 0.25P system such as the Hithium ∞Power 6.25 MWh in its 4-hour configuration takes about four hours."
+                " a 0.5P system such as the W10 delivers its full power for about two hours; a 0.25P system such as the ",
+                {
+                  "a": "Hithium ∞Power 6.25 MWh",
+                  "to": "/products/hithium-power-625"
+                },
+                " in its 4-hour configuration takes about four hours."
               ]
             ]
           }
@@ -1242,7 +1277,14 @@ export const POST_CONTENT = {
             ]
           },
           {
-            "p": "A single 125 kW / 261 kWh cabinet is therefore roughly right for the first years. If the plant must still deliver the full 240 kWh when the battery has aged to 70% state of health, the nameplate would need to be about 266 ÷ 0.70 ≈ 380 kWh. Designers handle this by oversizing, by accepting slightly shorter coverage later, or by planning to add capacity. The right choice is a commercial decision, not only a technical one. These numbers are illustrative; your design must use your own data and the manufacturer's datasheet."
+            "p": [
+              "A single 125 kW / 261 kWh cabinet is therefore roughly right for the first years. If the plant must still deliver the full 240 kWh when the battery has aged to 70% state of health, the nameplate would need to be about 266 ÷ 0.70 ≈ 380 kWh. Designers handle this by oversizing, by accepting slightly shorter coverage later, or by planning to add capacity. The right choice is a commercial decision, not only a technical one. These numbers are illustrative; your design must use your own data and the ",
+              {
+                "a": "manufacturer's datasheet",
+                "to": "/resources"
+              },
+              "."
+            ]
           }
         ]
       },
@@ -1257,7 +1299,12 @@ export const POST_CONTENT = {
                 "a": "DC-coupled vs AC-coupled vs hybrid BESS",
                 "to": "/blog/dc-coupled-vs-ac-coupled-vs-hybrid-bess"
               },
-              "), then select the cabinet or container, the PCS rating in kVA, the cooling method and the fire protection. Check power factor needs, because a PCS has a limited reactive-power window. For instance, TCL's X5 operates between 0.8 lagging and 0.8 leading, so loads at lower power factor need correction first."
+              "), then select the cabinet or container, the PCS rating in kVA, ",
+              {
+                "a": "the cooling method and the fire protection",
+                "to": "/blog/inside-a-bess-bms-pcs-ems-cooling-fire-safety"
+              },
+              ". Check power factor needs, because a PCS has a limited reactive-power window. For instance, TCL's X5 operates between 0.8 lagging and 0.8 leading, so loads at lower power factor need correction first."
             ]
           }
         ]
@@ -1503,7 +1550,12 @@ export const POST_CONTENT = {
               {
                 "b": "Energy Management System"
               },
-              " is the software that decides when to charge, when to discharge and how fast. It runs modes such as peak shaving, ToD shifting, solar self-use, zero export and backup. Good EMS data also enables remote diagnostics through protocols such as Modbus TCP and MQTT."
+              " is the software that decides when to charge, when to discharge and how fast. It runs modes such as ",
+              {
+                "a": "peak shaving",
+                "to": "/blog/peak-shaving-demand-charges-bess"
+              },
+              ", ToD shifting, solar self-use, zero export and backup. Good EMS data also enables remote diagnostics through protocols such as Modbus TCP and MQTT."
             ]
           }
         ]
@@ -1943,8 +1995,21 @@ export const POST_CONTENT = {
             "ul": [
               "Energy (kWh) and power (kW) rating",
               "Brand, cooling type and warranty terms",
-              "Hybrid vs AC-coupled architecture and PCS selection",
-              "Site works: plinth, cabling, earthing, fire safety clearances, approvals",
+              [
+                {
+                  "a": "Hybrid vs AC-coupled architecture",
+                  "to": "/blog/dc-coupled-vs-ac-coupled-vs-hybrid-bess"
+                },
+                " and PCS selection"
+              ],
+              [
+                "Site works: plinth, cabling, earthing, ",
+                {
+                  "a": "fire safety clearances",
+                  "to": "/blog/inside-a-bess-bms-pcs-ems-cooling-fire-safety"
+                },
+                ", approvals"
+              ],
               "Freight, GST, commissioning and service terms"
             ]
           },
@@ -2988,7 +3053,13 @@ export const POST_CONTENT = {
       },
       {
         "q": "Which brands does Nexera offer for EPC projects?",
-        "a": "Nexera supplies TCL and Hithium battery storage, from C&I cabinets to utility-scale blocks."
+        "a": "Nexera supplies TCL and Hithium battery storage, from C&I cabinets to utility-scale blocks.",
+        "links": [
+          {
+            "text": "TCL and Hithium battery storage",
+            "to": "/blog/tcl-blueark-hithium-bess-solutions-india"
+          }
+        ]
       },
       {
         "q": "Do I need approvals for adding storage?",
@@ -3108,7 +3179,14 @@ export const POST_CONTENT = {
         "h2": "TCL BlueArk X5: the all-in-one hybrid",
         "blocks": [
           {
-            "p": "The X5 is built for EPC companies that want fewer boxes on site. One cabinet combines a 50 kW power conversion system, a 100 kWh LiFePO4 battery and a PV inverter for up to 100 kWp with six MPPTs. The datasheet lists on/off-grid switching within 20 ms, black start without grid or sun, a generator input up to 138 kW, and operating temperature from −30 to 50 °C with derating from 45 °C. It uses a transformer-less design, with battery protection at IP55 and inverter protection at IP66."
+            "p": [
+              "The X5 is built for EPC companies that want fewer boxes on site. One cabinet combines a 50 kW power conversion system, a 100 kWh LiFePO4 battery and a PV inverter for up to 100 kWp with six MPPTs. The ",
+              {
+                "a": "datasheet",
+                "to": "/resources"
+              },
+              " lists on/off-grid switching within 20 ms, black start without grid or sun, a generator input up to 138 kW, and operating temperature from −30 to 50 °C with derating from 45 °C. It uses a transformer-less design, with battery protection at IP55 and inverter protection at IP66."
+            ]
           },
           {
             "p": "TCL has confirmed specific behaviours on Indian grid conditions, such as phase-loss and neutral-loss disconnection, and gives site requirements for neutral-earth voltage and earthing. Nexera uses these in its project checks."
@@ -3123,7 +3201,8 @@ export const POST_CONTENT = {
             "p": [
               "The W10 is an outdoor C&I cabinet with 125 kVA rated power (138 kVA maximum), 400 V three-phase output, 314 Ah LFP cells in a 1P260S configuration and intelligent liquid cooling. Cabinets can be paralleled from 261 kWh up to about 6.3 MWh. With its own AC output it fits ",
               {
-                "b": "AC-coupled"
+                "b": "AC-coupled",
+                "to": "/blog/dc-coupled-vs-ac-coupled-vs-hybrid-bess"
               },
               " retrofit projects as well as grid-charged ToD and demand-charge applications."
             ]

@@ -120,7 +120,7 @@ const PAGES = [
     h1: "Commercial & Industrial Energy Solutions Power Your Business. Smarter.",
     title: "C&I Battery Energy Storage in India | Nexera Powertech",
     description:
-      "Cut peak-hour power costs and diesel use with commercial and industrial battery storage from TCL and Hithium. Sizing and commissioning included.",
+      "Cut peak-hour power costs and generator use with commercial and industrial battery storage from TCL and Hithium. Sizing and commissioning included.",
     crumbs: [["Solutions", "/solutions"], [SOLUTION_PAGES.ci.label, SOLUTION_PAGES.ci.path]],
     faq: CI_FAQ,
   },
@@ -341,10 +341,9 @@ function productPage(p) {
     // candidate only: the build keeps it if it is a JPG/PNG at least OG_IMAGE_MIN_WIDTH wide. A product
     // without a photo (`imageFallback`: its `image` is the partner's logo) shares the default image.
     ogImage: p.shareImage ?? (p.imageFallback ? DEFAULT_OG_IMAGE : p.image),
-    // Structured data (Product): only what the catalogue states. The brand is the partner that makes
-    // it — never NEXERA — and there are no offers, prices, ratings or specs; no image without a photo.
-    // `model` (where the catalogue has one) is also the sku; `category` is the catalogue's type.
-    product: { name: label, description: p.summary, image: p.imageFallback ? null : p.image, brand, model: p.model, category: p.type },
+    // Marks a product page (its breadcrumb, its full name in /llms.txt). No Product structured data since
+    // 2026-12-01: Google's product results need an offer, review or rating, and the site shows none.
+    product: { name: label },
   };
 }
 

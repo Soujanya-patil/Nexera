@@ -40,7 +40,10 @@ export const BECOME_PARTNER_FAQ = [
     // commissioning alongside you as part of onboarding"; Service & Training: the Kalaburagi centre (2027).
     q: "What training do you provide?",
     a: "Installer training and certification as part of onboarding, with our engineers working your first sizing and commissioning alongside you. From 2027, technicians will also train on live TCL and Hithium hardware at our Kalaburagi Technician Training Centre: installation and commissioning practice, electrical safety, and fault diagnosis and troubleshooting.",
-    links: [{ text: "Kalaburagi Technician Training Centre", to: "/service-training#training" }],
+    links: [
+      { text: "your first sizing and commissioning", to: "/blog/how-bess-is-designed-and-sized" },
+      { text: "Kalaburagi Technician Training Centre", to: "/service-training#training" },
+    ],
   },
 ];
 

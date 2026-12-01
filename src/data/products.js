@@ -23,8 +23,9 @@
  * the comparison-table values, and `hotspots` enables the interactive view — only add hotspots whose
  * component names AND locations are confirmed by a partner reference.
  */
-import tclLogo from "../assets/partners/tcl-logo.png";
-import hithiumLogo from "../assets/partners/hithium-logo.png";
+// Lossless WebP (the same pixels as the former PNGs); ?no-inline: a file, not base64 (under Vite's 4 KB limit).
+import tclLogo from "../assets/partners/tcl-logo.webp?no-inline";
+import hithiumLogo from "../assets/partners/hithium-logo.webp?no-inline";
 import imgX1 from "../assets/catalogue/tcl-blueark-x1.webp";
 import imgX5 from "../assets/catalogue/tcl-blueark-x5.webp";
 import imgW10 from "../assets/catalogue/tcl-blueark-w10.webp";

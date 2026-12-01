@@ -82,7 +82,11 @@ export default function HomeWhyNow() {
           <p data-e="copy" className="mt-heading max-w-measure text-body text-paper/90">
             Solar only produces by day, but electricity costs most in the evening peak and outages do not wait for
             sunshine. A BESS shifts power to when you need it, keeps sites running when the grid fails, and helps the
-            grid absorb more renewable energy. New to the topic? Read{" "}
+            grid{" "}
+            <Link to="/blog/why-india-needs-battery-energy-storage" className="font-semibold text-accent underline underline-offset-4 hover:text-white focus-visible:text-white">
+              absorb more renewable energy
+            </Link>
+            . New to the topic? Read{" "}
             <Link to="/blog/what-is-bess" className="font-semibold text-accent underline underline-offset-4 hover:text-white focus-visible:text-white">
               What is a BESS?
             </Link>

@@ -359,7 +359,7 @@ function Figure({ f }) {
 }
 
 /**
- * A Rich value: a string, or strings with { b } (bold), { a, to } (site link) and { a, href } (a link
+ * A Rich value: a string, or strings with { b } (bold; with `to`, the bold words are the link), { a, to } (site link) and { a, href } (a link
  * to another website: its source, in a new tab) pieces. A link to an article that isn't published (a
  * draft, or one in review: data/articles.js) is its plain text.
  */
@@ -378,7 +378,13 @@ function Rich({ r, plainBold = false }) {
     ) : x.b ? (
       // `plainBold`: a long bold sentence (the answer-first paragraph) without the bold-lead highlight.
       <strong key={i} className={plainBold ? "font-semibold text-ink" : "article-lead font-semibold text-ink"}>
-        {x.b}
+        {x.to && !isHiddenArticle(x.to) ? (
+          <Link to={x.to} className="article-link text-accent">
+            {x.b}
+          </Link>
+        ) : (
+          x.b
+        )}
       </strong>
     ) : (
       <Link key={i} to={x.to} className="article-link font-semibold text-accent">

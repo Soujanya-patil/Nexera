@@ -48,6 +48,7 @@ const trackSpotlight = (e) => {
   e.currentTarget.style.setProperty("--cy", `${Math.round(e.clientY - r.top)}px`);
 };
 import AnimatedText from "./ui/AnimatedText";
+import LinkedText from "./LinkedText";
 import ParallaxMedia from "./ui/ParallaxMedia";
 import { DUR, EASE, STAGGER } from "../lib/tokens";
 
@@ -97,6 +98,10 @@ const cards = [
     heading: "C&I Battery Energy Storage (TCL, Hithium)",
     // Figures as in data/products.js: TCL BlueArk X5 100 kWh, "to 500 kW / 1 MWh" in parallel.
     text: "Peak shaving, solar self-consumption and backup for factories, campuses and commercial sites. Systems range from the 100 kWh TCL BlueArk X5 solar-plus-storage cabinet, which scales to 1 MWh, to larger Hithium cabinets.",
+    links: [
+      { text: "Peak shaving, solar self-consumption and backup", to: "/blog/commercial-industrial-bess-india-guide" },
+      { text: "TCL BlueArk X5", to: "/products/tcl-blueark-x5" },
+    ],
     cta: "Explore C&I storage",
     img: "ci",
     position: "70% 50%",
@@ -117,6 +122,7 @@ const cards = [
     page: SOLUTION_PAGES.utility.path,
     heading: "Utility-Scale BESS (Hithium)",
     text: "Containerised DC blocks for grid-connected projects, including the ∞Power 6.25 MWh system.",
+    links: [{ text: "∞Power 6.25 MWh system", to: "/products/hithium-power-625" }],
     cta: "Explore utility-scale BESS",
     img: "utility",
     position: "100% 50%",
@@ -229,7 +235,10 @@ export default function HomeSolutions() {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 id={`solution-${c.id}`} className="text-h4 font-semibold text-ink">{c.heading}</h3>
-                <p className="mt-2 text-small text-copy">{c.text}</p>
+                {/* Links in the text sit above the card's stretched link. */}
+                <p className="mt-2 text-small text-copy">
+                  <LinkedText text={c.text} links={c.links} raised />
+                </p>
                 {/* Product preview (space always reserved, so hovering never shifts the layout) */}
                 <p className="mt-auto flex translate-y-1 items-center gap-2 pt-5 text-micro text-copy transition-[translate] duration-base ease-standard group-hover:translate-y-0 group-focus-visible:translate-y-0 group-focus-within:translate-y-0 ">
                   <span className="h-1.5 w-1.5 rounded-full bg-label" aria-hidden="true" />

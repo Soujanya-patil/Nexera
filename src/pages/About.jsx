@@ -21,12 +21,13 @@ import {
 } from "lucide-react";
 import Crumbs from "../components/Crumbs";
 import SceneImg from "../components/SceneImg";
+import LinkedText from "../components/LinkedText";
 import MagneticButton from "../components/ui/MagneticButton";
 import { ArrowLink, ArrowUnderline } from "../components/solutions/Interactive";
 import { ADDRESS, BRANCH_ADDRESS, EMAIL, PHONE, phoneHref } from "../data/business";
 import { DIRECTIONS_HREF } from "../data/locations";
-import tclLogo from "../assets/partners/tcl-logo.png";
-import hithiumLogo from "../assets/partners/hithium-logo.png";
+import tclLogo from "../assets/partners/tcl-logo.webp?no-inline";
+import hithiumLogo from "../assets/partners/hithium-logo.webp?no-inline";
 import { useIntro } from "../lib/intro";
 import { useScrollReveal } from "../lib/scrollReveal";
 import { DUR, RISE, STAGGER } from "../lib/tokens";
@@ -69,6 +70,7 @@ const SUPPORT = [
     icon: DraftingCompass,
     title: "System design and sizing",
     text: "Load analysis, right-sized configurations, and a project single-line diagram, including earthing and neutral layout.",
+    links: [{ text: "Load analysis, right-sized configurations", to: "/blog/how-bess-is-designed-and-sized" }],
   },
   {
     icon: Cpu,
@@ -301,7 +303,7 @@ export default function About() {
           {/* The connector through the step numbers on desktop (a pseudo-element: the list holds only the
               six steps), from the first number's centre to the last's. */}
           <ol className="relative mt-12 grid lg:grid-cols-6 lg:gap-6 lg:before:absolute lg:before:left-[calc(100%/12)] lg:before:right-[calc(100%/12)] lg:before:top-[1.375rem] lg:before:h-px lg:before:bg-line lg:before:content-['']">
-            {SUPPORT.map(({ icon: Icon, title, text }, i) => (
+            {SUPPORT.map(({ icon: Icon, title, text, links }, i) => (
               <li data-sr key={title} className="relative flex gap-5 pb-10 last:pb-0 lg:block lg:pb-0 lg:text-center">
                 {i < SUPPORT.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[1.375rem] top-11 w-px bg-line lg:hidden" />}
                 <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-small font-semibold tabular-nums text-white ring-8 ring-white lg:mx-auto">
@@ -310,7 +312,9 @@ export default function About() {
                 <div className="min-w-0 pt-2 lg:pt-5">
                   <Icon aria-hidden="true" className="hidden h-5 w-5 text-muted lg:mx-auto lg:mb-3 lg:block" strokeWidth={1.7} />
                   <h3 className="text-h4 font-semibold text-ink">{title}</h3>
-                  <p className="mt-2 text-small text-copy">{text}</p>
+                  <p className="mt-2 text-small text-copy">
+                    <LinkedText text={text} links={links} />
+                  </p>
                 </div>
               </li>
             ))}

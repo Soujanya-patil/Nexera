@@ -11,7 +11,8 @@ import { docHref } from "../../lib/contactLinks";
  * "Request Datasheet" — for a system whose PDF is on the site (`datasheet`), the contact page, which
  * downloads it once the form is sent (/contact?datasheet=<id>, data/datasheets.js); otherwise
  * "Request Datasheet" / "Request Brochure" on the homepage form with the request filled in (docHref).
- * Both count as a datasheet_request (lib/analytics; `data-doc` names the document). The link covers the whole card; it
+ * Both count as a datasheet_request (lib/analytics; `data-doc` names the document). The link covers the whole card
+ * (the product's name above it links to the product's page); it
  * is a real <a href>, so it works without JavaScript. Hover: the card lifts, its border firms, the
  * product rises a little over a soft light, the arrow slides. The cards arrive in turn (data-rv).
  *
@@ -74,7 +75,16 @@ function SheetCard({ product, kind }) {
           <p className="eyebrow text-muted">{partner.name}</p>
           <span className="rounded-full border border-line bg-ice px-2.5 py-1 eyebrow text-label">{kind}</span>
         </div>
-        <h3 className="mt-2 text-h4 font-semibold text-ink">{product.name}</h3>
+        <h3 className="mt-2 text-h4 font-semibold text-ink">
+          {PRODUCTS.includes(product) && product.listed !== false ? (
+            // Above the card's stretched request link.
+            <Link to={`/products/${product.id}`} aria-label={name} className="relative z-10 underline-offset-4 hover:text-link hover:underline focus-visible:text-link focus-visible:underline">
+              {product.name}
+            </Link>
+          ) : (
+            product.name
+          )}
+        </h3>
         {product.cardSpecs.length > 0 && (
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-small font-semibold text-accent">
             {product.cardSpecs.map((s, i) => (

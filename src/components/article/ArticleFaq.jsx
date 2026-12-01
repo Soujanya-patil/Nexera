@@ -1,10 +1,12 @@
 import { toggleDetails } from "../../lib/accordion";
+import LinkedText from "../LinkedText";
 
 /**
  * The article's FAQ: one card per question (a native <details>, so it works without JavaScript; every
  * answer stays in the page, word for word the FAQPage data). Opening and closing animate the height
  * smoothly, the "+" turns into a "×", and the open card gets a soft green glow. The questions rise in
  * one after another as the section arrives (the page's reveal, data-rv). The first starts open.
+ * An item's `links` only turn words of its answer into links.
  */
 export default function ArticleFaq({ id, title, items, tone = "ice" }) {
   return (
@@ -20,7 +22,7 @@ export default function ArticleFaq({ id, title, items, tone = "ice" }) {
           </h2>
         </div>
         <div className="mt-10 max-w-3xl space-y-3">
-          {items.map(({ q, a }, i) => (
+          {items.map(({ q, a, links }, i) => (
             <details key={q} data-rv="text" className="article-faq group/faq rounded-card border border-line bg-white" open={i === 0 || undefined}>
               <summary
                 onClick={toggleDetails}
@@ -32,7 +34,9 @@ export default function ArticleFaq({ id, title, items, tone = "ice" }) {
                   <span />
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-body text-copy sm:px-6">{a}</p>
+              <p className="px-5 pb-5 text-body text-copy sm:px-6">
+                <LinkedText text={a} links={links} />
+              </p>
             </details>
           ))}
         </div>

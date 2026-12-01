@@ -127,7 +127,14 @@ export default function HowItWorks() {
       <section className="bg-white">
         <div data-sr className="container-site py-14 text-center">
           <p className="mx-auto mb-6 max-w-measure text-body text-copy">
-            See what NEXERA provides when you{" "}
+            See{" "}
+            <Link
+              to="/about"
+              className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              what NEXERA provides
+            </Link>{" "}
+            when you{" "}
             <Link
               to="/become-a-partner"
               className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2"

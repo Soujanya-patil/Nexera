@@ -46,7 +46,7 @@ function PartnerPage({ page }) {
     <div>
       <PartnerHero id={id} name={name} contact={contact} />
 
-      <Section id="about" eyebrow="Technology partner" title={`About ${name}`} intro={about.copy}>
+      <Section id="about" eyebrow="Technology partner" title={`About ${name}`} intro={about.copy} introLinks={about.links}>
         <Stats items={about.stats} className={`mt-8 max-w-4xl ${about.stats.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`} />
       </Section>
 

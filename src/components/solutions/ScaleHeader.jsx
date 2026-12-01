@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PillLink from "../PillLink";
+import LinkedText from "../LinkedText";
 import { SOLUTION_PAGES } from "../../data/solutions";
 import ScenePicture from "../ScenePicture";
 import { afterFirstPaint } from "../../lib/motion";
@@ -33,6 +34,7 @@ const STOPS = [
     desc: "Energy storage designed to support business continuity and smarter energy use.",
     kwh: 261,
     line: "per cabinet, scalable to 6.3 MWh · TCL BlueArk W10",
+    links: [{ text: "TCL BlueArk W10", to: "/products/tcl-blueark-w10" }],
     pills: ["TCL", "Hithium"],
     cta: "Explore C&I",
     to: SOLUTION_PAGES.ci.path,
@@ -416,7 +418,7 @@ export default function ScaleHeader({ title, aside = null }) {
             <div className="grid">
               {STOPS.map((st, i) => (
                 <p key={st.id} className="sh-panel col-start-1 row-start-1 max-w-[15rem] text-[0.8125rem] leading-snug text-muted" {...panel(i)}>
-                  {st.line}
+                  <LinkedText text={st.line} links={st.links} />
                 </p>
               ))}
             </div>

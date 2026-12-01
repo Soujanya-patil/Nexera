@@ -84,7 +84,11 @@ export default function SellTable() {
           </table>
         </div>
         <p data-sr className="mt-4 text-micro text-copy">
-          Specifications from the manufacturers&rsquo; datasheets; the full specifications are on each product page.
+          Specifications from the{" "}
+          <Link to="/resources" className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2">
+            manufacturers&rsquo; datasheets
+          </Link>
+          ; the full specifications are on each product page.
         </p>
       </div>
     </section>

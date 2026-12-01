@@ -132,9 +132,8 @@ const resolved = ROUTES.map((r) => ({ ...r, ogImage: ogFor(r) }));
 // --- Structured data: one JSON-LD @graph per page, only here (never rendered at runtime) --------
 // Organization on every page; WebSite on the homepage; BreadcrumbList on every other route
 // (Home > Page, named like the page titles; or the route's own `crumbs`, e.g. Home > Solutions >
-// Utility-Scale, Home > Products > partner > product); Product on product pages, from the catalogue
-// only — brand is the partner, never NEXERA; model as sku where the catalogue has one; no offers,
-// prices or ratings; FAQPage where a route has an FAQ.
+// Utility-Scale, Home > Products > partner > product); FAQPage where a route has an FAQ. No Product data
+// (removed 2026-12-01): Google's product results need an offer, review or rating, and the site shows none.
 const ORG_ID = `${SITE_URL}/#organization`;
 const organization = {
   "@type": "Organization",
@@ -244,21 +243,6 @@ function graphFor(r) {
       about: { "@id": ORG_ID },
     });
   }
-  if (r.product) {
-    nodes.push({
-      "@type": "Product",
-      "@id": `${r.canonical}#product`,
-      name: r.product.name,
-      description: r.product.description,
-      ...(r.product.image ? { image: SITE_URL + r.product.image } : {}), // none for a product without a photo
-      url: r.canonical,
-      ...(r.product.model ? { sku: r.product.model, model: r.product.model } : {}),
-      category: r.product.category,
-      brand: { "@type": "Brand", name: r.product.brand },
-      // The partner designs and manufactures every system (NEXERA is the authorised distributor).
-      manufacturer: { "@type": "Organization", name: r.product.brand },
-    });
-  }
   // An article (data/articles.js): written and published by the Organization.
   if (r.article) {
     nodes.push({
@@ -348,6 +332,51 @@ fs.writeFileSync(
     .map((u) => `  <url><loc>${u}</loc><lastmod>${lastmod}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`
 );
+
+// /llms.txt: a short plain summary of the business with links to the main pages, for AI assistants (the
+// llmstxt.org shape). Every link and line comes from the route table (the page's own name and meta
+// description), so only published, indexable pages are listed and it can't go stale. No prices, no
+// warranty years.
+const listed = (paths) =>
+  paths
+    .map((p) => ROUTES.find((r) => r.path === p && !r.noindex))
+    .filter(Boolean)
+    .map((r) => `- [${r.path === "/" ? "Home" : r.product?.name ?? pageName(r)}](${r.canonical}): ${r.description}`)
+    .join("\n");
+const under = (prefix) => ROUTES.filter((r) => r.path.startsWith(prefix)).map((r) => r.path);
+const contactLines = [
+  ORGANIZATION.telephone && `Phone: ${ORGANIZATION.telephone.replace(/-/g, " ")}`,
+  ORGANIZATION.email && `Email: ${ORGANIZATION.email}`,
+  `Head office: ${ORGANIZATION.address.street}, ${ORGANIZATION.address.locality}, ${ORGANIZATION.address.region} ${ORGANIZATION.address.postalCode}, India`,
+].filter(Boolean);
+const llms = `# ${ORGANIZATION.name}
+
+> ${ORGANIZATION.description}
+
+${ORGANIZATION.name} (NEXERA, nexerapower.com) is an authorised distributor of TCL and Hithium battery energy storage systems (BESS) in India. TCL and Hithium design and manufacture the systems. Nexera supplies them for homes, commercial and industrial sites and utility-scale projects, and provides system design and sizing, commissioning, training and after-sales support. EPC partners carry out the installation. Distributors are appointed all over India.
+
+## Main pages
+${listed(["/", "/solutions", "/products", "/become-a-partner", "/blog", "/contact"])}
+
+## Solutions
+${listed(["/solutions/residential", "/solutions/commercial-industrial", "/solutions/utility-scale"])}
+
+## Products
+${listed(under("/products/"))}
+
+## Technology partners
+${listed(["/partners/tcl", "/partners/hithium"])}
+
+## Company and support
+${listed(["/about", "/how-it-works", "/service-training", "/where-we-operate", "/locations/bengaluru", "/resources"])}
+
+## Blog
+${listed(under("/blog/"))}
+
+## Contact
+${contactLines.map((l) => `- ${l}`).join("\n")}
+`;
+fs.writeFileSync(path.join(dist, "llms.txt"), llms);
 
 // --- Pre-rendered page markup ---------------------------------------------------------------------
 /** The route's markup from the pre-renderer; fails the build if it is empty or has no <h1>. */

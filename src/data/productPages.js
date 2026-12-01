@@ -148,6 +148,8 @@ const PAGES = {
       // datasheet p.1: single cabinet 2 h to 8 h (50 kW / 400 kWh); up to 10 cabinets in parallel (500 kW / 1 MWh)
       "Sites that expect to grow: one cabinet expands from 2 h to 8 h (50 kW / 400 kWh), and up to 10 cabinets run in parallel (500 kW / 1 MWh)",
     ],
+    // `links`: words of `audience` or the summary shown as links (LinkedText).
+    links: [{ text: "solar + storage projects", to: "/blog/solar-plus-storage-zero-export-epc-guide" }],
     // ci-backup: datasheet p.1 on/off-grid switching within 20 ms, black start; p.2 generator input
     uses: [...CI, "ci-backup"],
     capacity: {
@@ -199,6 +201,7 @@ const PAGES = {
       // specs: grid connection
       "Projects using their own PCS: it connects at 400 Vac and is compatible with various PCS models",
     ],
+    links: [{ text: "battery, thermal management and control", to: "/blog/inside-a-bess-bms-pcs-ems-cooling-fire-safety" }],
     // ci-solar: "solar-storage hybrid"; ci-backup: "off-grid", "Automatic on-grid / off-grid switching"
     uses: [...CI, "ci-backup", "renewable-integration"],
     capacity: {

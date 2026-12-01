@@ -223,12 +223,13 @@ export default function SolutionsCI() {
         eyebrow="Why C&I energy storage"
         title="Energy Storage Built Around Your Business"
         intro="Electricity consumption is not constant. Your energy system shouldn't be either. Our commercial battery storage systems help businesses with:"
+        introLinks={[{ text: "commercial battery storage systems", to: "/blog/commercial-industrial-bess-india-guide" }]}
       >
         <FeatureGrid
           items={[
             { icon: TrendingDown, title: "Peak Shaving", text: "Store energy when electricity is cheaper and discharge during high-demand periods." },
             { icon: Sun, title: "Solar Self-Consumption", text: "Capture excess daytime solar and use it when your facility needs it." },
-            { icon: Gauge, title: "Demand Management", text: "Reduce peak demand and improve control over electricity costs." },
+            { icon: Gauge, title: "Demand Management", text: "Reduce peak demand and improve control over electricity costs.", links: [{ text: "Reduce peak demand", to: "/blog/peak-shaving-demand-charges-bess" }] },
             { icon: BatteryCharging, title: "Backup Power", text: "Keep critical loads operating during grid interruptions." },
             { icon: Wallet, title: "Energy Arbitrage", text: "Charge and discharge intelligently based on your tariff structure." },
             { icon: Network, title: "Grid & Renewable Integration", text: "Integrate solar, diesel generation, grid supply and battery storage into one coordinated system." },
@@ -390,7 +391,7 @@ export default function SolutionsCI() {
           surface="bg-paper"
           items={[
             { title: "Load Profile", text: "15-minute / 30-minute demand pattern" },
-            { title: "Tariff Structure", text: "Peak demand, TOD and energy charges" },
+            { title: "Tariff Structure", text: "Peak demand, TOD and energy charges", links: [{ text: "TOD and energy charges", to: "/blog/tod-tariff-karnataka-battery-storage" }] },
             { title: "Solar Generation", text: "Existing or proposed PV capacity" },
             { title: "Battery Sizing", text: "Power vs. energy requirement" },
             { title: "Backup Requirement", text: "Which loads must continue during an outage?" },

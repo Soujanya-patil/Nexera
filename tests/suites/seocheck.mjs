@@ -77,4 +77,27 @@ for (const f of pages) {
   }
 }
 console.log(`${bad ? "BAD " : "OK  "} visible breadcrumbs on ${crumbs} pages match their BreadcrumbList`);
+// No Product, Offer, Review or rating data on any page (the site shows no prices or reviews: Google would
+// report the product data as incomplete); every product page keeps Organization, BreadcrumbList and FAQPage.
+{
+  const types = (f) => [...fs.readFileSync(f, "utf8").matchAll(/"@type":\s*(\[[^\]]*\]|"[A-Za-z]+")/g)].flatMap((m) => m[1].match(/[A-Za-z]+/g));
+  const wrong = pages.filter((f) => types(f).some((t) => /^(Product|Offer|AggregateOffer|Review|AggregateRating)$/.test(t)));
+  const missing = PRODUCT_PAGES.filter((p) => !["Organization", "BreadcrumbList", "FAQPage"].every((t) => types(file(p)).includes(t)));
+  const ok = !wrong.length && !missing.length;
+  if (!ok) bad++;
+  console.log(`${ok ? "OK  " : "BAD "} no Product/Offer/Review data on ${pages.length} pages; Organization, BreadcrumbList and FAQPage on all ${PRODUCT_PAGES.length} product pages ${ok ? "" : JSON.stringify({ wrong, missing })}`);
+}
+// /llms.txt: every link is a sitemap page, all the main pages are there, no prices or warranty years.
+{
+  const t = fs.readFileSync(`${dist}/llms.txt`, "utf8");
+  const sitemap = [...fs.readFileSync(`${dist}/sitemap.xml`, "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  const links = [...t.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
+  const broken = links.filter((u) => !sitemap.includes(u));
+  const want = ["", "solutions", "products", "become-a-partner", "blog", "contact"].map((p) => `https://nexerapower.com/${p}`);
+  const missing = want.filter((u) => !links.includes(u));
+  const money = t.match(/₹|\bRs\.?\s?\d|\bINR\b|\d+[- ]year (?:limited )?warranty|warranty (?:of|for) \d/i);
+  const ok = !broken.length && !missing.length && !money && /^# Nexera Powertech Private Limited\n\n> /.test(t);
+  if (!ok) bad++;
+  console.log(`${ok ? "OK  " : "BAD "} llms.txt: ${links.length} links, all in the sitemap; no prices or warranty years ${ok ? "" : JSON.stringify({ broken, missing, money })}`);
+}
 process.exit(bad ? 1 : 0);

@@ -97,6 +97,7 @@ export default function SolutionsUtility() {
           "NEXERA brings utility-scale energy storage solutions from Hithium for large renewable energy projects, grid support, energy shifting and round-the-clock power management.",
           "From single multi-MWh blocks to multi-hundred-MWh projects, our solutions are designed for high energy throughput, intelligent thermal management, advanced safety and long-term operation.",
         ]}
+        bodyLinks={[{ text: "round-the-clock power management", to: "/blog/why-india-needs-battery-energy-storage" }]}
         cta={{ label: "Explore Utility Solutions", target: "utility-solutions" }}
         image={{
           scene: "utility",

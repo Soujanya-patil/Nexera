@@ -47,6 +47,7 @@ export const PARTNER_PAGES = [
         // C&I page, TCL card
         "TCL's energy-storage portfolio covers residential, C&I and energy-management solutions, including the BlueArk X5 and BlueArk W10.",
       ],
+      links: [{ text: "energy-storage portfolio", to: "/blog/tcl-blueark-hithium-bess-solutions-india" }], // words of `copy` shown as links
       // C&I page, TCL card
       stats: [
         ["RMB 354+ billion", "total revenue (2025)"],

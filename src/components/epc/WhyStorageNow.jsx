@@ -26,7 +26,10 @@ export default function WhyStorageNow() {
         </AnimatedText>
         <div className="mt-heading max-w-measure space-y-4 text-body text-copy">
           <p data-sr>
-            India needs more than 400 GWh of energy storage by 2031–32, by the{" "}
+            <Link to="/blog/why-india-needs-battery-energy-storage" className={LINK}>
+              India needs more than 400 GWh of energy storage
+            </Link>{" "}
+            by 2031–32, by the{" "}
             <a href={CEA.source.href} target="_blank" rel="noopener noreferrer" className={LINK}>
               Central Electricity Authority&rsquo;s estimate
             </a>

@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import AnimatedText from "../ui/AnimatedText";
 import { LIFECYCLE } from "./content";
 import { useMediaQuery, useScrollSteps } from "../../lib/scrollSteps";
@@ -26,7 +27,14 @@ export default function WhyPartner() {
             </AnimatedText>
           </div>
           <p className="max-w-xl text-body text-copy">
-            NEXERA was founded to solve a problem we lived ourselves as a solar EPC: getting reliable battery storage into
+            NEXERA was founded to solve{" "}
+            <Link
+              to="/about"
+              className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              a problem we lived ourselves as a solar EPC
+            </Link>
+            : getting reliable battery storage into
             Indian projects, backed by service that actually shows up. As an authorised TCL and Hithium partner, we
             work with you from technology access to long-term partnership.
           </p>

@@ -16,6 +16,12 @@ export const HOME_FAQ = [
     q: "Which battery brands does Nexera Powertech supply?",
     // + the catalogue (data/products.js: each product's partner and applications).
     a: "Nexera is an authorised distributor of TCL and Hithium energy storage in India. TCL supplies the BlueArk X1 for homes and the BlueArk X5, W10 and X10 for commercial and industrial sites. Hithium supplies the ∞Power 1022 kWh Cabinet and the ∞Power 6.25 MWh for larger and utility-scale projects.",
+    // `links` only turn words of the answer into links (FaqList).
+    links: [
+      { text: "BlueArk X1", to: "/products/tcl-blueark-x1" },
+      { text: "X10", to: "/products/tcl-blueark-x10" },
+      { text: "∞Power 1022 kWh Cabinet", to: "/products/hithium-power-cabinet-1022" },
+    ],
   },
   {
     // Added 2026-11-26 (SEO audit). Product pages' FAQ: "available in India through NEXERA, an authorised
@@ -36,6 +42,7 @@ export const HOME_FAQ = [
     // + About, the support lifecycle: "Load analysis, right-sized configurations, and a project single-line
     // diagram, including earthing and neutral layout."
     a: "Size depends on your load profile, power tariff and solar capacity. Send your bills and load profile, and Nexera will return a sizing check and single-line diagram. The sizing covers load analysis, a right-sized configuration and a project single-line diagram, including earthing and neutral layout.",
+    links: [{ text: "load profile, power tariff and solar capacity", to: "/blog/how-bess-is-designed-and-sized" }],
   },
   {
     q: "Does Nexera help with installation and service?",
