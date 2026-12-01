@@ -1257,7 +1257,7 @@ export const POST_CONTENT = {
                   "a": "Hithium ∞Power 6.25 MWh",
                   "to": "/products/hithium-power-625"
                 },
-                " in its 4-hour configuration takes about four hours."
+                " takes about four hours."
               ]
             ]
           }
@@ -3151,7 +3151,7 @@ export const POST_CONTENT = {
                       "to": "/products/hithium-power-625"
                     }
                   ],
-                  "6,250 kWh in a 20-foot container, 2-hour (0.5P) or 4-hour (0.25P), liquid cooling, IP55",
+                  "6,250 kWh in a 20-foot container, 4-hour (0.25P), liquid cooling, IP55",
                   "Grid-scale and solar-park storage"
                 ]
               ]
@@ -3230,7 +3230,7 @@ export const POST_CONTENT = {
                 "a": "Hithium ∞Power 6.25 MWh",
                 "to": "/products/hithium-power-625"
               },
-              " fits a 20-foot container and comes in 2-hour (0.5P) and 4-hour (0.25P) configurations."
+              " fits a 20-foot container and is a 4-hour (0.25P) system."
             ]
           }
         ]

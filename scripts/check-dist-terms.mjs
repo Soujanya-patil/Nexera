@@ -4,6 +4,8 @@
  * longer presented either: its partner and product pages were removed (whole word only: "cloud" is fine).
  * Nor is Hithium's ∞BLOCK 261 kWh C&I all-in-one: its name nowhere, its slug only in the redirects;
  * the same for Hithium's ∞Power 5.016 MWh (removed 2026-11-26).
+ * The Hithium ∞Power 6.25 MWh is a 4-hour (0.25P) system only (director's copy, 2026-12-01): no sentence,
+ * table row, title, description or structured data may give it, or Hithium, a 2-hour / 0.5P configuration.
  * And the structured data's address is the head office (WeWork Galaxy): the old address, now the
  * branch office (shown on the pages, data/business), must never be in a JSON-LD PostalAddress.
  *
@@ -90,11 +92,51 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
   }
 }
 
+// The Hithium ∞Power 6.25 MWh: 4-hour (0.25P) only. The combined forms are banned in every text file; in pages
+// (block by block: a table row is one block), in strings of scripts and in llms.txt, no sentence may have both
+// Hithium / 6.25 MWh and a 2-hour duration; its own page may not have one at all. Fine: the generic FAQ "a 2-hour
+// and a 4-hour BESS" and other products' figures (TCL BlueArk X5 "2 h to 8 h", W10 0.5P).
+const BOTH = /8P416S|\b2\s?h\s*(?:\||or|and|\/)\s*4\s?h\b|\b(?:2|two)[- ]hours?(?:\s*\(0\.5P\))?,?\s*(?:or|and|&|\/)\s*(?:an?\s+)?(?:4|four)[- ]hours?\b(?! BESS)|2\s?h configuration/i;
+const TWO_HOUR = /\b(?:2|two)[\s-]*(?:h|hrs?|hours?)\b(?!\s*to\s*8)|\b0\.5P\b/i;
+const HITHIUM_625 = /hithium|6\.25\s*MWh|6,?250\s*kWh/i;
+const decode = (s) => s.replace(/&nbsp;|&#160;|\\u00a0| /gi, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\\u221e/gi, "∞");
+const sentences = (s) => decode(s).split(/[.;!?](?=\s|$)|\n/);
+let blocks = 0;
+for (const file of files.filter((f) => /\.(?:html|js|txt|json|xml)$/i.test(f))) {
+  const rel = path.relative(dist, file).replaceAll("\\", "/");
+  const raw = fs.readFileSync(file, "utf8");
+  const bad = (why, s) => hits.push(`Hithium 6.25 MWh is 4-hour only (${why}) — ${rel}: "${s.replace(/\s+/g, " ").trim().slice(0, 160)}"`);
+  const m = decode(raw).match(BOTH);
+  if (m) bad("2-hour / 4-hour wording", decode(raw).slice(Math.max(0, m.index - 60), m.index + 60));
+  let parts;
+  if (file.endsWith(".html")) {
+    const meta = [...raw.matchAll(/<title>([^<]*)|<meta[^>]+content="([^"]*)"/g)].map((x) => x[1] ?? x[2]);
+    const ld = [];
+    for (const [, json] of raw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
+      (function walk(v) {
+        if (typeof v === "string") ld.push(v);
+        else if (v && typeof v === "object") Object.values(v).forEach(walk);
+      })(JSON.parse(json));
+    const text = raw
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ")
+      .replace(/<\/?(?:td|th)\b[^>]*>/g, " ") // a table row stays one block
+      .replace(/<\/?(?:p|li|ul|ol|div|section|article|tr|table|h[1-6]|dt|dd|dl|summary|details|figcaption|header|footer|nav|main|button|br)\b[^>]*>/g, "\n")
+      .replace(/<[^>]+>/g, "");
+    parts = [...meta, ...ld, ...text.split("\n")];
+    if (/(?:^|\/)products\/hithium-power-625\.html$/.test(rel)) parts.filter((p) => TWO_HOUR.test(decode(p))).forEach((p) => bad("its own page", p));
+  } else parts = file.endsWith(".js") ? raw.split(/["'`]/) : raw.split("\n");
+  for (const p of parts)
+    for (const s of sentences(p)) {
+      blocks++;
+      if (HITHIUM_625.test(s) && TWO_HOUR.test(s)) bad("a 2-hour duration beside it", s);
+    }
+}
+
 if (hits.length) {
-  console.error(`check-dist-terms: a removed name in dist/, or the old address in the structured data (${hits.length}):`);
+  console.error(`check-dist-terms: a removed name in dist/, a 2-hour Hithium 6.25 MWh, or the old address in the structured data (${hits.length}):`);
   for (const h of hits) console.error("  " + h);
   process.exit(1);
 }
 console.log(
-  `check-dist-terms: ${files.length} files in dist/, no removed names (only the old redirect paths: ${TERMS.filter((t) => t.paths).map((t) => `${t.paths} ${allowed[t.name]}×`).join(", ")}); ${addresses} JSON-LD addresses: ${addresses - branches} the head office, ${branches} the branch office (in its own node)`
+  `check-dist-terms: ${files.length} files in dist/, no removed names (only the old redirect paths: ${TERMS.filter((t) => t.paths).map((t) => `${t.paths} ${allowed[t.name]}×`).join(", ")}); ${addresses} JSON-LD addresses: ${addresses - branches} the head office, ${branches} the branch office (in its own node); Hithium 6.25 MWh 4-hour only (${blocks} sentences read)`
 );

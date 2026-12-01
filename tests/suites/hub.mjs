@@ -153,7 +153,7 @@ const SHEETS = [
   { name: "BlueArk X5", partner: "TCL", kind: "Datasheet", gate: "/contact?datasheet=tcl-blueark-x5", alt: "TCL BlueArk X5 all-in-one industrial energy storage cabinet", specs: "50 kW100 kWh", summary: "An all-in-one, DC-coupled system for small and medium C&I sites — suited to new PV + storage projects." },
   { name: "BlueArk W10", partner: "TCL", kind: "Datasheet", gate: "/contact?datasheet=tcl-blueark-w10", alt: "TCL BlueArk W10 energy storage cabinet", specs: "125 kW261 kWh", summary: "A 125 kW / 261 kWh cabinet, expandable to 6.3 MWh, with a layered protection architecture." },
   { name: "BlueArk X10", partner: "TCL", kind: "Datasheet", gate: "/contact?datasheet=tcl-blueark-x10", alt: "TCL BlueArk X10 C&I energy storage cabinet", specs: "125 kW261 kWh", summary: "A 125 kW / 261 kWh hybrid C&I system with PV input (up to 250 kWp at 1500 V, 8 MPPTs) and diesel-generator support." },
-  { name: "∞Power 6.25 MWh", partner: "Hithium", kind: "Brochure", interest: "utility", alt: "Hithium ∞Power 6.25 MWh liquid-cooled containerised energy storage system", specs: "6.25 MWh2 h | 4 h", summary: "A 6.25 MWh liquid-cooled system for utility-scale projects, available in 2-hour and 4-hour configurations.", message: "Please send me the brochure for Hithium ∞Power 6.25 MWh." },
+  { name: "∞Power 6.25 MWh", partner: "Hithium", kind: "Brochure", interest: "utility", alt: "Hithium ∞Power 6.25 MWh liquid-cooled containerised energy storage system", specs: "6.25 MWh4-hour (0.25P)IP55", summary: "A 6.25 MWh liquid-cooled 4-hour (0.25P) system for utility-scale projects.", message: "Please send me the brochure for Hithium ∞Power 6.25 MWh." },
 ];
 const formState = (p) =>
   p.evaluate(() => {

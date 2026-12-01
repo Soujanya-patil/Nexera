@@ -473,11 +473,13 @@ export const PRODUCTS = [
     imageSize: [1404, 800],
     shareImage: "/og/hithium-power-625.jpg",
     imageAlt: "Hithium ∞Power 6.25 MWh liquid-cooled containerised energy storage system",
-    summary: "A 6.25 MWh liquid-cooled system for utility-scale projects, available in 2-hour and 4-hour configurations.",
-    cardSpecs: ["6.25 MWh", "2 h | 4 h"],
+    // 4-hour only (0.25P), per the director's Solutions copy (2026-12-01): the 2-hour configuration was another
+    // brand's system. scripts/check-dist-terms.mjs fails the build if it comes back.
+    summary: "A 6.25 MWh liquid-cooled 4-hour (0.25P) system for utility-scale projects.",
+    cardSpecs: ["6.25 MWh", "4-hour (0.25P)", "IP55"],
     keySpecs: [
       { label: "Rated energy", value: "6.25 MWh" },
-      { label: "Duration", value: "2 h or 4 h" },
+      { label: "Duration", value: "4-hour (0.25P)" },
       { label: "Rated voltage", value: "1331.2 V" },
       { label: "Protection", value: "IP55" },
     ],
@@ -485,8 +487,8 @@ export const PRODUCTS = [
       system: [
         { label: "Rated energy", value: "6.25 MWh" },
         { label: "Rated voltage", value: "1331.2 V" },
-        { label: "2 h configuration", value: "8P416S, 0.5P / 0.5P" },
-        { label: "4 h configuration", value: "4P416S, 0.25P / 0.25P" },
+        { label: "Duration", value: "4-hour (0.25P)" },
+        { label: "Configuration", value: "4P416S, 0.25P / 0.25P" },
       ],
       battery: [{ label: "Cooling", value: "Liquid-cooled" }],
       installation: [
@@ -498,13 +500,13 @@ export const PRODUCTS = [
       ],
     },
     highlights: [
-      { icon: "Gauge", title: "2 h or 4 h", text: "Two duration configurations — 0.5P or 0.25P — from the same 6.25 MWh system." },
+      { icon: "Gauge", title: "4-hour (0.25P)", text: "A 6.25 MWh system with a 0.25P charge/discharge configuration." },
       { icon: "Snowflake", title: "Liquid-cooled", text: "A liquid-cooled system at 1331.2 V rated voltage." },
       { icon: "ShieldCheck", title: "IP55", text: "Outdoor protection in a 6058 × 2438 × 2896 mm enclosure." },
     ],
     compare: {
       capacity: "6.25 MWh",
-      configuration: "2 h (8P416S) | 4 h (4P416S)",
+      configuration: "4-hour, 0.25P (4P416S)",
       cooling: "Liquid",
       protection: "IP55",
       dimensions: "6058 × 2438 × 2896 mm",

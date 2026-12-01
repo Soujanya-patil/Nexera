@@ -215,12 +215,12 @@ const PAGES = {
   "hithium-power-625": {
     title: "Hithium ∞Power 6.25 MWh Utility BESS India | NEXERA",
     description:
-      "Hithium ∞Power 6.25 MWh liquid-cooled utility BESS, 2-hour or 4-hour, IP55, 20-foot container. From NEXERA, Hithium authorised distributor in India.",
+      "Hithium ∞Power 6.25 MWh liquid-cooled utility BESS: 4-hour (0.25P), IP55, 20-foot container. From NEXERA, Hithium authorised distributor in India.",
     audience: [
       // Utility page: "so project developers, IPPs, EPCs and utilities can select the BESS container architecture that best fits their project"
       "Project developers, IPPs, EPCs and utilities building utility-scale storage",
-      // summary: "available in 2-hour and 4-hour configurations"; specs: 0.5P / 0.25P
-      "Projects that need a 2-hour (0.5P) or 4-hour (0.25P) system",
+      // specs: duration
+      "Projects that need a 4-hour (0.25P) system",
       // Utility FAQ: "Storage can be added to existing or new renewable plants."
       "Existing or new solar and wind plants adding storage",
       // specs: protection, operating temperature, format
@@ -230,7 +230,7 @@ const PAGES = {
     capacity: {
       q: "What is the capacity of the Hithium ∞Power 6.25 MWh?",
       // specs: rated energy, rated voltage, configurations
-      a: "The Hithium ∞Power 6.25 MWh has 6.25 MWh rated energy at 1331.2 V rated voltage, in a 2-hour configuration (8P416S, 0.5P / 0.5P) or a 4-hour configuration (4P416S, 0.25P / 0.25P).",
+      a: "The Hithium ∞Power 6.25 MWh has 6.25 MWh rated energy at 1331.2 V rated voltage, in a 4-hour configuration (4P416S, 0.25P / 0.25P).",
     },
   },
 };

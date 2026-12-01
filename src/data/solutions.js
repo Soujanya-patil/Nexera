@@ -62,8 +62,8 @@ export const HUB_SEGMENTS = [
     id: "utility",
     title: "BESS for Grids",
     // Utility: "project developers, IPPs, EPCs and utilities", "enables renewable power to be stored when generation is
-    // high and dispatched when it is needed most"; products.js: "available in 2-hour and 4-hour configurations".
-    text: "Containerised systems for project developers, IPPs, EPCs and utilities: renewable power is stored when generation is high and dispatched when it is needed most. The Hithium ∞Power 6.25 MWh is available in 2-hour and 4-hour configurations.",
+    // high and dispatched when it is needed most"; products.js (4-hour, 0.25P, IP55).
+    text: "Containerised systems for project developers, IPPs, EPCs and utilities: renewable power is stored when generation is high and dispatched when it is needed most. The Hithium ∞Power 6.25 MWh is a 4-hour (0.25P) system with IP55 protection.",
     cta: "Explore Utility Solutions",
     products: ["hithium-power-625", "hithium-power-cabinet-1022"],
   },
