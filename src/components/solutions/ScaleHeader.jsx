@@ -8,7 +8,7 @@ import { afterFirstPaint } from "../../lib/motion";
 /*
  * The three stops of the scale slider. Every figure is the product data's own (products.js): the
  * BlueArk X1 (8–128 kWh), the BlueArk W10 (261 kWh, expandable to 6.3 MWh) and the Hithium ∞Power
- * container (6.25 MWh). `kwh` drives the live figure; the text at a stop is always the exact value.
+ * container (6.25 MWh). `kwh` is the stop's figure: shown exactly, never a value in between two products.
  */
 const STOPS = [
   {
@@ -33,8 +33,9 @@ const STOPS = [
     title: "Power your operation.",
     desc: "Energy storage designed to support business continuity and smarter energy use.",
     kwh: 261,
-    line: "per cabinet, scalable to 6.3 MWh · TCL BlueArk W10",
-    links: [{ text: "TCL BlueArk W10", to: "/products/tcl-blueark-w10" }],
+    // No-break spaces: the product name stays on one line, and no line starts with the "·".
+    line: "per cabinet, scalable to 6.3\u00a0MWh\u00a0· TCL\u00a0BlueArk\u00a0W10",
+    links: [{ text: "TCL\u00a0BlueArk\u00a0W10", to: "/products/tcl-blueark-w10" }],
     pills: ["TCL", "Hithium"],
     cta: "Explore C&I",
     to: SOLUTION_PAGES.ci.path,
@@ -60,14 +61,6 @@ const STOPS = [
 ];
 const LAST = STOPS.length - 1;
 
-/** The figure at slider position `p` (0 … 2): exact at a stop, on a log scale in between. */
-function kwhAt(p) {
-  const i = Math.min(Math.floor(p), LAST - 1);
-  const t = p - i;
-  if (t <= 0) return STOPS[i].kwh;
-  if (t >= 1) return STOPS[i + 1].kwh;
-  return STOPS[i].kwh * Math.pow(STOPS[i + 1].kwh / STOPS[i].kwh, t);
-}
 /** kWh below 1000 (whole numbers), MWh above (two decimals): "128" kWh, "6.25" MWh. */
 function format(kwh) {
   return Math.round(kwh) < 1000 ? [String(Math.round(kwh)), "kWh"] : [(kwh / 1000).toFixed(2), "MWh"];
@@ -104,10 +97,11 @@ function Scene({ s, first, active, imgRef }) {
 
 /**
  * The Solutions hub header: a full-bleed scene with a scale slider (Home · Business · Grid). Dragging,
- * clicking a label or the arrow keys move the knob; the figure follows on a log scale and lands on the
- * exact value at each stop; reaching a new stop reveals its scene with a circular wipe from the lower
- * left and brings its text in. On load the figure counts up and the knob glides through the three
- * stops once; the first interaction stops that for good. Reduced motion: instant switches only. The
+ * clicking a label or the arrow keys move the knob; reaching a new stop reveals its scene with a circular
+ * wipe from the lower left and brings in its text and its figure (the stop's exact value, with its product
+ * line). On load the first figure counts up to its value (never past it) and the knob glides through the
+ * three stops once; the first interaction stops that for good, the knob settling on the nearest stop.
+ * Reduced motion: instant switches only. The
  * pre-rendered page (and no JavaScript) shows the Residential stop, with all three Explore links in
  * the markup.
  */
@@ -124,7 +118,6 @@ export default function ScaleHeader({ title, aside = null }) {
   const fill = useRef(null);
   const zone = useRef(null);
   const num = useRef(null);
-  const unit = useRef(null);
   const pos = useRef(0);
   const activeRef = useRef(0);
   const glide = useRef(null); // the running knob animation: { raf, resolve }
@@ -132,14 +125,11 @@ export default function ScaleHeader({ title, aside = null }) {
   const drag = useRef(null);
   const z = useRef(1);
 
-  /** Puts the knob at `p`, shows the figure there and switches the stop when the nearest one changes. */
-  const place = useCallback((p, shownKwh) => {
+  /** Puts the knob at `p` and switches the stop when the nearest one changes. */
+  const place = useCallback((p) => {
     pos.current = p;
     if (rail.current) rail.current.style.transform = `translateX(${(p / LAST) * 100}%)`;
     if (fill.current) fill.current.style.transform = `scaleX(${p / LAST})`;
-    const [n, u] = format(shownKwh ?? kwhAt(p));
-    if (num.current) num.current.textContent = n;
-    if (unit.current) unit.current.textContent = u;
     const near = Math.round(p);
     if (near !== activeRef.current) {
       activeRef.current = near;
@@ -182,15 +172,21 @@ export default function ScaleHeader({ title, aside = null }) {
     [place]
   );
 
-  /** The first interaction: auto-play stops for good (a count still running lands on its value). */
+  /**
+   * The first interaction: auto-play stops for good (a count still running lands on its value, a glide
+   * settles on the nearest stop: the knob never rests in between).
+   */
   const takeOver = useCallback(() => {
     setLoadOthers(true);
     if (!auto.current.on) return;
     auto.current.on = false;
     auto.current.stopCount?.();
-    stopGlide();
-    place(pos.current);
-  }, [place]);
+    const near = Math.round(pos.current);
+    if (document.hidden) {
+      stopGlide();
+      place(near);
+    } else glideTo(near, 320);
+  }, [place, glideTo]);
 
   // A new stop: its scene is revealed by a circular wipe from the lower left, with one ring along the
   // wipe's edge, and settles from 1.07 to 1 (reduced motion: it is simply shown on top).
@@ -251,16 +247,19 @@ export default function ScaleHeader({ title, aside = null }) {
     const a = { on: true };
     auto.current = a;
     let countRaf = 0;
+    const [final] = format(STOPS[0].kwh);
     const count = () =>
       new Promise((resolve) => {
         const start = performance.now();
         a.stopCount = () => {
           cancelAnimationFrame(countRaf);
+          n.textContent = final;
           resolve();
         };
+        // Ease-out, 0 → the value: it only goes up and never passes the value.
         const tick = (now) => {
-          const t = Math.min((now - start) / COUNT_MS, 1);
-          place(0, t < 1 ? Math.round(STOPS[0].kwh * outCubic(t)) : undefined);
+          const t = Math.max(0, Math.min((now - start) / COUNT_MS, 1));
+          n.textContent = t < 1 ? String(Math.floor(STOPS[0].kwh * outCubic(t))) : final;
           if (t < 1) countRaf = requestAnimationFrame(tick);
           else resolve();
         };
@@ -277,7 +276,7 @@ export default function ScaleHeader({ title, aside = null }) {
       ]);
     (async () => {
       if (!shown) {
-        place(0, 0);
+        n.textContent = "0";
         await count();
       }
       for (const next of [1, 2]) {
@@ -354,7 +353,6 @@ export default function ScaleHeader({ title, aside = null }) {
 
   const s = STOPS[active];
   const panel = (i) => ({ "data-on": i === active ? "" : undefined, inert: i !== active ? true : undefined, "aria-hidden": i !== active ? true : undefined });
-  const [n0, u0] = format(STOPS[0].kwh);
 
   return (
     <section ref={root} data-scale-header className="sh relative isolate flex flex-col overflow-hidden bg-deep-grid text-white lg:min-h-[clamp(40rem,calc(100svh-4.5rem),54rem)]">
@@ -391,30 +389,35 @@ export default function ScaleHeader({ title, aside = null }) {
             {STOPS.map((st, i) => (
               <div key={st.id} className="sh-panel col-start-1 row-start-1" {...panel(i)}>
                 <p className="eyebrow tracking-[0.18em] text-accent">{st.eyebrow}</p>
-                <h2 className="mt-3 max-w-[30rem] text-[clamp(2.5rem,1.6rem+2.8vw,4rem)] font-light leading-[1.05] tracking-[-0.02em] text-white">{st.title}</h2>
+                <h2 className="mt-3 max-w-[30rem] text-[clamp(2.5rem,1.6rem+2.8vw,4rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-white">{st.title}</h2>
                 <span aria-hidden="true" className="mt-5 block h-[3px] w-11 bg-accent" />
                 <p className="mt-5 max-w-[28rem] text-body text-paper/80">{st.desc}</p>
               </div>
             ))}
           </div>
 
-          {/* The live figure and its line. Screen readers get the figure from the slider (aria-valuetext),
-              so it is in the page once: hidden from them here, and its width holders ("0.00", "MWh")
-              are hidden ::before boxes (CSS generated text, not page text). */}
+          {/* Each stop's figure and its line. Screen readers get the figure from the slider (aria-valuetext):
+              hidden from them here; the width holders ("0.00", "MWh") are hidden ::before boxes (CSS
+              generated text, not page text), so the line beside never moves. */}
           <div className="mt-6 flex items-center gap-4">
-            <p className="flex shrink-0 items-baseline gap-1.5 tabular-nums">
-              <span aria-hidden="true" className="inline-grid before:invisible before:col-start-1 before:row-start-1 before:text-[clamp(2.5rem,2rem+1.6vw,3.25rem)] before:font-semibold before:leading-none before:content-['0.00']">
-                <span ref={num} data-pending="" className="sh-n col-start-1 row-start-1 text-[clamp(2.5rem,2rem+1.6vw,3.25rem)] font-semibold leading-none text-white">
-                  {n0}
-                </span>
-              </span>
-              {/* "MWh" (the wider unit), as a hidden ::before, holds the width: the line beside never moves. */}
-              <span aria-hidden="true" className="inline-grid text-h4 font-medium text-accent before:invisible before:col-start-1 before:row-start-1 before:content-['MWh']">
-                <span ref={unit} className="sh-u col-start-1 row-start-1">
-                  {u0}
-                </span>
-              </span>
-            </p>
+            <div className="grid shrink-0" aria-hidden="true">
+              {STOPS.map((st, i) => {
+                const [n, u] = format(st.kwh);
+                return (
+                  <p key={st.id} data-figure className="sh-panel col-start-1 row-start-1 flex items-baseline gap-1.5 tabular-nums" {...panel(i)}>
+                    <span className="inline-grid before:invisible before:col-start-1 before:row-start-1 before:text-[clamp(2.5rem,2rem+1.6vw,3.25rem)] before:font-semibold before:leading-none before:content-['0.00']">
+                      {/* The first stop's digits wait hidden for their count-up (data-pending). */}
+                      <span ref={i === 0 ? num : undefined} data-pending={i === 0 ? "" : undefined} className="sh-n col-start-1 row-start-1 text-[clamp(2.5rem,2rem+1.6vw,3.25rem)] font-semibold leading-none text-white">
+                        {n}
+                      </span>
+                    </span>
+                    <span className="inline-grid text-h4 font-medium text-accent before:invisible before:col-start-1 before:row-start-1 before:content-['MWh']">
+                      <span className="sh-u col-start-1 row-start-1">{u}</span>
+                    </span>
+                  </p>
+                );
+              })}
+            </div>
             <div className="grid">
               {STOPS.map((st, i) => (
                 <p key={st.id} className="sh-panel col-start-1 row-start-1 max-w-[15rem] text-[0.8125rem] leading-snug text-muted" {...panel(i)}>

@@ -46,7 +46,7 @@ export default function CountUp({ value, className = "" }) {
       enter: () => {
         const start = performance.now();
         const tick = (now) => {
-          const p = Math.min((now - start) / (COUNT_DUR * 1000), 1);
+          const p = Math.max(0, Math.min((now - start) / (COUNT_DUR * 1000), 1));
           setShown(p < 1 ? format(figure, 1 - Math.pow(1 - p, 3)) : value);
           if (p < 1) raf = requestAnimationFrame(tick);
         };
