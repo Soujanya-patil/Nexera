@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Local reference material (untracked): saved web pages in it would add their class names to a local build. */
+@source not "../nexera-reference";
 /* expo-landing/ is a separate app (its own Tailwind): its class names never reach the site's CSS. */
 @source not "../expo-landing";
 
@@ -1135,6 +1137,23 @@ html.js-motion [data-intro="pending"] [data-word] {
 @media (prefers-reduced-motion: reduce) {
   .hero-accent-sheen:hover {
     background-position: 100% 0;
+  }
+}
+
+/* /about: on a direct visit the hero headline settles upward (transform only: it is painted from the first
+   frame); the scroll cue nudges a few times. Off under reduced motion. */
+@keyframes about-rise {
+  from { transform: translateY(28px); }
+}
+@keyframes about-nudge {
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="done"] .about-rise {
+    animation: about-rise 900ms var(--ease-emphasized);
+  }
+  .about-nudge {
+    animation: about-nudge 1.6s ease-in-out 5;
   }
 }
 

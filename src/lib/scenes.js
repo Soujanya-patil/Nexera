@@ -14,9 +14,7 @@ const files = import.meta.glob("../assets/scenes/*.webp", { eager: true, query: 
 const DIMENSIONS = {
   "hero-cabinet": [811, 1196],
   "energy-night": [3166, 1784], // TODO(india-imagery)
-  "storage-tcl": [2160, 1699],
   "hithium-container": [1790, 974],
-  "tech-cabinet": [3840, 2160],
   "partner-tcl": [3585, 4894], // TODO(india-imagery): partner HQ
   "partner-hithium": [1342, 1650], // TODO(india-imagery): partner HQ
   "cta-desert": [4399, 2476], // TODO(india-imagery)
