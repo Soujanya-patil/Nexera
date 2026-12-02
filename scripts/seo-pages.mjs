@@ -431,12 +431,23 @@ for (const r of resolved) {
     `<meta property="og:image" content="${esc(image)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     r.noindex ? null : scripts.get(r.path),
-  ]
-    .filter(Boolean)
-    .join("\n    ");
-  let html = shell.replace(/\s*<\/head>/, `\n    ${head}\n  </head>`);
+  ].filter(Boolean);
+  const page = await renderPage(r.path);
+  let html = shell.replace(/\s*<\/head>/, `\n    ${head.join("\n    ")}\n  </head>`);
+  // `lcpPreload` (routes.js): a preload for the page's LCP image, read from its rendered <picture data-lcp> (its AVIF
+  // <source>, the type every current browser takes; the hashed file names come from the build itself). First in the
+  // head, right after the charset and viewport, so it is requested before the fonts.
+  if (r.lcpPreload) {
+    const pic = page.match(/<picture[^>]*data-lcp="true"[^>]*><source type="image\/avif" srcSet="([^"]+)" sizes="([^"]+)"/);
+    if (!pic) throw new Error(`${r.path}: lcpPreload set, but no <picture data-lcp> with an AVIF <source> in the page`);
+    const tag = `<link rel="preload" as="image" type="image/avif" imagesrcset="${pic[1]}" imagesizes="${pic[2]}" fetchpriority="high" />`;
+    const at = html.search(/<meta name="viewport"[^>]*>/);
+    if (at < 0) throw new Error("index.html: no viewport meta to place the LCP preload after");
+    const end = html.indexOf(">", at) + 1;
+    html = html.slice(0, end) + `\n    ${tag}` + html.slice(end);
+  }
   // The page itself, pre-rendered (the browser hydrates it): visible before any JavaScript runs.
-  html = withMarkup(html, await renderPage(r.path));
+  html = withMarkup(html, page);
   const out = r.path === "/" ? path.join(dist, "index.html") : path.join(dist, `${r.path.slice(1)}.html`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);

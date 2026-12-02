@@ -1145,6 +1145,24 @@ html.js-motion [data-intro="pending"] [data-word] {
 @keyframes about-rise {
   from { transform: translateY(28px); }
 }
+/* /about hero slideshow: the scenes crossfade (1 s); the one on screen zooms in slowly (Ken Burns, restarted each
+   time it comes on). Reduced motion: slide 1 only, no zoom (About.jsx). */
+.about-slide {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.about-slide[data-on] {
+  opacity: 1;
+}
+@keyframes about-kb {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-show] > .about-slide[data-on] img {
+    animation: about-kb 4.2s linear both;
+  }
+}
 @keyframes about-nudge {
   50% { transform: translateY(4px); }
 }

@@ -1,6 +1,6 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown, GraduationCap, ImageIcon, Mail, MapPin, Phone } from "lucide-react";
+import { Check, ChevronDown, GraduationCap, ImageIcon, Mail, MapPin, Pause, Phone, Play, Plus } from "lucide-react";
 import CountUp from "../components/CountUp";
 import Crumbs from "../components/Crumbs";
 import LinkedText from "../components/LinkedText";
@@ -41,8 +41,8 @@ const SERVICES = [
     title: "System sizing, commissioning and technical assistance",
     text: "Load analysis, right-sized configurations, and a project single-line diagram, including earthing and neutral layout. We commission your system, or supervise your team.",
     links: [{ text: "Load analysis, right-sized configurations", to: "/blog/how-bess-is-designed-and-sized" }],
-    image: "x5-inverter-side",
-    alt: "TCL BlueArk X5, the side with its inverter",
+    image: "w10-six-views",
+    alt: "TCL BlueArk W10 drawn from six sides: front, back, both sides, top and bottom",
   },
   {
     title: "Training and enablement",
@@ -59,6 +59,150 @@ const SERVICES = [
     alt: "TCL BlueArk X1 home battery stack",
   },
 ];
+
+// The line-up's three products (left to right, checked against nexera-reference/tcl/official-renders/README.md and
+// each datasheet's own product image): where each stands in the image (%, for its hotspot), where its card opens on
+// desktop, and 2–3 facts from its datasheet (as in data/products.js).
+const LINEUP = [
+  {
+    id: "tcl-blueark-x1",
+    name: "TCL BlueArk X1",
+    spot: { left: "14%", top: "46%" },
+    card: { left: "20%", top: "28%" },
+    facts: ["8–128 kWh modular battery stack", "Hybrid inverter: 3–8 kW single phase, 5–15 kW three phase", "LFP battery cells"],
+  },
+  {
+    id: "tcl-blueark-x5",
+    name: "TCL BlueArk X5",
+    spot: { left: "42%", top: "40%" },
+    card: { left: "48%", top: "22%" },
+    facts: ["50 kW rated power, 100 kWh capacity", "PV input up to 100 kWp", "IP55 battery protection"],
+  },
+  {
+    id: "tcl-blueark-w10",
+    name: "TCL BlueArk W10",
+    spot: { left: "84%", top: "32%" },
+    card: { right: "20%", top: "14%" },
+    facts: ["125 kW power, 261 kWh capacity", "Liquid cooling", "Expandable to about 6.3 MWh"],
+  },
+];
+
+/**
+ * The line-up with a "+" on each product. Hover (a mouse), focus or a tap opens that product's card: its name,
+ * facts and a link to its page; one card at a time. Esc closes it (focus goes back to its "+"). Desktop: the card
+ * floats beside the product, inside the image; phones and tablets: it opens under the image, full width.
+ */
+function LineupSpots() {
+  const [open, setOpen] = useState(null);
+  // The "+" buttons and cards are set up only when the line-up comes within about 600 px of the screen.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !("IntersectionObserver" in window)) return setNear(true);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const box = useRef(null);
+  const buttons = useRef({});
+  const links = useRef({});
+  const focused = useRef({ id: null, t: 0 });
+  const base = useId();
+  // A tap focuses the "+" (which opens its card) and then clicks it: that click must not close it again.
+  const openOnFocus = (id) => {
+    focused.current = { id, t: performance.now() };
+    setOpen(id);
+  };
+  // Keyboard order: "+" → its card's link → the next "+" (the cards sit after the image in the page).
+  const tabFromButton = (e, i) => {
+    const p = LINEUP[i];
+    if (e.key !== "Tab" || e.shiftKey || open !== p.id) return;
+    e.preventDefault();
+    links.current[p.id]?.focus();
+  };
+  const tabFromLink = (e, i) => {
+    if (e.key !== "Tab") return;
+    const target = e.shiftKey ? buttons.current[LINEUP[i].id] : buttons.current[LINEUP[i + 1]?.id];
+    if (!target) return;
+    e.preventDefault();
+    target.focus();
+  };
+  const toggle = (id) => {
+    const justOpened = focused.current.id === id && performance.now() - focused.current.t < 500;
+    setOpen((cur) => (cur === id && !justOpened ? null : id));
+  };
+  const close = (focusBack) => {
+    if (focusBack && open) buttons.current[open]?.focus();
+    setOpen(null);
+  };
+  return (
+    <div
+      ref={box}
+      className="relative"
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
+      onKeyDown={(e) => e.key === "Escape" && open && (e.stopPropagation(), close(true))}
+      onBlur={(e) => !box.current?.contains(e.relatedTarget) && setOpen(null)}
+    >
+      {/* The image and its "+" buttons: the buttons are placed in % of the image alone. */}
+      <div className="relative">
+        <Picture name="tcl-lineup" sizes="(min-width: 1024px) 880px, 92vw" alt="TCL BlueArk X1 home battery stack, X5 and W10 commercial and industrial cabinets, side by side at true relative scale" className="block h-auto w-full" />
+        {near && LINEUP.map((p, i) => {
+          const on = open === p.id;
+          const id = `${base}-${p.id}`;
+          return (
+              <button
+                key={p.id}
+                ref={(el) => (buttons.current[p.id] = el)}
+                type="button"
+                aria-expanded={on}
+                aria-controls={id}
+                aria-label={`${p.name}: key facts`}
+                onClick={() => toggle(p.id)}
+                onFocus={() => openOnFocus(p.id)}
+                onKeyDown={(e) => tabFromButton(e, i)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(p.id)}
+                className={`about-spot absolute z-10 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-deep-grid/70 text-white shadow-[0_6px_20px_rgb(0_0_0/0.35)] backdrop-blur-sm transition-[background-color,color] duration-fast hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${on ? "bg-accent text-on-accent" : ""}`}
+                style={p.spot}
+              >
+                <Plus aria-hidden="true" className={`h-5 w-5 transition-transform duration-base ${on ? "rotate-45" : ""}`} strokeWidth={2.4} />
+              </button>
+          );
+        })}
+      </div>
+      {/* The cards: beside the product on desktop (in % of the box), under the image on phones and tablets. */}
+      {near && LINEUP.map((p, i) => {
+        const on = open === p.id;
+        const id = `${base}-${p.id}`;
+        return (
+        <div
+          key={p.id}
+          id={id}
+          role="group"
+          aria-label={p.name}
+          hidden={!on}
+          className="mt-4 rounded-2xl border border-white/20 bg-deep-grid/80 p-5 text-left text-white shadow-[0_18px_48px_rgb(0_0_0/0.45)] backdrop-blur-md lg:absolute lg:z-20 lg:mt-0 lg:w-[17rem]"
+          style={{ ...p.card }}
+        >
+          <p className="text-h4 font-semibold">{p.name}</p>
+          <ul className="mt-3 space-y-1.5">
+            {p.facts.map((f) => (
+              <li key={f} className="flex gap-2 text-small text-paper/90">
+                <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2.4} />
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Link ref={(el) => (links.current[p.id] = el)} to={`/products/${p.id}`} onKeyDown={(e) => tabFromLink(e, i)} className={`${LINK} mt-2`}>
+            <ArrowUnderline>
+              View product<span className="sr-only">: {p.name}</span>
+            </ArrowUnderline>
+          </Link>
+        </div>
+        );
+      })}
+    </div>
+  );
+}
 
 const PARTNERS = [
   {
@@ -111,20 +255,57 @@ const IMAGES = {
   "w10-three-quarter": [1284, 2245, [320, 640, 960]],
   "x1-angle": [1103, 1405, [320, 640, 960]],
   "x5-from-above": [1417, 2516, [320, 640, 960]],
-  "x5-inverter-side": [1463, 2598, [320, 640]],
+  "w10-six-views": [2676, 2635, [320, 640]],
   "hithium-front": [700, 352, [350, 700]],
 };
 const files = import.meta.glob(["../assets/about/*.avif", "../assets/about/*.webp"], { eager: true, query: "?url", import: "default" });
 const fileOf = (name, w, ext) => files[`../assets/about/${name}-${w}.${ext}`];
 const setOf = (name, widths, ext) => widths.map((w) => `${fileOf(name, w, ext)} ${w}w`).join(", ");
 
+// A 1 × 1 transparent GIF: an image's place-holder until it is near (its width and height keep its box).
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+/**
+ * A render below the hero: requested only when it comes within about 600 px of the screen (an IntersectionObserver),
+ * not by the browser's own lazy loading, which on phones starts these during the first paint and slows the hero's
+ * LCP. Its width and height are set from the start, so nothing moves when it arrives.
+ */
 function Picture({ name, alt, sizes, className }) {
   const [w, h, widths] = IMAGES[name];
+  const img = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = img.current;
+    if (!el || !("IntersectionObserver" in window)) return setNear(true);
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // Without JavaScript (and for crawlers that don't run it) the observer never fires: a <noscript> copy of the full
+  // <picture> takes the placeholder's place (the placeholder is hidden by the <style> inside it).
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const fallback =
+    `<style>img[data-defer]{display:none}</style><picture><source type="image/avif" srcset="${esc(setOf(name, widths, "avif"))}" sizes="${esc(sizes)}" />` +
+    `<img src="${esc(fileOf(name, widths[Math.min(1, widths.length - 1)], "webp"))}" srcset="${esc(setOf(name, widths, "webp"))}" sizes="${esc(sizes)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async" class="${esc(className)}" /></picture>`;
   return (
+    <>
+    <noscript dangerouslySetInnerHTML={{ __html: fallback }} />
     <picture>
-      <source type="image/avif" srcSet={setOf(name, widths, "avif")} sizes={sizes} />
-      <img src={fileOf(name, widths[Math.min(1, widths.length - 1)], "webp")} srcSet={setOf(name, widths, "webp")} sizes={sizes} width={w} height={h} alt={alt} loading="lazy" decoding="async" className={className} />
+      {near && <source type="image/avif" srcSet={setOf(name, widths, "avif")} sizes={sizes} />}
+      <img
+        data-defer=""
+        ref={img}
+        src={near ? fileOf(name, widths[Math.min(1, widths.length - 1)], "webp") : BLANK}
+        srcSet={near ? setOf(name, widths, "webp") : undefined}
+        sizes={near ? sizes : undefined}
+        width={w}
+        height={h}
+        alt={alt}
+        decoding="async"
+        className={className}
+      />
     </picture>
+    </>
   );
 }
 
@@ -175,6 +356,101 @@ function Backdrop({ slot, file, alt, shade, eager = false }) {
   );
 }
 
+/*
+ * The hero's background: two scenes, crossfading (1 s) every 3 s with a slow zoom (Ken Burns), looping; the copy
+ * stays put. Slide 1 is the LCP image (eager, high priority, preloaded in the head: routes.js `lcpPreload`). Nothing
+ * else runs at load: once the page has loaded and the browser is idle, slide 2 is added and the show (and the
+ * zoom) starts. CSS opacity and transform only. Dots and a Pause button; reduced motion: slide 1 only, no zoom, no controls.
+ */
+const SLIDES = [
+  { slot: "hero", alt: "Illustrative image: a solar park, transmission towers and a substation at dusk" },
+  { slot: "hero2", alt: "Illustrative image: solar panels, transmission towers and wind turbines on green hills at sunrise" },
+];
+const SLIDE_MS = 3000;
+
+function HeroSlides() {
+  const layer = useRef(null);
+  useParallax(layer, { amount: 4 });
+  const [loaded, setLoaded] = useState(false);
+  const [on, setOn] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    if (mq.matches) return;
+    let idle = 0;
+    const go = () => (idle = (window.requestIdleCallback ?? ((f) => setTimeout(f, 200)))(() => setLoaded(true), { timeout: 3000 }));
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      (window.cancelIdleCallback ?? clearTimeout)(idle);
+    };
+  }, []);
+  useEffect(() => {
+    if (!loaded || !playing || reduced) return;
+    const t = setInterval(() => !document.hidden && setOn((i) => (i + 1) % SLIDES.length), SLIDE_MS);
+    return () => clearInterval(t);
+  }, [loaded, playing, reduced]);
+  return (
+    <>
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        <div ref={layer} data-show={(loaded && playing) || undefined} className="absolute inset-x-0 -top-[6%] h-[112%]">
+          {SLIDES.map((sl, i) => {
+            const widths = bgWidths(sl.slot);
+            if (i > 0 && (!loaded || reduced)) return null;
+            return (
+              <picture key={sl.slot} className="about-slide absolute inset-0" data-on={i === on || undefined} data-lcp={i === 0 || undefined}>
+                <source type="image/avif" srcSet={setOf(`bg-${sl.slot}`, widths, "avif")} sizes={BG_SIZES} />
+                <img
+                  src={fileOf(`bg-${sl.slot}`, widths[Math.floor(widths.length / 2)], "webp")}
+                  srcSet={setOf(`bg-${sl.slot}`, widths, "webp")}
+                  sizes={BG_SIZES}
+                  alt={sl.alt}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  decoding={i === 0 ? "sync" : "async"}
+                  className="h-full w-full object-cover"
+                />
+              </picture>
+            );
+          })}
+        </div>
+        <div className="absolute inset-0" style={{ backgroundImage: HERO_SHADE }} />
+      </div>
+      {/* The controls (not under reduced motion): a dot per scene and Pause. Above the copy; phones: near the top
+          (the fixed contact bar covers the hero's foot there), from 768 px: bottom-right. */}
+      <div className="absolute right-4 top-20 z-20 flex items-center gap-1 rounded-full border border-white/20 bg-deep-grid/70 p-1 backdrop-blur-sm motion-reduce:hidden md:bottom-5 md:right-8 md:top-auto">
+        {SLIDES.map((sl, i) => (
+          <button
+            key={sl.slot}
+            type="button"
+            onClick={() => {
+              setLoaded(true);
+              setOn(i);
+            }}
+            aria-label={`Show background ${i + 1} of ${SLIDES.length}`}
+            aria-current={i === on || undefined}
+            className="group grid h-11 w-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+          >
+            <span aria-hidden="true" className={`block h-2.5 rounded-full transition-[width,background-color] duration-base ${i === on ? "w-6 bg-accent" : "w-2.5 bg-white/50 group-hover:bg-white"}`} />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          aria-pressed={!playing}
+          aria-label={playing ? "Pause background slideshow" : "Play background slideshow"}
+          className="grid h-11 w-11 place-items-center rounded-full text-white hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+        >
+          {playing ? <Pause aria-hidden="true" className="h-4 w-4" strokeWidth={2.2} /> : <Play aria-hidden="true" className="h-4 w-4" strokeWidth={2.2} />}
+        </button>
+      </div>
+    </>
+  );
+}
+
 const PAD2 = (n) => String(n).padStart(2, "0");
 const H2 = "text-h1 font-semibold text-white text-balance";
 const LINK = "group/arrow inline-flex min-h-11 items-center gap-1.5 text-button font-semibold text-accent hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4";
@@ -197,9 +473,7 @@ function Hero() {
   });
   return (
     <section ref={root} data-intro={intro} data-ground="dark" className="relative isolate flex min-h-[min(calc(100svh-4rem),75rem)] flex-col overflow-hidden bg-deep-grid text-white">
-      <div className="absolute inset-0 -z-10">
-        <Backdrop slot="hero" file="bg-about-hero.png" alt="Illustrative image: a solar park, transmission towers and a substation at dusk" shade={HERO_SHADE} eager />
-      </div>
+      <HeroSlides />
       <div className="container-site flex w-full flex-1 flex-col pb-24 pt-8 md:pt-10">
         {/* The page's h1 and the breadcrumbs on one row, as on every page hero. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -387,14 +661,18 @@ export default function About() {
             </div>
           </div>
         </div>
-        {/* Runs past the content grid, off the right edge of the page. */}
-        <figure
-          data-sr
-          className="ml-6 mt-16 overflow-hidden rounded-l-[2rem] md:ml-10 lg:ml-[max(10rem,calc((100%-1440px)/2+14rem))] lg:mt-20"
-          style={{ backgroundImage: "linear-gradient(to top, rgb(9 28 22 / 0.55) 4%, transparent 22%), radial-gradient(75% 95% at 55% 62%, color-mix(in srgb, var(--color-signal) 22%, var(--color-ink)), var(--color-forest) 78%)" }}
-        >
-          <Picture name="tcl-lineup" sizes="(min-width: 1024px) 900px, 92vw" alt="TCL BlueArk X1 home battery stack, X5 and W10 commercial and industrial cabinets, side by side at true relative scale" className="mx-auto h-auto w-full max-w-[56rem] px-4 pt-8 pb-4 lg:px-10 lg:pt-12" />
-        </figure>
+        {/* The line-up, centred in the content area, a "+" on each product. */}
+        <div className="container-site mt-16 lg:mt-20">
+          <figure
+            data-sr
+            className="rounded-[2rem] px-4 pb-4 pt-8 lg:px-10 lg:pt-12"
+            style={{ backgroundImage: "linear-gradient(to top, rgb(9 28 22 / 0.55) 4%, transparent 22%), radial-gradient(75% 95% at 50% 62%, color-mix(in srgb, var(--color-signal) 22%, var(--color-ink)), var(--color-forest) 78%)" }}
+          >
+            <div className="mx-auto max-w-[56rem]">
+              <LineupSpots />
+            </div>
+          </figure>
+        </div>
         <div className="container-site pb-section pt-14 lg:pt-20">
           <dl className="grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3 md:gap-6">
             <div data-sr className="flex flex-col-reverse gap-2">

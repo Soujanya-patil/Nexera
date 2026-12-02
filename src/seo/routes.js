@@ -179,6 +179,8 @@ const PAGES = [
   {
     path: "/about",
     label: "About",
+    // Preload the hero's first scene (its AVIF set, from the rendered <picture data-lcp>): the LCP image.
+    lcpPreload: true,
     h1: "About Nexera Powertech",
     title: "About Nexera Powertech | BESS Distributor in India",
     description:
