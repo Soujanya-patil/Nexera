@@ -1,0 +1,18 @@
+{
+ "commercial-industrial": {
+  "REQUIRE_EMAIL": true,
+  "REQUIRE_STATE": true
+ },
+ "residential": {
+  "REQUIRE_EMAIL": true,
+  "REQUIRE_STATE": true
+ },
+ "utility-scale": {
+  "REQUIRE_EMAIL": true,
+  "REQUIRE_STATE": true
+ },
+ "hospitals": {
+  "REQUIRE_EMAIL": true,
+  "REQUIRE_STATE": true
+ }
+}

@@ -1,0 +1,32 @@
+# NexEra landing pages, served at /lp/ (written by expo-landing scripts/build-lp.mjs; do not edit here).
+# Campaign pages: never in search (X-Robots-Tag here and the robots meta tag in each page), but not blocked in
+# robots.txt, so Google Ads can crawl them. Not in the sitemap or the site's menus.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /lp/
+  # A folder's own rewrite rules replace the site root's, so the root's www -> bare host rule is repeated here.
+  # It only matches the www host and sends to the bare one: it cannot match its own result.
+  RewriteCond %{HTTP_HOST} ^www\.nexerapower\.com$ [NC]
+  RewriteRule ^(.*)$ https://nexerapower.com/lp/$1 [R=301,L,NE]
+  # A page without its trailing slash -> with it (one hop, query string kept). Only the four exact names, and the
+  # target ends in a slash, so it cannot match again.
+  RewriteRule ^(commercial-industrial|residential|utility-scale|hospitals)$ /lp/$1/ [R=301,L]
+  # /lp/ itself has no page.
+  RewriteRule ^$ - [R=404,L]
+  # Anything else is a real file or folder, or a 404 (the site's 404 page).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # The pages: always revalidated, so a new deploy shows at once (they name hashed files that change).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
