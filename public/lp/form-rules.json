@@ -1,18 +1,22 @@
 {
  "commercial-industrial": {
   "REQUIRE_EMAIL": true,
-  "REQUIRE_STATE": true
+  "REQUIRE_STATE": true,
+  "REQUIRE_CITY": false
  },
  "residential": {
   "REQUIRE_EMAIL": true,
-  "REQUIRE_STATE": true
+  "REQUIRE_STATE": true,
+  "REQUIRE_CITY": false
  },
  "utility-scale": {
   "REQUIRE_EMAIL": true,
-  "REQUIRE_STATE": true
+  "REQUIRE_STATE": true,
+  "REQUIRE_CITY": false
  },
  "hospitals": {
   "REQUIRE_EMAIL": true,
-  "REQUIRE_STATE": true
+  "REQUIRE_STATE": true,
+  "REQUIRE_CITY": false
  }
 }
