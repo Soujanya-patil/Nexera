@@ -9,13 +9,17 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /lp/
+  # The Utility page's old address (renamed 2026-12-24): /lp/utility-scale, /lp/utility-scale/ and anything under it
+  # -> https://nexerapower.com/lp/utility/ in one hop from either host (query string kept). Before the www rule, so
+  # www + old address is not two hops. It matches before any file check, so even a left-over old folder is never served.
+  RewriteRule ^utility-scale(/.*)?$ https://nexerapower.com/lp/utility/ [R=301,L]
   # A folder's own rewrite rules replace the site root's, so the root's www -> bare host rule is repeated here.
   # It only matches the www host and sends to the bare one: it cannot match its own result.
   RewriteCond %{HTTP_HOST} ^www\.nexerapower\.com$ [NC]
   RewriteRule ^(.*)$ https://nexerapower.com/lp/$1 [R=301,L,NE]
   # A page without its trailing slash -> with it (one hop, query string kept). Only the four exact names, and the
   # target ends in a slash, so it cannot match again.
-  RewriteRule ^(commercial-industrial|residential|utility-scale|hospitals)$ /lp/$1/ [R=301,L]
+  RewriteRule ^(commercial-industrial|residential|utility|hospitals)$ /lp/$1/ [R=301,L]
   # /lp/ itself has no page.
   RewriteRule ^$ - [R=404,L]
   # Anything else is a real file or folder, or a 404 (the site's 404 page).

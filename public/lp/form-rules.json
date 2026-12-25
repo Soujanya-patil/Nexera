@@ -9,7 +9,7 @@
   "REQUIRE_STATE": true,
   "REQUIRE_CITY": false
  },
- "utility-scale": {
+ "utility": {
   "REQUIRE_EMAIL": true,
   "REQUIRE_STATE": true,
   "REQUIRE_CITY": false
