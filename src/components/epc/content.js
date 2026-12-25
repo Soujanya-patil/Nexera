@@ -73,7 +73,7 @@ export const JOURNEY = [
     title: "Deploy",
     icon: Truck,
     copy: "Add battery storage without building a supply chain from scratch.",
-    detail: "Your systems come through NEXERA as an authorised TCL and Hithium partner, so your team can focus on the project on site.",
+    detail: "Your systems come through NexEra PowerTech as an authorised TCL and Hithium partner, so your team can focus on the project on site.",
     photo: "deploy",
     focus: "80% 50%",
     alt: "Crane placing a battery storage container on site",

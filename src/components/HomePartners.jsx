@@ -85,7 +85,7 @@ export default function HomePartners() {
           </p>
           <AnimatedText id="partners-title" className="mt-eyebrow text-h2 font-semibold text-ink">Authorised TCL and Hithium Distributor in India</AnimatedText>
           <p data-e="desc" className="mt-heading max-w-measure text-copy">
-            Nexera Powertech is an authorised partner of TCL and Hithium, two established battery and energy-storage
+            NexEra PowerTech is an authorised partner of TCL and Hithium, two established battery and energy-storage
             manufacturers. We hold spares stock in India and provide design, commissioning, warranty-claim support and
             installer training, so you deal with one local team. See our{" "}
             <Link to="/partners/tcl" className="font-medium text-accent underline-offset-4 hover:underline focus-visible:underline">

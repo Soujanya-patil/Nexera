@@ -46,8 +46,8 @@ const SERVICES = [
   },
   {
     title: "Training and enablement",
-    text: "The NexEra Training Academy is a dedicated hands-on training centre for commercial and industrial battery storage, opening in Kalaburagi in 2027.",
-    links: [{ text: "NexEra Training Academy", to: "/service-training#training" }],
+    text: "The NexEra PowerTech Training Academy is a dedicated hands-on training centre for commercial and industrial battery storage, opening in Kalaburagi in 2027.",
+    links: [{ text: "NexEra PowerTech Training Academy", to: "/service-training#training" }],
     image: "w10-doors-open",
     alt: "TCL BlueArk W10 with its doors open, showing the battery modules",
   },
@@ -478,7 +478,7 @@ function Hero() {
         {/* The page's h1 and the breadcrumbs on one row, as on every page hero. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <h1 data-a className="shrink-0 eyebrow text-label">
-            About Nexera Powertech
+            About NexEra PowerTech
           </h1>
           <Crumbs trail={[["About", "/about"]]} />
         </div>
@@ -545,7 +545,7 @@ function VisionTabs() {
       body: (
         <div className="space-y-4">
           <p className="text-h3 font-medium leading-snug text-white">We don’t just ship equipment.</p>
-          <p className="text-body text-paper/85">A battery system is only as good as its design and commissioning. NexEra stands behind every project.</p>
+          <p className="text-body text-paper/85">A battery system is only as good as its design and commissioning. NexEra PowerTech stands behind every project.</p>
         </div>
       ),
     },
@@ -653,7 +653,7 @@ export default function About() {
             </div>
             <div className="lg:pt-16">
               <p data-sr className="text-lead text-paper/90">
-                NexEra PowerTech is an energy storage company built by people who have spent 15+ years in Indian solar. Our promoters have designed, installed and maintained solar plants, traded solar modules at container scale, and distributed inverters across the country. We know what works on Indian rooftops and factory floors, and what fails. NexEra brings that experience to battery energy storage (BESS).
+                NexEra PowerTech is an energy storage company built by people who have spent 15+ years in Indian solar. Our promoters have designed, installed and maintained solar plants, traded solar modules at container scale, and distributed inverters across the country. We know what works on Indian rooftops and factory floors, and what fails. NexEra PowerTech brings that experience to battery energy storage (BESS).
               </p>
               <p data-sr className="mt-6 text-body text-paper/80">
                 We are an authorised distributor of TCL and Hithium, two leading global energy storage manufacturers. We supply their systems across India and back each one with local design, commissioning, training and service.
@@ -835,7 +835,7 @@ export default function About() {
             <li data-sr className="flex flex-col rounded-[2rem] border border-white/10 bg-forest p-8">
               <GraduationCap aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.6} />
               <h3 className="mt-6 text-h3 font-semibold text-white">Kalaburagi</h3>
-              <p className="mt-2 text-body text-paper/80">NexEra Training Academy, opening 2027</p>
+              <p className="mt-2 text-body text-paper/80">NexEra PowerTech Training Academy, opening 2027</p>
             </li>
           </ul>
           <div data-sr className="mt-8 flex flex-col gap-x-8 gap-y-1 sm:flex-row sm:flex-wrap sm:items-center">

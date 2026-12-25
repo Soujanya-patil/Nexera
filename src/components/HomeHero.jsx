@@ -148,7 +148,7 @@ const STORY_Q = "(min-width: 1024px) and (min-height: 640px) and (prefers-reduce
 const STORY_VH = 300;
 const SEEK_TIMEOUT_MS = 250; // a seek that hasn't reported back by now is treated as lost
 const STAGES = [
-  { label: "Intro", at: 0, caption: "NEXERA battery energy storage cabinet" },
+  { label: "Intro", at: 0, caption: "NexEra PowerTech battery energy storage cabinet" },
   { label: "Reveal", at: 0.08, caption: "The cabinet opens" },
   { label: "Explore", at: 0.4, caption: "Stacked battery modules and power electronics" },
   { label: "Safety", at: 0.5, caption: "Protection components, named as in the OEM protection architecture" },
@@ -759,7 +759,7 @@ export default function HomeHero() {
                   muted
                   playsInline
                   preload={videoReady || story ? "auto" : "none"}
-                  aria-label="NEXERA battery energy storage cabinet opening to reveal its stacked battery modules and power electronics"
+                  aria-label="NexEra PowerTech battery energy storage cabinet opening to reveal its stacked battery modules and power electronics"
                   className="h-full w-full object-contain transition-opacity duration-fast"
                 />
                 {/* The closing clip sits exactly over the opening one and is only made visible while it plays

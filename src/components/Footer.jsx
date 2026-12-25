@@ -97,7 +97,7 @@ export default function Footer() {
       <div className="border-t border-line">
         {/* Phones: room at the end for the bottom action bar (MobileBar: 4rem + the home indicator). */}
         <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 text-micro text-muted max-md:pb-[calc(1.25rem+4rem+env(safe-area-inset-bottom))]">
-          <p>© {new Date().getFullYear()} Nexera Powertech Private Limited. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} NexEra PowerTech Private Limited. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {/* Legal: the two pages (not while they are in review, lib/legal), then Cookie settings (reopens
                 the cookie consent banner, lib/analytics). */}

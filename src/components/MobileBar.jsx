@@ -24,7 +24,7 @@ import { useBottomInset } from "../lib/floatingBottom";
  * click_whatsapp with link_placement "mobile_bar", and click_enquire.
  */
 const digits = PHONE.replace(/\D/g, "");
-const WHATSAPP = digits ? `https://wa.me/${digits}?text=Hi%20NEXERA%2C%20I%27m%20interested%20in%20battery%20storage` : null;
+const WHATSAPP = digits ? `https://wa.me/${digits}?text=Hi%20NexEra%20PowerTech%2C%20I%27m%20interested%20in%20battery%20storage` : null;
 const SEGMENT = { "/solutions/residential": "residential", "/solutions/commercial-industrial": "ci", "/solutions/utility-scale": "utility" };
 
 function enquireHref(pathname) {

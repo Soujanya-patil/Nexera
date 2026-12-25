@@ -52,7 +52,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -95,7 +95,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -142,7 +142,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -193,7 +193,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -236,7 +236,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -279,7 +279,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -318,7 +318,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -365,7 +365,7 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
@@ -408,14 +408,14 @@ export const BLOG_POST_META = [
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   },
   {
     "slug": "tcl-blueark-hithium-bess-solutions-india",
     "title": "TCL BlueArk & Hithium BESS in India: Product Guide",
-    "description": "Explore TCL BlueArk X5, W10 and Hithium C&I and utility-scale battery storage available in India through Nexera, with specs, uses and how to choose.",
+    "description": "Explore TCL BlueArk X5, W10 and Hithium C&I and utility-scale battery storage available in India from NexEra PowerTech: specs, uses and how to choose.",
     "shortTitle": "TCL BlueArk and Hithium in India",
     "eyebrow": "Product Insight",
     "minutes": 8,
@@ -447,11 +447,11 @@ export const BLOG_POST_META = [
       },
       {
         "id": "what-nexera-adds",
-        "h2": "What Nexera adds"
+        "h2": "What NexEra PowerTech adds"
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera"
+        "h2": "Talk to NexEra PowerTech"
       }
     ]
   }

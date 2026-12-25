@@ -156,7 +156,7 @@ export function CompareDialog({ ids, open, onClose }) {
           </table>
         </div>
         <p className="border-t border-line px-5 py-3 text-micro text-copy sm:px-6">
-          — means the value isn't stated in the manufacturer's documentation available to us. Ask NEXERA for full specifications.
+          — means the value isn't stated in the manufacturer's documentation available to us. Ask NexEra PowerTech for full specifications.
         </p>
       </div>
     </dialog>

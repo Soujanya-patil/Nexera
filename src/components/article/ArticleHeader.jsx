@@ -73,7 +73,7 @@ export default function ArticleHeader({ a, play = "now", reveal = false }) {
           {/* Author, then the published date (and the updated one, where it differs) — or, for a post in
               review (data/articles.js PUBLISH), that it isn't published yet — and the reading time. */}
           <p className="article-byline mt-6 text-small text-paper/75">
-            By Nexera Powertech ·{" "}
+            By NexEra PowerTech ·{" "}
             {a.datePublished ? (
               <>
                 Published <time dateTime={a.datePublished}>{formatDate(a.datePublished)}</time> ·{" "}

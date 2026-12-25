@@ -47,11 +47,11 @@ export default function SellTable() {
           Products You Can Sell
         </AnimatedText>
         <p data-sr className="mt-heading max-w-measure text-body text-copy">
-          TCL and Hithium design and manufacture every system; NEXERA supplies them in India as an authorised partner.
+          TCL and Hithium design and manufacture every system; NexEra PowerTech supplies them in India as an authorised partner.
         </p>
         <div data-sr className="mt-10 overflow-hidden rounded-card border border-line">
           <table className="w-full text-left text-small max-sm:block">
-            <caption className="sr-only">Systems a NEXERA BESS distributor can sell, by segment</caption>
+            <caption className="sr-only">Systems a NexEra PowerTech BESS distributor can sell, by segment</caption>
             <thead className="bg-ice text-ink max-sm:sr-only">
               <tr>
                 {COLS.map((c) => (

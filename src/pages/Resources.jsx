@@ -27,11 +27,12 @@ const faqs = RESOURCES_FAQ;
 const articles = [
   "What Is C&I Battery Storage and Why Bangalore Businesses Are Adopting It",
   "TCL BlueArk W10 vs X5: Which Fits Your Project?",
-  "How Battery Storage Cuts Demand Charges for Indian Factories",
+  // Written: the card carries the article's own title and links to it.
+  { title: "Peak Shaving with BESS: How Batteries Cut Demand Charges for Indian Industries", to: "/blog/peak-shaving-demand-charges-bess" },
   "Liquid-Cooled vs Air-Cooled BESS: What EPCs Should Know",
 ];
 
-const TITLE = "Datasheets, answers, and the latest from Nexera";
+const TITLE = "Datasheets, answers, and the latest from NexEra PowerTech";
 // The hub's sections, in page order, and the tone the page shifts to while each is read.
 const SECTIONS = [
   { id: "datasheets", label: "Datasheets", tone: "grey" },

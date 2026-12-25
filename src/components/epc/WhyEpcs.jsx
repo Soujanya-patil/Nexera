@@ -15,7 +15,7 @@ export default function WhyEpcs() {
   return (
     <section aria-labelledby="why-epcs-title" className="bg-paper py-section">
       <div className="container-site">
-        <p className="eyebrow text-muted">Why EPCs partner with NEXERA</p>
+        <p className="eyebrow text-muted">Why EPCs partner with NexEra PowerTech</p>
         <AnimatedText id="why-epcs-title" className="mt-3 max-w-2xl text-h2 font-semibold text-ink">
           A BESS Partner Built Around Your Project.
         </AnimatedText>

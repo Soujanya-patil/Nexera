@@ -21,13 +21,13 @@ export default function WhyPartner() {
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
           <div>
-            <p className="eyebrow text-muted">Why partner with NEXERA</p>
+            <p className="eyebrow text-muted">Why partner with NexEra PowerTech</p>
             <AnimatedText id="why-partner" className="mt-3 text-h2 font-semibold text-ink">
               Built by an EPC, for EPCs.
             </AnimatedText>
           </div>
           <p className="max-w-xl text-body text-copy">
-            NEXERA was founded to solve{" "}
+            NexEra PowerTech was founded to solve{" "}
             <Link
               to="/about"
               className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2"

@@ -45,7 +45,7 @@ export default function TechPartners() {
             Global Technology. Local Execution.
           </AnimatedText>
           <p className="mt-4 max-w-md text-body text-copy">
-            The systems are designed and manufactured by our technology partners. NEXERA is their authorised partner —
+            The systems are designed and manufactured by our technology partners. NexEra PowerTech is their authorised partner —
             bringing the technology to your projects with design, commissioning and after-sales support in India.
           </p>
 
@@ -98,7 +98,7 @@ export default function TechPartners() {
         >
           <div key={active} className="journey-detail flex h-full flex-col p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="eyebrow text-muted">{partner.name} · in the NEXERA catalogue</p>
+              <p className="eyebrow text-muted">{partner.name} · in the NexEra PowerTech catalogue</p>
               <ul className="flex flex-wrap gap-1.5" aria-label="Applications">
                 {apps.map((a) => (
                   <li key={a} className="rounded-full bg-ice px-2.5 py-0.5 text-micro font-medium text-copy">

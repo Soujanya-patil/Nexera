@@ -335,7 +335,7 @@ export default function Products() {
               </span>
             </h1>
             <p data-a="desc" className="mt-heading max-w-measure text-body text-paper/80">
-              Explore BESS solutions from NEXERA&rsquo;s technology partners for residential, commercial &amp; industrial, and utility-scale applications.
+              Explore BESS solutions from NexEra PowerTech&rsquo;s technology partners for residential, commercial &amp; industrial, and utility-scale applications.
             </p>
             <div data-a="cta" className="mt-8 inline-block">
               <button
@@ -413,7 +413,7 @@ export default function Products() {
             <LiveCount count={visibleCount} total={LISTED.length} />
           </div>
           <p className="mt-3 max-w-2xl text-micro text-muted">
-            NEXERA is an authorised solution provider and distributor. Every system here is designed and manufactured by
+            NexEra PowerTech is an authorised solution provider and distributor. Every system here is designed and manufactured by
             the technology partner named on it.
           </p>
 

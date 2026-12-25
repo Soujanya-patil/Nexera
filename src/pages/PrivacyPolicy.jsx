@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
   return (
     <LegalPage title="Privacy Policy" crumb="Privacy Policy">
       <p>
-        Nexera Powertech Private Limited (&ldquo;Nexera&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website nexerapower.com. This policy explains
+        NexEra PowerTech Private Limited (&ldquo;NexEra PowerTech&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) runs the website nexerapower.com. This policy explains
         what information we collect through the website, how we use it and the choices you have.
       </p>
 
@@ -74,7 +74,7 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Contact us">
         <address className="not-italic">
-          Nexera Powertech Private Limited
+          NexEra PowerTech Private Limited
           <br />
           {ADDRESS}
           <br />

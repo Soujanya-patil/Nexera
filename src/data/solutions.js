@@ -37,7 +37,7 @@ export const SOLUTION_PAGES = {
 // ("From a single home to a utility-scale plant"); Home FAQ ("an authorised distributor of TCL and Hithium"); About
 // ("We supply their systems across India and back each one with local design, commissioning, training and service").
 export const HUB_LEAD =
-  "NEXERA supplies battery energy storage systems (BESS) for India's homes, businesses and grids, from a single home to a utility-scale plant. We are an authorised distributor of TCL and Hithium: we supply their systems across India and back each one with local design, commissioning, training and service.";
+  "NexEra PowerTech supplies battery energy storage systems (BESS) for India's homes, businesses and grids, from a single home to a utility-scale plant. We are an authorised distributor of TCL and Hithium: we supply their systems across India and back each one with local design, commissioning, training and service.";
 
 export const HUB_SEGMENTS = [
   {
@@ -77,12 +77,12 @@ export const HUB_FAQ = [
     a: "A home battery stores electricity, usually from rooftop solar, so you can use it in the evening, at night or during a power cut. A C&I system serves a commercial or industrial site, for peak shaving, backup power or higher solar usage. A utility-scale system is grid-connected, typically in the MWh range.",
   },
   {
-    q: "Which systems does NEXERA offer for each segment?",
+    q: "Which systems does NexEra PowerTech offer for each segment?",
     // The three pages' "Which … does NEXERA offer" answers; Become a Partner FAQ (the 1022 kWh Cabinet at utility scale).
-    a: "For homes, the TCL BlueArk X1. For C&I projects, the TCL BlueArk X5, W10 and X10 and the Hithium ∞Power 1022 kWh Cabinet. For utility-scale projects, the Hithium ∞Power 6.25 MWh and the 1022 kWh Cabinet. NEXERA supplies them all in India as an authorised distributor.",
+    a: "For homes, the TCL BlueArk X1. For C&I projects, the TCL BlueArk X5, W10 and X10 and the Hithium ∞Power 1022 kWh Cabinet. For utility-scale projects, the Hithium ∞Power 6.25 MWh and the 1022 kWh Cabinet. NexEra PowerTech supplies them all in India as an authorised distributor.",
   },
   {
-    q: "What information does NEXERA need to size a system?",
+    q: "What information does NexEra PowerTech need to size a system?",
     // C&I FAQ; Home FAQ ("The sizing covers …").
     a: "For a commercial or industrial site: your monthly electricity bill, sanctioned load, a 15-minute load profile and any existing or planned solar capacity. The sizing covers load analysis, a right-sized configuration and a project single-line diagram, including earthing and neutral layout.",
     links: [{ text: "a 15-minute load profile", to: "/blog/how-bess-is-designed-and-sized" }],
@@ -90,13 +90,13 @@ export const HUB_FAQ = [
   {
     q: "Can a BESS work with an existing solar or wind plant?",
     // Utility FAQ; Why India needs BESS FAQ ("The method depends on whether the system is AC-coupled or DC-coupled").
-    a: "Yes. A BESS can be added to existing or new renewable plants. The method depends on whether the system is AC-coupled or DC-coupled. The right configuration depends on the plant's generation profile, grid connection and operating objective, which NEXERA assesses at the start of the project.",
+    a: "Yes. A BESS can be added to existing or new renewable plants. The method depends on whether the system is AC-coupled or DC-coupled. The right configuration depends on the plant's generation profile, grid connection and operating objective, which NexEra PowerTech assesses at the start of the project.",
     links: [{ text: "AC-coupled or DC-coupled", to: "/blog/dc-coupled-vs-ac-coupled-vs-hybrid-bess" }],
   },
   {
     q: "Who manufactures, installs and supports these systems?",
     // C&I FAQ; Home FAQ ("EPC partners carry out the installation", "We register every system and handle warranty claims …").
-    a: "TCL and Hithium design and manufacture the systems. NEXERA supplies them in India and provides design, commissioning, training and after-sales support. EPC partners carry out the installation. We register every system and handle warranty claims with the manufacturer on your behalf.",
+    a: "TCL and Hithium design and manufacture the systems. NexEra PowerTech supplies them in India and provides design, commissioning, training and after-sales support. EPC partners carry out the installation. We register every system and handle warranty claims with the manufacturer on your behalf.",
     links: [{ text: "design, commissioning, training and after-sales support", to: "/service-training" }],
   },
 ];
@@ -111,16 +111,16 @@ export const UTILITY_FAQ = [
     a: "Duration is energy capacity divided by power rating. A 4-hour system can deliver its rated power for about four hours, which suits longer evening peaks and renewable firming.",
   },
   {
-    q: "Which utility-scale platforms does NEXERA offer?",
-    a: "NEXERA offers utility-scale systems from Hithium: the ∞Power 6.25 MWh.",
+    q: "Which utility-scale platforms does NexEra PowerTech offer?",
+    a: "NexEra PowerTech offers utility-scale systems from Hithium: the ∞Power 6.25 MWh.",
   },
   {
     q: "Can utility BESS work with an existing solar or wind plant?",
-    a: "Yes. Storage can be added to existing or new renewable plants. The right configuration depends on the plant's generation profile, grid connection and operating objective, which NEXERA assesses at the start of the project.",
+    a: "Yes. Storage can be added to existing or new renewable plants. The right configuration depends on the plant's generation profile, grid connection and operating objective, which NexEra PowerTech assesses at the start of the project.",
   },
   {
-    q: "Does NEXERA manufacture these systems?",
-    a: "No. Hithium designs and manufactures the systems. NEXERA supplies them in India and supports sizing, engineering, commissioning and lifecycle service.",
+    q: "Does NexEra PowerTech manufacture these systems?",
+    a: "No. Hithium designs and manufactures the systems. NexEra PowerTech supplies them in India and supports sizing, engineering, commissioning and lifecycle service.",
   },
 ];
 
@@ -134,16 +134,16 @@ export const CI_FAQ = [
     a: "The battery discharges during your highest-demand periods, lowering the peak drawn from the grid. Where your tariff includes demand charges, this can reduce your bill.",
   },
   {
-    q: "What information does NEXERA need to size a system?",
+    q: "What information does NexEra PowerTech need to size a system?",
     a: "Your monthly electricity bill, sanctioned load, a 15-minute load profile and any existing or planned solar capacity.",
   },
   {
-    q: "Which brands does NEXERA offer for C&I projects?",
+    q: "Which brands does NexEra PowerTech offer for C&I projects?",
     a: "TCL (BlueArk X5, W10 and X10) and Hithium (∞Power 1022 kWh Cabinet).",
   },
   {
-    q: "Does NEXERA manufacture these systems?",
-    a: "No. TCL and Hithium design and manufacture the systems. NEXERA supplies them in India and provides design, commissioning, training and after-sales support.",
+    q: "Does NexEra PowerTech manufacture these systems?",
+    a: "No. TCL and Hithium design and manufacture the systems. NexEra PowerTech supplies them in India and provides design, commissioning, training and after-sales support.",
   },
 ];
 
@@ -158,14 +158,14 @@ export const RESIDENTIAL_FAQ = [
   },
   {
     q: "Will home battery backup keep my appliances running during a power cut?",
-    a: "A system with backup capability keeps selected essential loads such as lights, fans, refrigerators and Wi-Fi running. How long depends on battery size and connected load, which NEXERA helps you plan.",
+    a: "A system with backup capability keeps selected essential loads such as lights, fans, refrigerators and Wi-Fi running. How long depends on battery size and connected load, which NexEra PowerTech helps you plan.",
   },
   {
     q: "Is there a government subsidy for rooftop solar?",
     a: "Under PM Surya Ghar: Muft Bijli Yojana, Central Financial Assistance is available for residential rooftop solar, as shown above. Check the National Portal for current rules.",
   },
   {
-    q: "Which home battery brands does NEXERA offer?",
-    a: "NEXERA offers residential energy storage from TCL (BlueArk X1).",
+    q: "Which home battery brands does NexEra PowerTech offer?",
+    a: "NexEra PowerTech offers residential energy storage from TCL (BlueArk X1).",
   },
 ];

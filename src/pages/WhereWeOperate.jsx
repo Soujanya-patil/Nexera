@@ -20,7 +20,7 @@ export default function WhereWeOperate() {
         eyebrow="Where We Operate"
         crumb="Where We Operate"
         title="A growing footprint across India"
-        subtitle="NEXERA, an authorised distributor of TCL and Hithium battery energy storage systems, has its head office in Bengaluru, Karnataka, with a technician training centre opening in Kalaburagi in 2027."
+        subtitle="NexEra PowerTech, an authorised distributor of TCL and Hithium battery energy storage systems, has its head office in Bengaluru, Karnataka, with a technician training centre opening in Kalaburagi in 2027."
       />
 
       <section className="bg-white">
@@ -59,7 +59,7 @@ export default function WhereWeOperate() {
           <div data-sr className="mt-12 rounded-card bg-ice border border-line p-8 text-center">
             <p className="text-h4 font-semibold text-ink">Not in our network yet?</p>
             <p className="mt-1 text-small text-copy">
-              Apply to bring Nexera to your state.
+              Apply to bring NexEra PowerTech to your state.
             </p>
             <Link
               to="/become-a-partner"

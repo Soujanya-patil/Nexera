@@ -96,7 +96,7 @@ export default function SupportCapabilities() {
         <div className="container-site">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow text-muted">What NEXERA brings</p>
+              <p className="eyebrow text-muted">What NexEra PowerTech brings</p>
               <AnimatedText id="capabilities-title" className="mt-3 text-h2 font-semibold text-ink">
                 One Partner. Through the Project.
               </AnimatedText>

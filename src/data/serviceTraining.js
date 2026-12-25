@@ -6,7 +6,7 @@
 export const SERVICE_TRAINING_FAQ = [
   {
     q: "Where can EPC technicians get hands-on BESS training in South India?",
-    a: "At NEXERA's Kalaburagi Technician Training Centre, a hands-on BESS training centre for EPC technicians opening in 2027. Technicians will train on live TCL and Hithium hardware, not manuals and PDFs: installation and commissioning practice, electrical safety, and fault diagnosis and troubleshooting on live systems, with a certification path for field-ready technicians.",
+    a: "At NexEra PowerTech's Kalaburagi Technician Training Centre, a hands-on BESS training centre for EPC technicians opening in 2027. Technicians will train on live TCL and Hithium hardware, not manuals and PDFs: installation and commissioning practice, electrical safety, and fault diagnosis and troubleshooting on live systems, with a certification path for field-ready technicians.",
   },
 ];
 

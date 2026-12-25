@@ -182,7 +182,8 @@ const localBusiness = {
   },
 };
 // The branch office (Vijayanagar): its own LocalBusiness, a department of the Organization, with the same
-// phone, email and hours; hasMap is the Google Business Profile. Only on the LocalBusiness pages, next to it.
+// phone, email and hours; hasMap is the Google Business Profile. On every page (since 2026-12-25), next to the
+// Organization: both addresses are in every page's footer.
 const B = LOCAL_BUSINESS.branch;
 const BRANCH_ID = `${SITE_URL}/#${B.id}`;
 const branch = {
@@ -205,6 +206,7 @@ const branch = {
   openingHoursSpecification: localBusiness.openingHoursSpecification,
   hasMap: B.hasMap,
 };
+organization.department = { "@id": BRANCH_ID };
 localBusiness.department = { "@id": BRANCH_ID };
 if (!fs.existsSync(distFile(ORGANIZATION.logo))) problems.push(`Organization logo missing: dist${ORGANIZATION.logo}`);
 // A route's short name for breadcrumbs: its `label` (routes.js) where it has one, else its title up to
@@ -223,8 +225,7 @@ const breadcrumbs = (trail) => ({
 });
 const home = ROUTES.find((r) => r.path === "/");
 function graphFor(r) {
-  const nodes = [r?.localBusiness ? localBusiness : organization];
-  if (r?.localBusiness) nodes.push(branch);
+  const nodes = [r?.localBusiness ? localBusiness : organization, branch];
   if (!r) return nodes; // 404.html
   if (r.path === "/") {
     nodes.push({ "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: `${SITE_URL}/`, publisher: { "@id": ORG_ID } });
@@ -349,11 +350,11 @@ const contactLines = [
   ORGANIZATION.email && `Email: ${ORGANIZATION.email}`,
   `Head office: ${ORGANIZATION.address.street}, ${ORGANIZATION.address.locality}, ${ORGANIZATION.address.region} ${ORGANIZATION.address.postalCode}, India`,
 ].filter(Boolean);
-const llms = `# ${ORGANIZATION.name}
+const llms = `# ${ORGANIZATION.legalName}
 
 > ${ORGANIZATION.description}
 
-${ORGANIZATION.name} (NEXERA, nexerapower.com) is an authorised distributor of TCL and Hithium battery energy storage systems (BESS) in India. TCL and Hithium design and manufacture the systems. Nexera supplies them for homes, commercial and industrial sites and utility-scale projects, and provides system design and sizing, commissioning, training and after-sales support. EPC partners carry out the installation. Distributors are appointed all over India.
+${ORGANIZATION.legalName} (${ORGANIZATION.name}, nexerapower.com) is an authorised distributor of TCL and Hithium battery energy storage systems (BESS) in India. TCL and Hithium design and manufacture the systems. NexEra PowerTech supplies them for homes, commercial and industrial sites and utility-scale projects, and provides system design and sizing, commissioning, training and after-sales support. EPC partners carry out the installation. Distributors are appointed all over India.
 
 ## Main pages
 ${listed(["/", "/solutions", "/products", "/become-a-partner", "/blog", "/contact"])}

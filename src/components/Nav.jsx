@@ -125,7 +125,7 @@ export default function Nav() {
           {/* The logo is the way home on every page (there is no separate Home link). */}
           {/* The logo image names the link (its alt), so the image itself is never without a description. */}
           <Link to="/" className="inline-flex min-h-11 items-center">
-            <Logo alt="NEXERA Powertech home" className="h-9" />
+            <Logo alt="NexEra PowerTech home" className="h-9" />
           </Link>
           {/* The label sage, a step darker (80% sage, 20% black): ≥ 4.5:1 on the white bar and on its
               translucent scrolled ground — the plain sage was 4.6:1 at best, under 4.5:1 beside the hairline. */}

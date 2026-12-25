@@ -75,7 +75,7 @@ export default function EpcHero() {
             </span>
           </p>
           <p data-a="desc" className="mt-6 max-w-lg text-body text-paper/80">
-            Become a BESS distributor with NEXERA, an authorised partner for TCL and Hithium battery storage. We work with
+            Become a BESS distributor with NexEra PowerTech, an authorised partner for TCL and Hithium battery storage. We work with
             EPCs, solar distributors and electrical contractors, and we appoint distributors all over India. You get
             design, commissioning, training and after-sales support, so you can add BESS to your projects without building
             a supply chain from scratch.
@@ -88,7 +88,7 @@ export default function EpcHero() {
             </span>
             <span data-a="cta" className="inline-block">
               <MagneticButton to="/contact" variant="outline" arrow>
-                Talk to NEXERA
+                Talk to NexEra PowerTech
               </MagneticButton>
             </span>
             {/* One filled button per section: the third action is a text link. */}

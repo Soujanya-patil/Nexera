@@ -53,7 +53,7 @@ export default function NexeraLfp({ active, motion, mode, step }) {
   const compact = mode === "inline";
   return (
     <div ref={root} className={`flex h-full items-center justify-center ${compact ? "px-3" : "px-5"}`}>
-      <ul aria-label="NEXERA systems that use LFP cells" className={`grid w-full ${SYSTEMS.length > 1 ? "grid-cols-2" : "max-w-[12rem] grid-cols-1"} ${compact ? "gap-2" : "gap-3"}`}>
+      <ul aria-label="NexEra PowerTech systems that use LFP cells" className={`grid w-full ${SYSTEMS.length > 1 ? "grid-cols-2" : "max-w-[12rem] grid-cols-1"} ${compact ? "gap-2" : "gap-3"}`}>
         {SYSTEMS.map((s, i) => {
           const p = s.product && catalogue?.getProduct(s.product);
           const on = any && i === lit;

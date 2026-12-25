@@ -135,7 +135,7 @@ export default function PartnerJourney() {
     <>
       <p className="eyebrow text-label">Partnership journey</p>
       <AnimatedText id="journey-title" className="mt-3 text-h2 font-semibold">
-        How Your Project Moves With NEXERA
+        How Your Project Moves With NexEra PowerTech
       </AnimatedText>
     </>
   );

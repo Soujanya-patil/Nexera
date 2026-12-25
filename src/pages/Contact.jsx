@@ -146,7 +146,7 @@ export default function Contact() {
       <PageHeader
         eyebrow="Contact Us"
         crumb="Contact"
-        title="Talk to Nexera"
+        title="Talk to NexEra PowerTech"
         subtitle="Tell us what you need — we'll route it to the right team."
       />
 

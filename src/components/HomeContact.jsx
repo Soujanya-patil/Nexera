@@ -12,7 +12,7 @@ import { ADDRESS, BRANCH_ADDRESS } from "../data/business";
 import { STAGGER } from "../lib/tokens";
 
 // The phone bar's WhatsApp chat (MobileBar), from the same number.
-const WHATSAPP = `https://wa.me/${(CONTACT_PHONE || "").replace(/\D/g, "")}?text=Hi%20NEXERA%2C%20I%27m%20interested%20in%20battery%20storage`;
+const WHATSAPP = `https://wa.me/${(CONTACT_PHONE || "").replace(/\D/g, "")}?text=Hi%20NexEra%20PowerTech%2C%20I%27m%20interested%20in%20battery%20storage`;
 
 const TRUST = [
   { icon: BadgeCheck, text: "Authorised partner for TCL and Hithium." },
@@ -203,7 +203,7 @@ export default function HomeContact() {
             Get in touch
           </p>
           <h2 id={`${uid}-title`} data-sr className="mt-eyebrow text-h2 font-semibold">
-            Contact Nexera Powertech
+            Contact NexEra PowerTech
           </h2>
           <p data-sr className="mt-heading max-w-measure text-lead text-paper/80">
             Let&rsquo;s power your project

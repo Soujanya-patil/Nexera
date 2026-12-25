@@ -11,7 +11,7 @@
 import { PRODUCTS, partnerOf } from "./products";
 
 /** The hero's one line, for every partner (the partner-page brief). */
-export const PARTNER_LINE = "Available in India through NEXERA Powertech, an authorised distributor and solutions partner.";
+export const PARTNER_LINE = "Available in India through NexEra PowerTech, an authorised distributor and solutions partner.";
 
 export const PARTNER_PAGES = [
   {
@@ -90,11 +90,11 @@ export function partnerFaq(id) {
   return [
     {
       q: `Is ${page.name} available in India, and who supports it?`,
-      a: `Yes. ${brand} systems are available in India through NEXERA Powertech, an authorised distributor and solutions partner, with design, commissioning, training and after-sales support.`,
+      a: `Yes. ${brand} systems are available in India through NexEra PowerTech, an authorised distributor and solutions partner, with design, commissioning, training and after-sales support.`,
     },
     {
-      q: `Which ${page.name} systems does NEXERA offer?`,
-      a: `NEXERA offers these ${brand} systems: ${listOf(products.map((p) => p.name))}.`,
+      q: `Which ${page.name} systems does NexEra PowerTech offer?`,
+      a: `NexEra PowerTech offers these ${brand} systems: ${listOf(products.map((p) => p.name))}.`,
     },
   ];
 }

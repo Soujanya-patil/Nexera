@@ -81,7 +81,7 @@ function Hero() {
             Battery Energy Storage in Bengaluru &amp; Karnataka
           </h1>
           <p data-a className="mt-heading max-w-xl text-lead text-paper/90">
-            NEXERA supplies battery energy storage systems from TCL and Hithium to homes, businesses and utility projects across Karnataka, from our Bengaluru office.
+            NexEra PowerTech supplies battery energy storage systems from TCL and Hithium to homes, businesses and utility projects across Karnataka, from our Bengaluru office.
           </p>
           <div data-a className="mt-9 flex flex-wrap items-center gap-4">
             <MagneticButton to="/contact" arrow spotlight>
@@ -185,7 +185,7 @@ export default function LocationBengaluru() {
         id="support"
         tone="paper"
         title="How we support local projects"
-        intro="NEXERA's head office is in Bengaluru, with a technician training centre opening in Kalaburagi, Karnataka, in 2027."
+        intro="NexEra PowerTech's head office is in Bengaluru, with a technician training centre opening in Kalaburagi, Karnataka, in 2027."
       >
         <FeatureGrid columns={4} items={SUPPORT.map((s) => ({ ...s, icon: SUPPORT_ICONS[s.key] }))} />
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
@@ -202,7 +202,7 @@ export default function LocationBengaluru() {
         id="partners"
         tone="ice"
         title="Partner products"
-        intro="NEXERA brings systems from world-leading BESS manufacturers — TCL and Hithium — with products across residential, C&I and utility-scale segments."
+        intro="NexEra PowerTech brings systems from world-leading BESS manufacturers — TCL and Hithium — with products across residential, C&I and utility-scale segments."
       >
         <PartnerStrip partners={["tcl", "hithium"]} className="mt-12" />
         <div className="mt-10 text-center">

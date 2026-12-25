@@ -73,7 +73,7 @@ export default function HomeCta({ contactTo = "/contact" }) {
             Let&rsquo;s Build India&rsquo;s Energy Storage Future Together
           </h2>
           <p data-e="rest" className="mt-heading max-w-measure text-body text-paper/80">
-            Whether you&rsquo;re a solar EPC looking to partner, or an end customer exploring a solution, Nexera is your
+            Whether you&rsquo;re a solar EPC looking to partner, or an end customer exploring a solution, NexEra PowerTech is your
             trusted partner for BESS.
           </p>
         </div>

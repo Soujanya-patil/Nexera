@@ -16,7 +16,7 @@ import { PUBLISH, REVIEW_SUFFIX } from "./publish";
 const WHAT_IS_BESS_V1 = {
   key: "what-is-bess-v1",
   slug: "what-is-bess",
-  title: "What Is a BESS? Battery Energy Storage Explained | Nexera",
+  title: "What Is a BESS? Battery Storage Guide | NexEra PowerTech",
   description: "How battery energy storage systems (BESS) work and where they pay off for Indian homes, businesses and utilities.",
   shortTitle: "What Is a BESS?",
   eyebrow: "Guide",
@@ -53,7 +53,7 @@ const DRAFTS = import.meta.env.DEV
         key: "lfp-vs-nmc",
         slug: "lfp-vs-nmc",
         draft: true,
-        title: "LFP vs NMC Batteries for Energy Storage | NEXERA",
+        title: "LFP vs NMC for Energy Storage | NexEra PowerTech",
         description:
           "LFP vs NMC: how lithium iron phosphate (LiFePO4) and NMC batteries compare on safety, cycle life, energy density and cost for home and business storage.",
         shortTitle: "LFP vs NMC",
@@ -71,7 +71,7 @@ const DRAFTS = import.meta.env.DEV
           { id: "why-lfp", h2: "Why most energy storage systems use LFP" },
           { id: "how-long", h2: "How long does an LFP battery last?" },
           { id: "indoor-safety", h2: "Is LFP safer than NMC for indoor installation?" },
-          { id: "nexera-lfp", h2: "Which NEXERA systems use LFP?" },
+          { id: "nexera-lfp", h2: "Which NexEra PowerTech systems use LFP?" },
         ],
       },
       {
@@ -79,7 +79,7 @@ const DRAFTS = import.meta.env.DEV
         slug: "bess-safety-standards-india",
         // Waiting for the director's review and a final check of the official CEA notification.
         draft: true,
-        title: "BESS Safety Standards & Certification in India | NEXERA",
+        title: "BESS Safety Standards in India | NexEra PowerTech",
         description:
           "BESS safety in India explained: BIS registration, IEC 62619, IEC 62933, UL 9540A fire testing and the CEA safety rules for battery energy storage.",
         shortTitle: "BESS Safety Standards",

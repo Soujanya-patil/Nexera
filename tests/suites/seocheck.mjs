@@ -16,7 +16,7 @@ const KW = {
 };
 // Every listed product page: its intro line, both new headings and the support section.
 const PRODUCT_PAGES = ["tcl-blueark-x1", "tcl-blueark-x5", "tcl-blueark-w10", "tcl-blueark-x10", "hithium-power-cabinet-1022", "hithium-power-625"].map((id) => `/products/${id}`);
-for (const p of PRODUCT_PAGES) KW[p] = ["available in India through NEXERA, an authorised", "Who it’s for", "Typical applications", "NEXERA support in India", "What Is a BESS?"];
+for (const p of PRODUCT_PAGES) KW[p] = ["available in India through NexEra PowerTech, an authorised", "Who it’s for", "Typical applications", "NexEra PowerTech support in India", "What Is a BESS?"];
 let bad = 0;
 for (const p of ["/", "/solutions", "/solutions/commercial-industrial", "/solutions/residential", "/solutions/utility-scale", "/products", "/become-a-partner", "/service-training", "/where-we-operate", "/resources", "/locations/bengaluru", "/contact", ...(LEGAL_REVIEW ? [] : LEGAL_PATHS), ...PRODUCT_PAGES]) {
   const h = fs.readFileSync(file(p), "utf8");
@@ -96,7 +96,7 @@ console.log(`${bad ? "BAD " : "OK  "} visible breadcrumbs on ${crumbs} pages mat
   const want = ["", "solutions", "products", "become-a-partner", "blog", "contact"].map((p) => `https://nexerapower.com/${p}`);
   const missing = want.filter((u) => !links.includes(u));
   const money = t.match(/₹|\bRs\.?\s?\d|\bINR\b|\d+[- ]year (?:limited )?warranty|warranty (?:of|for) \d/i);
-  const ok = !broken.length && !missing.length && !money && /^# Nexera Powertech Private Limited\n\n> /.test(t);
+  const ok = !broken.length && !missing.length && !money && /^# NexEra PowerTech Private Limited\n\n> /.test(t);
   if (!ok) bad++;
   console.log(`${ok ? "OK  " : "BAD "} llms.txt: ${links.length} links, all in the sitemap; no prices or warranty years ${ok ? "" : JSON.stringify({ broken, missing, money })}`);
 }

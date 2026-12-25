@@ -28,7 +28,7 @@ export const BECOME_PARTNER_FAQ = [
     // Service & Training: "Local-first warranty handling — we manage the OEM relationship so your customer
     // relationship stays intact." Home partners: "We hold spares stock in India."
     q: "Who handles the warranty if an imported BESS fails in India?",
-    a: "NEXERA does. We register every system and handle warranty claims with the manufacturer on your behalf. Warranty handling is local-first: we manage the OEM relationship so your customer relationship stays intact, and we hold spares stock in India.",
+    a: "NexEra PowerTech does. We register every system and handle warranty claims with the manufacturer on your behalf. Warranty handling is local-first: we manage the OEM relationship so your customer relationship stays intact, and we hold spares stock in India.",
   },
   {
     // data/products.js applications; How It Works: "Trained only on the product lines matching your market."
@@ -53,5 +53,5 @@ export const DISTRIBUTOR_STEPS = [
   { title: "Onboard", copy: "Training on the TCL and Hithium product lines that match your market." },
   { title: "Secure your territory", copy: "Your region is mapped and formally protected." },
   { title: "Deliver your first project", copy: "Our engineers work your first sizing and commissioning with you." },
-  { title: "Grow with support", copy: "After-sales and warranty handling, with NEXERA managing the OEM relationship." },
+  { title: "Grow with support", copy: "After-sales and warranty handling, with NexEra PowerTech managing the OEM relationship." },
 ];

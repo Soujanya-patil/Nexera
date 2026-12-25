@@ -185,7 +185,7 @@ export default function SolutionsCI() {
         subheading="Intelligent Energy Storage for Commercial & Industrial Applications"
         body={[
           "Reduce peak demand. Store solar energy. Improve energy resilience. Take greater control of your electricity costs.",
-          "NEXERA brings together advanced C&I Battery Energy Storage Systems from TCL and Hithium, engineered for demanding commercial and industrial applications.",
+          "NexEra PowerTech brings together advanced C&I Battery Energy Storage Systems from TCL and Hithium, engineered for demanding commercial and industrial applications.",
         ]}
         tagline="Solar + Storage + Energy Management. Built for performance. Designed for scale."
         cta={{ label: "Explore C&I Solutions", target: "ci-products" }}
@@ -245,10 +245,10 @@ export default function SolutionsCI() {
 
       <Section
         id="partners"
-        mark="One NEXERA Energy Ecosystem"
+        mark="One NexEra PowerTech Energy Ecosystem"
         tone="ice"
         eyebrow="Our global technology partners"
-        title="Two Global Energy Storage Platforms. One NEXERA Energy Ecosystem."
+        title="Two Global Energy Storage Platforms. One NexEra PowerTech Energy Ecosystem."
         intro="We work with technology platforms that have significant global manufacturing, R&D and deployment experience."
       >
         <CardGrid columns={2}>
@@ -316,7 +316,7 @@ export default function SolutionsCI() {
             Serviceability: Wrench,
           }}
           className="mt-10 max-w-4xl"
-          caption="How NEXERA evaluates a BESS"
+          caption="How NexEra PowerTech evaluates a BESS"
           head={["What matters", "What we look at"]}
           rows={[
             ["Battery Chemistry", "LFP cell technology"],
@@ -385,7 +385,7 @@ export default function SolutionsCI() {
         mark="Engineer the Energy System"
         tone="ice"
         title="We Don't Just Sell a Battery. We Engineer the Energy System."
-        intro="A battery is only one part of a successful BESS project. NEXERA evaluates:"
+        intro="A battery is only one part of a successful BESS project. NexEra PowerTech evaluates:"
       >
         <NumberedSteps
           surface="bg-paper"
@@ -411,7 +411,7 @@ export default function SolutionsCI() {
         id="contact-ci"
         title="Your Factory. Your Loads. Your Energy Strategy."
         subheading="Let's design the right BESS for your business."
-        body="Share your monthly electricity bill, sanctioned load, 15-minute load profile and existing solar capacity, and NEXERA will help evaluate:"
+        body="Share your monthly electricity bill, sanctioned load, 15-minute load profile and existing solar capacity, and NexEra PowerTech will help evaluate:"
         checklist={CTA_TOPICS.ci}
         segment="ci"
         button={{ label: "Design My Energy Storage System", to: "/contact?intent=ci" }}

@@ -75,7 +75,7 @@ export const COMPARE_FIELDS = [
 const TCL_PRESENTATION = "TCL Digital Power Introduction (EU, 5 August 2026)";
 const HITHIUM_BROCHURE = "Hithium product brochure — all solutions and company presentation";
 // Lines added from the director-approved Solutions content, which was checked against the Hithium deck.
-const HITHIUM_CONTENT = "NEXERA Solutions content";
+const HITHIUM_CONTENT = "NexEra PowerTech Solutions content";
 
 export const PRODUCTS = [
   {

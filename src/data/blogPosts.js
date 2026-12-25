@@ -332,12 +332,12 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
               {
-                "b": "Nexera Powertech"
+                "b": "NexEra PowerTech"
               },
               " is an authorised partner of TCL and Hithium, supplying BESS across India with design support, commissioning and after-sales service. Whether you are a business planning storage or a solar EPC company adding batteries to your offer, ",
               {
@@ -346,7 +346,7 @@ export const POST_CONTENT = {
               },
               " or ",
               {
-                "a": "become a Nexera partner",
+                "a": "become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               },
               "."
@@ -355,12 +355,12 @@ export const POST_CONTENT = {
           {
             "actions": [
               {
-                "label": "Talk to a Nexera BESS expert",
+                "label": "Talk to a NexEra PowerTech BESS expert",
                 "to": "/contact",
                 "primary": true
               },
               {
-                "label": "Become a Nexera partner",
+                "label": "Become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               }
             ]
@@ -393,7 +393,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "How much does a BESS cost in India?",
-        "a": "Price depends on capacity (kWh), power rating (kW), brand, cooling type, PCS, site works and service terms. Share your load profile and electricity bills and Nexera will size the system and prepare a quotation."
+        "a": "Price depends on capacity (kWh), power rating (kW), brand, cooling type, PCS, site works and service terms. Share your load profile and electricity bills and NexEra PowerTech will size the system and prepare a quotation."
       },
       {
         "q": "Is a BESS safe?",
@@ -617,7 +617,7 @@ export const POST_CONTENT = {
               {
                 "b": "solar plus storage"
               },
-              " answer more customer questions: backup, peak-hour savings, zero-export compliance and diesel reduction. Nexera supports EPC partners across India with sizing checks, single-line diagrams, commissioning support, installer training and India spares stock. Read the ",
+              " answer more customer questions: backup, peak-hour savings, zero-export compliance and diesel reduction. NexEra PowerTech supports EPC partners across India with sizing checks, single-line diagrams, commissioning support, installer training and India spares stock. Read the ",
               {
                 "a": "partner programme details",
                 "to": "/become-a-partner"
@@ -645,11 +645,11 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
-              "Nexera Powertech supplies ",
+              "NexEra PowerTech supplies ",
               {
                 "a": "TCL and Hithium battery storage",
                 "to": "/blog/tcl-blueark-hithium-bess-solutions-india"
@@ -661,7 +661,7 @@ export const POST_CONTENT = {
               },
               " or ",
               {
-                "a": "become a Nexera partner",
+                "a": "become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               },
               "."
@@ -675,7 +675,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Become a Nexera partner",
+                "label": "Become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               }
             ]
@@ -974,7 +974,7 @@ export const POST_CONTENT = {
         "h2": "Indian site checks that apply to every architecture",
         "blocks": [
           {
-            "p": "No coupling choice removes the need for good site data. For example, TCL's India grid documentation for its hybrid PCS specifies that the unit trips instantly if neutral-to-earth voltage rises above 30 V, that only one N-PE bond is permitted, that an external transfer switch must be 4-pole, and that surge protection should be added on the backup output. Severe grid harmonics can also make a PCS disconnect. Nexera's engineers review neutral and earthing, harmonics and surge protection as part of every sizing check."
+            "p": "No coupling choice removes the need for good site data. For example, TCL's India grid documentation for its hybrid PCS specifies that the unit trips instantly if neutral-to-earth voltage rises above 30 V, that only one N-PE bond is permitted, that an external transfer switch must be 4-pole, and that surge protection should be added on the backup output. Severe grid harmonics can also make a PCS disconnect. NexEra PowerTech's engineers review neutral and earthing, harmonics and surge protection as part of every sizing check."
           }
         ]
       },
@@ -1014,7 +1014,7 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
@@ -1025,7 +1025,7 @@ export const POST_CONTENT = {
               },
               " or ",
               {
-                "a": "join the Nexera EPC partner network",
+                "a": "join the NexEra PowerTech EPC partner network",
                 "to": "/become-a-partner"
               },
               "."
@@ -1039,7 +1039,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Join the Nexera EPC partner network",
+                "label": "Join the NexEra PowerTech EPC partner network",
                 "to": "/become-a-partner"
               }
             ]
@@ -1070,7 +1070,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "Which should an EPC company stock?",
-        "a": "Most EPC companies need both: an AC-coupled cabinet for retrofits and a hybrid cabinet for new projects. Nexera helps EPC partners choose, size and commission both."
+        "a": "Most EPC companies need both: an AC-coupled cabinet for retrofits and a hybrid cabinet for new projects. NexEra PowerTech helps EPC partners choose, size and commission both."
       }
     ],
     "related": [
@@ -1372,7 +1372,7 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
@@ -1383,7 +1383,7 @@ export const POST_CONTENT = {
               },
               " or ",
               {
-                "a": "become a Nexera EPC partner",
+                "a": "become a NexEra PowerTech EPC partner",
                 "to": "/become-a-partner"
               },
               "."
@@ -1397,7 +1397,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Become a Nexera EPC partner",
+                "label": "Become a NexEra PowerTech EPC partner",
                 "to": "/become-a-partner"
               }
             ]
@@ -1423,8 +1423,8 @@ export const POST_CONTENT = {
         "a": "Yes. Sizing, protection, earthing and EMS settings affect safety, savings and warranty."
       },
       {
-        "q": "Does Nexera provide BESS design support?",
-        "a": "Yes. Nexera provides a sizing check and single-line diagram for each project, plus commissioning support and installer training for EPC partners."
+        "q": "Does NexEra PowerTech provide BESS design support?",
+        "a": "Yes. NexEra PowerTech provides a sizing check and single-line diagram for each project, plus commissioning support and installer training for EPC partners."
       }
     ],
     "related": [
@@ -1692,20 +1692,20 @@ export const POST_CONTENT = {
               ],
               [
                 {
-                  "b": "The system must be serviced for 10 years or more:"
+                  "b": "The system needs regular servicing throughout its working life:"
                 },
                 " you need spares, remote diagnostics and trained technicians."
               ]
             ]
           },
           {
-            "p": "This is why Nexera pairs supply with design support, commissioning, installer training and an India spares stock, rather than only delivering equipment."
+            "p": "This is why NexEra PowerTech pairs supply with design support, commissioning, installer training and an India spares stock, rather than only delivering equipment."
           }
         ]
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
@@ -1716,7 +1716,7 @@ export const POST_CONTENT = {
               },
               " or ",
               {
-                "a": "join the Nexera partner and training programme",
+                "a": "join the NexEra PowerTech partner and training programme",
                 "to": "/become-a-partner"
               },
               "."
@@ -1757,7 +1757,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "Who services BESS in India?",
-        "a": "Nexera provides commissioning, remote diagnostics, spares and installer training for TCL and Hithium systems, so that EPC partners can handle first-line service."
+        "a": "NexEra PowerTech provides commissioning, remote diagnostics, spares and installer training for TCL and Hithium systems, so that EPC partners can handle first-line service."
       }
     ],
     "related": [
@@ -2090,11 +2090,11 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
-              "Nexera Powertech, an authorised partner of TCL and Hithium, supplies C&I battery storage across India with sizing, commissioning and service support. ",
+              "NexEra PowerTech, an authorised partner of TCL and Hithium, supplies C&I battery storage across India with sizing, commissioning and service support. ",
               {
                 "a": "Request a site assessment",
                 "to": "/contact"
@@ -2146,7 +2146,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "Which Indian states are suitable for C&I BESS?",
-        "a": "Any state where your tariff has ToD slots, demand charges or frequent outages can benefit. Nexera supplies across India."
+        "a": "Any state where your tariff has ToD slots, demand charges or frequent outages can benefit. NexEra PowerTech supplies across India."
       }
     ],
     "related": [
@@ -2385,18 +2385,18 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
-              "Send your latest HT bill and a month of interval data, and Nexera will check whether a ToD-led battery makes sense for your site. ",
+              "Send your latest HT bill and a month of interval data, and NexEra PowerTech will check whether a ToD-led battery makes sense for your site. ",
               {
                 "a": "Request a ToD savings check",
                 "to": "/contact"
               },
               " or ",
               {
-                "a": "partner with Nexera as an EPC company",
+                "a": "partner with NexEra PowerTech as an EPC company",
                 "to": "/become-a-partner"
               },
               "."
@@ -2410,7 +2410,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Partner with Nexera as an EPC company",
+                "label": "Partner with NexEra PowerTech as an EPC company",
                 "to": "/become-a-partner"
               }
             ]
@@ -2441,7 +2441,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "Does the same logic apply in other states?",
-        "a": "Yes. ToD rules apply nationally and states set their own slots and rates. Nexera supplies across India."
+        "a": "Yes. ToD rules apply nationally and states set their own slots and rates. NexEra PowerTech supplies across India."
       }
     ],
     "related": [
@@ -2671,18 +2671,18 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
-              "Share your bills and interval data and Nexera will test whether peak shaving, ToD shifting or both make sense for your site. ",
+              "Share your bills and interval data and NexEra PowerTech will test whether peak shaving, ToD shifting or both make sense for your site. ",
               {
                 "a": "Request an assessment",
                 "to": "/contact"
               },
               " or ",
               {
-                "a": "become a Nexera EPC partner",
+                "a": "become a NexEra PowerTech EPC partner",
                 "to": "/become-a-partner"
               },
               "."
@@ -2696,7 +2696,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Become a Nexera EPC partner",
+                "label": "Become a NexEra PowerTech EPC partner",
                 "to": "/become-a-partner"
               }
             ]
@@ -2726,7 +2726,7 @@ export const POST_CONTENT = {
         "a": "No. It reduces the peak demand billed, not the total kWh your plant uses."
       },
       {
-        "q": "What data does Nexera need for a peak-shaving assessment?",
+        "q": "What data does NexEra PowerTech need for a peak-shaving assessment?",
         "a": "Twelve months of bills and interval load data, your contract demand and tariff category, and a single-line diagram."
       }
     ],
@@ -2995,19 +2995,19 @@ export const POST_CONTENT = {
             ]
           },
           {
-            "p": "This is the model Nexera Powertech follows as an authorised partner of TCL and Hithium. You sell and install to your customer; Nexera supports the equipment, design and service behind it."
+            "p": "This is the model NexEra PowerTech follows as an authorised partner of TCL and Hithium. You sell and install to your customer; NexEra PowerTech supports the equipment, design and service behind it."
           }
         ]
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
               "If you are a solar EPC company or installer, ",
               {
-                "a": "become a Nexera partner",
+                "a": "become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               },
               " and get sizing support, training and India spares for your next solar-plus-storage project. End customers can ",
@@ -3021,7 +3021,7 @@ export const POST_CONTENT = {
           {
             "actions": [
               {
-                "label": "Become a Nexera partner",
+                "label": "Become a NexEra PowerTech partner",
                 "to": "/become-a-partner",
                 "primary": true
               },
@@ -3048,12 +3048,12 @@ export const POST_CONTENT = {
         "a": "A standard grid-tied inverter shuts down when the grid fails, for safety. A hybrid or battery system with backup capability can keep loads running."
       },
       {
-        "q": "How can an EPC company become a Nexera partner or distributor?",
-        "a": "Contact Nexera through the partner page. We onboard EPC partners with product training, sizing support and certification."
+        "q": "How can an EPC company become a NexEra PowerTech partner or distributor?",
+        "a": "Contact NexEra PowerTech through the partner page. We onboard EPC partners with product training, sizing support and certification."
       },
       {
-        "q": "Which brands does Nexera offer for EPC projects?",
-        "a": "Nexera supplies TCL and Hithium battery storage, from C&I cabinets to utility-scale blocks.",
+        "q": "Which brands does NexEra PowerTech offer for EPC projects?",
+        "a": "NexEra PowerTech supplies TCL and Hithium battery storage, from C&I cabinets to utility-scale blocks.",
         "links": [
           {
             "text": "TCL and Hithium battery storage",
@@ -3063,7 +3063,7 @@ export const POST_CONTENT = {
       },
       {
         "q": "Do I need approvals for adding storage?",
-        "a": "Yes, requirements vary by DISCOM and state. Nexera's team can help you prepare the technical documents."
+        "a": "Yes, requirements vary by DISCOM and state. NexEra PowerTech's team can help you prepare the technical documents."
       }
     ],
     "related": [
@@ -3092,9 +3092,9 @@ export const POST_CONTENT = {
   "tcl-blueark-hithium-bess-solutions-india": {
     "lead": [
       {
-        "b": "Nexera Powertech is an authorised partner of TCL and Hithium in India, supplying battery storage from all-in-one C&I cabinets to containerised utility-scale blocks."
+        "b": "NexEra PowerTech is an authorised partner of TCL and Hithium in India, supplying battery storage from all-in-one C&I cabinets to containerised utility-scale blocks."
       },
-      " TCL BlueArk systems use LFP (lithium iron phosphate) cells, and Nexera adds the sizing, commissioning, training, spares and warranty support that Indian projects need."
+      " TCL BlueArk systems use LFP (lithium iron phosphate) cells, and NexEra PowerTech adds the sizing, commissioning, training, spares and warranty support that Indian projects need."
     ],
     "sections": [
       {
@@ -3189,7 +3189,7 @@ export const POST_CONTENT = {
             ]
           },
           {
-            "p": "TCL has confirmed specific behaviours on Indian grid conditions, such as phase-loss and neutral-loss disconnection, and gives site requirements for neutral-earth voltage and earthing. Nexera uses these in its project checks."
+            "p": "TCL has confirmed specific behaviours on Indian grid conditions, such as phase-loss and neutral-loss disconnection, and gives site requirements for neutral-earth voltage and earthing. NexEra PowerTech uses these in its project checks."
           }
         ]
       },
@@ -3240,7 +3240,7 @@ export const POST_CONTENT = {
         "h2": "What the TCL warranty looks like",
         "blocks": [
           {
-            "p": "Under TCL's Limited Warranty V1.3 for the X5, issued in October 2026 and now listing India as an applicable country, battery packs are covered for 10 years, with a performance guarantee of at least 70% of initial usable energy up to the earlier of 10 years or a stated energy throughput. Hybrid inverter, EMS and related electrical parts carry 5 years, and other parts carry shorter terms. The warranty depends on installation by a TCL-certified or authorised installer or distributor and an internet connection within three months. Read the full terms for the model you buy."
+            "p": "Under TCL's Limited Warranty V1.3 for the X5, issued in October 2026 and now listing India as an applicable country, cover for the battery packs, hybrid inverter, EMS and other parts is subject to TCL's warranty terms. The warranty depends on installation by a TCL-certified or authorised installer or distributor and an internet connection within three months. Read the full terms for the model you buy."
           }
         ]
       },
@@ -3281,7 +3281,7 @@ export const POST_CONTENT = {
       },
       {
         "id": "what-nexera-adds",
-        "h2": "What Nexera adds",
+        "h2": "What NexEra PowerTech adds",
         "blocks": [
           {
             "ul": [
@@ -3297,7 +3297,7 @@ export const POST_CONTENT = {
       },
       {
         "id": "talk-to-nexera",
-        "h2": "Talk to Nexera",
+        "h2": "Talk to NexEra PowerTech",
         "blocks": [
           {
             "p": [
@@ -3307,7 +3307,7 @@ export const POST_CONTENT = {
               },
               " for TCL or Hithium battery storage, or ",
               {
-                "a": "become a Nexera partner",
+                "a": "become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               },
               " to offer solar plus storage to your customers across India."
@@ -3321,7 +3321,7 @@ export const POST_CONTENT = {
                 "primary": true
               },
               {
-                "label": "Become a Nexera partner",
+                "label": "Become a NexEra PowerTech partner",
                 "to": "/become-a-partner"
               }
             ]
@@ -3332,11 +3332,11 @@ export const POST_CONTENT = {
     "faqs": [
       {
         "q": "Is TCL battery storage available in India?",
-        "a": "Yes. Nexera Powertech is an authorised TCL partner supplying BlueArk C&I systems in India with design and service support."
+        "a": "Yes. NexEra PowerTech is an authorised TCL partner supplying BlueArk C&I systems in India with design and service support."
       },
       {
         "q": "Is Hithium available in India?",
-        "a": "Yes. Nexera is also an authorised Hithium partner for C&I and utility-scale storage."
+        "a": "Yes. NexEra PowerTech is also an authorised Hithium partner for C&I and utility-scale storage."
       },
       {
         "q": "What is the difference between TCL BlueArk X5 and W10?",
@@ -3348,11 +3348,11 @@ export const POST_CONTENT = {
       },
       {
         "q": "What certifications do the products carry?",
-        "a": "Certification varies by model and region, and some are issued at different dates. Ask Nexera for the issued certificates and test reports for the exact model you are buying."
+        "a": "Certification varies by model and region, and some are issued at different dates. Ask NexEra PowerTech for the issued certificates and test reports for the exact model you are buying."
       },
       {
         "q": "How can I become a distributor or EPC partner?",
-        "a": "Contact Nexera through the partner page. We train and support EPC companies across India."
+        "a": "Contact NexEra PowerTech through the partner page. We train and support EPC companies across India."
       }
     ],
     "related": [

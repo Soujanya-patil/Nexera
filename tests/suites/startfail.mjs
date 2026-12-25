@@ -53,7 +53,7 @@ const PAGES = [
   ["/solutions", "Storage built for how you'll actually use it", "https://nexerapower.com/solutions"],
   ["/products/tcl-blueark-w10", "BlueArk W10", "https://nexerapower.com/products/tcl-blueark-w10"],
   ["/partners/tcl", "TCL energy storage in India", "https://nexerapower.com/partners/tcl"],
-  ["/resources", "Datasheets, answers, and the latest from Nexera", "https://nexerapower.com/resources"],
+  ["/resources", "Datasheets, answers, and the latest from NexEra PowerTech", "https://nexerapower.com/resources"],
 ];
 for (const [path, h1, canonical] of PAGES) {
   for (const [W, H] of [
@@ -90,7 +90,7 @@ for (const [path, h1, canonical] of PAGES) {
   await p.waitForURL((u) => u.pathname === "/about");
   await p.waitForTimeout(4000);
   const after = await state(p);
-  check("client-side navigation that fails → the new URL loads afresh as its pre-rendered page (one h1, its canonical)", !before.failed && after.h1.length === 1 && after.h1[0] === "About Nexera Powertech" && after.canonicals[0] === "https://nexerapower.com/about" && after.titles === 1, { before: before.failed, after });
+  check("client-side navigation that fails → the new URL loads afresh as its pre-rendered page (one h1, its canonical)", !before.failed && after.h1.length === 1 && after.h1[0] === "About NexEra PowerTech" && after.canonicals[0] === "https://nexerapower.com/about" && after.titles === 1, { before: before.failed, after });
   await p.context().close();
 }
 {

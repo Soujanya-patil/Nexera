@@ -96,7 +96,7 @@ export default function SolutionsResidential() {
         line2="Smarter."
         subheading="Solar power shouldn't stop when the sun goes down."
         body={[
-          "NEXERA brings next-generation residential energy storage solutions from TCL, combining solar, battery storage and intelligent energy management to help Indian homes use more of the energy they generate.",
+          "NexEra PowerTech brings next-generation residential energy storage solutions from TCL, combining solar, battery storage and intelligent energy management to help Indian homes use more of the energy they generate.",
           "Whether you want to reduce your electricity bill, keep essential appliances running during outages, or build a more energy-independent home, our residential systems give you a solar battery for home, designed to grow with your needs.",
         ]}
         tagline="Solar + Storage + Intelligence: one complete energy solution for your home."
@@ -139,7 +139,7 @@ export default function SolutionsResidential() {
         eyebrow="Our global technology partner"
         title="A Global Technology Brand. One Trusted Platform."
         intro={[
-          "NEXERA is bringing residential energy solutions from TCL to the Indian market. TCL is not a start-up battery brand entering the market overnight. It is backed by a large global technology and manufacturing group with decades of experience in engineering, electronics, manufacturing and energy technologies.",
+          "NexEra PowerTech is bringing residential energy solutions from TCL to the Indian market. TCL is not a start-up battery brand entering the market overnight. It is backed by a large global technology and manufacturing group with decades of experience in engineering, electronics, manufacturing and energy technologies.",
         ]}
       >
         <CardGrid columns={2}>
@@ -160,9 +160,9 @@ export default function SolutionsResidential() {
       <Section
         id="why-nexera"
         eyebrow="Global brands. Professional engineering."
-        title="Why NEXERA Residential Solutions?"
+        title="Why NexEra PowerTech Residential Solutions?"
         intro={[
-          "We don't believe a home battery should be selected simply because it is the cheapest system available. A residential energy storage system is expected to operate for many years. Battery chemistry, thermal management, safety systems, inverter technology, software, monitoring and after-sales support all matter. That's why NEXERA focuses on technology platforms backed by established global manufacturers.",
+          "We don't believe a home battery should be selected simply because it is the cheapest system available. A residential energy storage system is expected to operate for many years. Battery chemistry, thermal management, safety systems, inverter technology, software, monitoring and after-sales support all matter. That's why NexEra PowerTech focuses on technology platforms backed by established global manufacturers.",
         ]}
       >
         <h3 className="mt-12 text-h3 font-semibold text-ink">What sets our solutions apart</h3>
@@ -225,7 +225,7 @@ export default function SolutionsResidential() {
         />
         <p className="mt-6 max-w-3xl text-small text-copy">
           Subsidy eligibility, benchmark costs and implementation requirements are governed by the current MNRE scheme and the National Portal.
-          NEXERA can help customers understand the applicable process and coordinate the installation.
+          NexEra PowerTech can help customers understand the applicable process and coordinate the installation.
         </p>
         <a
           href="https://pmsuryaghar.gov.in"
@@ -241,7 +241,7 @@ export default function SolutionsResidential() {
           <h3 className="text-h3 font-semibold text-ink">What About PM Surya Ghar 2.0?</h3>
           <p className="mt-3 text-body text-copy">
             As India moves towards the next generation of rooftop solar, battery storage is expected to play an increasingly important role in
-            residential energy systems. NEXERA is ready with the technology to help homeowners move from simply generating solar power to
+            residential energy systems. NexEra PowerTech is ready with the technology to help homeowners move from simply generating solar power to
             intelligently managing their home&rsquo;s energy.
           </p>
         </div>
@@ -252,7 +252,7 @@ export default function SolutionsResidential() {
         mark="Design Energy Systems"
         tone="ice"
         title="We Don't Just Sell Batteries. We Design Energy Systems."
-        intro="With our experience in solar engineering, plant monitoring, energy analysis and system optimisation, NEXERA looks at the complete picture:"
+        intro="With our experience in solar engineering, plant monitoring, energy analysis and system optimisation, NexEra PowerTech looks at the complete picture:"
       >
         <FlowSteps items={["Your consumption", "Solar generation", "Battery sizing", "Backup requirement", "Energy management", "Future expansion"]} />
         <p className="mt-8 max-w-3xl text-body text-copy">

@@ -9,6 +9,10 @@
  * And the structured data's address is the head office (WeWork Galaxy): the old address, now the
  * branch office (shown on the pages, data/business), must never be in a JSON-LD PostalAddress.
  *
+ * TEXT ONLY: it cannot read words drawn inside pictures. public/og-default.jpg went on naming CLOU after the
+ * name was removed everywhere else, and this check passed. Look at every share image (public/og-default.jpg,
+ * public/og/*.jpg) by eye whenever a partner, product or the brand name changes (tests/README.md, Notes).
+ *
  * The one allowed form is each name's old URL paths, which only the redirects use (the 301s in
  * .htaccess and the in-app redirects to /products), so old links keep working. Every file is read
  * byte for byte (latin1), so text inside scripts, styles, JSON-LD, the sitemap and .htaccess is all

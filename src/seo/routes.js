@@ -13,11 +13,11 @@
  * Positioning: NEXERA is the authorised distributor / solution provider; TCL and Hithium design
  * and manufacture the systems. Descriptions only restate what the page itself says.
  *
- * Limits: title < 60 characters, unique, ending "| NEXERA"; description < 155 characters, unique;
+ * Limits: title < 60 characters, unique, ending "| NexEra PowerTech"; description < 155 characters, unique;
  * canonical = SITE_URL + path, no trailing slash (the homepage is the bare domain with its "/").
  *
  * `label`: the page's short name (as in the nav) for its breadcrumb in structured data, where the
- * title is written for search results; without one, the breadcrumb uses the title minus " | NEXERA".
+ * title is written for search results; without one, the breadcrumb uses the title minus " | NexEra PowerTech".
  *
  * `h1`: the page's one heading, as it renders. The build checks each pre-rendered page has exactly this
  * one <h1> (scripts/seo-pages.mjs), so a page that stops rendering its heading fails the build.
@@ -36,7 +36,7 @@ import { BECOME_PARTNER_FAQ } from "../data/becomePartner";
 import { LEGAL_REVIEW, REVIEW_ROBOTS } from "../lib/legal";
 
 export const SITE_URL = "https://nexerapower.com";
-export const TITLE_SUFFIX = " | NEXERA";
+export const TITLE_SUFFIX = " | NexEra PowerTech";
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 155;
 
@@ -44,30 +44,29 @@ export const DESCRIPTION_MAX = 155;
  * Any other URL: the server answers with 404.html (a 404 status) and <Seo> renders this title plus
  * a noindex; no description or canonical.
  */
-export const NOT_FOUND_TITLE = "Page not found | NEXERA";
+export const NOT_FOUND_TITLE = "Page not found | NexEra PowerTech";
 
 /**
  * The Organization for structured data (scripts/seo-pages.mjs puts it on every page). Only facts the
  * site itself states: the address and phone are the Footer's (data/business, as on the Google
  * Business Profile), and the email is the one the site shows (sales@nexerapower.com); no social profiles. On the homepage,
  * the contact page and the Bengaluru page (`localBusiness` routes) the same node is also the
- * LocalBusiness, with the opening hours. Every page names the business the same way (structured data
- * only; the visible brand is unchanged): name and legalName "Nexera Powertech Private Limited" (the
- * footer's legal line; the director's Final Copy) and, as alternateName, the site's brand name, the
- * Business Profile's name ("NexEra PowerTech Pvt Ltd") and its earlier spelling. The phone is written
+ * LocalBusiness, with the opening hours. Every page names the business the same way (one spelling
+ * everywhere since 2026-12-25): name "NexEra PowerTech" (the visible brand), legalName "NexEra PowerTech
+ * Private Limited" (the footer's legal line) and, as alternateName, the Business Profile's name
+ * ("NexEra PowerTech Pvt Ltd"). The phone is written
  * +91-97423-53341. The logo is the NEXERA wordmark (the header's own file, src/assets/brand/
  * nexera-logo.svg) at a stable address, public/nexera-logo.svg.
  */
 // The branch office (Vijayanagar / Hampi Nagar): its own LocalBusiness node, a department of the Organization,
-// on the pages that carry the LocalBusiness (home, /contact, /locations/bengaluru). `hasMap`: the Google
-// Business Profile.
-export const LOCAL_BUSINESS = { hours: HOURS, branch: { id: "branch-vijayanagar", name: "NexEra PowerTech Pvt Ltd", address: BRANCH_ADDRESS_PARTS, hasMap: GBP_URL } };
+// on every page (since 2026-12-25). `hasMap`: the Google Business Profile.
+export const LOCAL_BUSINESS = { hours: HOURS, branch: { id: "branch-vijayanagar", name: BUSINESS_NAME, address: BRANCH_ADDRESS_PARTS, hasMap: GBP_URL } };
 /** The site's own name (the homepage's WebSite node): the visible brand, not the business name. */
-export const SITE_NAME = "NEXERA Powertech";
+export const SITE_NAME = "NexEra PowerTech";
 export const ORGANIZATION = {
-  name: "Nexera Powertech Private Limited",
-  legalName: "Nexera Powertech Private Limited",
-  alternateName: [SITE_NAME, "NexEra PowerTech Pvt Ltd", BUSINESS_NAME],
+  name: SITE_NAME,
+  legalName: "NexEra PowerTech Private Limited",
+  alternateName: [BUSINESS_NAME],
   description:
     "Authorised distributor and solution provider for TCL and Hithium battery energy storage systems in India, with design, commissioning, training and after-sales support.",
   address: ADDRESS_PARTS,
@@ -79,7 +78,7 @@ export const ORGANIZATION = {
   sameAs: [GBP_URL],
 };
 
-/** 1200x630 share image (public/og-default.jpg): the NEXERA wordmark and cabinet on the dark green. */
+/** 1200x630 share image (public/og-default.jpg): the NEXERA wordmark and the official TCL and Hithium units on the dark green (scripts/share-images.py). */
 export const DEFAULT_OG_IMAGE = "/og-default.jpg";
 /** A product page shares its own product image only if it is at least this wide (checked at build). */
 export const OG_IMAGE_MIN_WIDTH = 600;
@@ -92,7 +91,7 @@ const PAGES = [
     modified: "2026-11-27",
     h1: "Battery Energy Storage Systems (BESS) for India’s Homes, Businesses and Grids",
     faq: HOME_FAQ,
-    title: "Battery Energy Storage Systems in India | TCL & Hithium",
+    title: "Battery Energy Storage Systems in India | NexEra PowerTech",
     description:
       "Authorised TCL and Hithium distributor in India: home, C&I and utility battery storage with sizing, commissioning, training and local service.",
   },
@@ -102,25 +101,25 @@ const PAGES = [
     h1: "Storage built for how you'll actually use it",
     label: "Solutions",
     faq: HUB_FAQ,
-    title: "Energy Storage Solutions: Home, C&I & Utility | NEXERA",
+    title: "Energy Storage for Home, C&I & Utility | NexEra PowerTech",
     description:
-      "Energy storage solutions for Indian homes, C&I sites and utility-scale projects: TCL and Hithium battery storage systems supplied by NEXERA.",
+      "Energy storage solutions for Indian homes, C&I sites and utility-scale projects: TCL and Hithium battery storage systems supplied by NexEra PowerTech.",
   },
   // The three Solutions pages: breadcrumb Home > Solutions > page (`crumbs`, after Home), and an FAQ
   // whose text the page renders from the same data (data/solutions.js) — written as FAQPage data.
   {
     path: SOLUTION_PAGES.utility.path,
     h1: "Utility-Scale Energy Storage Powering the Grid of Tomorrow.",
-    title: "Utility-Scale BESS in India | Hithium DC Blocks | Nexera",
+    title: "Utility-Scale BESS in India | Hithium | NexEra PowerTech",
     description:
-      "Hithium containerised battery storage for grid-connected projects in India, including the 6.25 MWh system. Supplied and supported by Nexera.",
+      "Hithium containerised battery storage for grid-connected projects in India, including the 6.25 MWh system. Supplied and supported by NexEra PowerTech.",
     crumbs: [["Solutions", "/solutions"], [SOLUTION_PAGES.utility.label, SOLUTION_PAGES.utility.path]],
     faq: UTILITY_FAQ,
   },
   {
     path: SOLUTION_PAGES.ci.path,
     h1: "Commercial & Industrial Energy Solutions Power Your Business. Smarter.",
-    title: "C&I Battery Energy Storage in India | Nexera Powertech",
+    title: "C&I Battery Energy Storage in India | NexEra PowerTech",
     description:
       "Cut peak-hour power costs and generator use with commercial and industrial battery storage from TCL and Hithium. Sizing and commissioning included.",
     crumbs: [["Solutions", "/solutions"], [SOLUTION_PAGES.ci.label, SOLUTION_PAGES.ci.path]],
@@ -129,9 +128,9 @@ const PAGES = [
   {
     path: SOLUTION_PAGES.residential.path,
     h1: "Residential Energy Solutions Power Your Home. Smarter.",
-    title: "Home Battery Storage in India | TCL | Nexera Powertech",
+    title: "Home Battery Storage in India | TCL | NexEra PowerTech",
     description:
-      "Store your solar power for evenings and outages with TCL home battery storage. Supplied and supported in India by Nexera Powertech.",
+      "Store your solar power for evenings and outages with TCL home battery storage. Supplied and supported in India by NexEra PowerTech.",
     crumbs: [["Solutions", "/solutions"], [SOLUTION_PAGES.residential.label, SOLUTION_PAGES.residential.path]],
     faq: RESIDENTIAL_FAQ,
   },
@@ -139,9 +138,9 @@ const PAGES = [
     path: "/products",
     h1: "Energy Storage, Built to Scale.",
     label: "Products",
-    title: "BESS Products — TCL & Hithium Energy Storage | NEXERA",
+    title: "TCL & Hithium BESS Products in India | NexEra PowerTech",
     description:
-      "Explore and compare TCL and Hithium battery energy storage systems for residential, C&I and utility-scale projects, available in India via NEXERA.",
+      "Explore and compare TCL and Hithium battery energy storage systems for home, C&I and utility-scale projects in India, from NexEra PowerTech.",
   },
   // Partner pages (pages/Partner.jsx, content in data/partners.js): breadcrumb Home > Products >
   // partner, and an FAQ built from the catalogue — written as FAQPage data.
@@ -150,13 +149,13 @@ const PAGES = [
       "hithium",
       "Hithium",
       "Hithium Energy Storage in India | Cabinets & DC Blocks",
-      "Hithium C&I cabinets and utility-scale DC blocks, supplied in India with design support and service by Nexera Powertech.",
+      "Hithium C&I cabinets and utility-scale DC blocks, supplied in India with design support and service by NexEra PowerTech.",
     ],
     [
       "tcl",
       "TCL",
-      "TCL Battery Storage in India | BlueArk X5, W10 | Nexera",
-      "TCL BlueArk commercial and industrial storage and TCL home batteries, supplied in India with local spares and service by Nexera Powertech.",
+      "TCL BlueArk Battery Storage in India | NexEra PowerTech",
+      "TCL BlueArk commercial and industrial storage and TCL home batteries, supplied in India with local spares and service by NexEra PowerTech.",
     ],
   ].map(([id, name, title, description]) => ({
     path: `/partners/${id}`,
@@ -171,7 +170,7 @@ const PAGES = [
     path: "/become-a-partner",
     h1: "Become a BESS Distributor in India",
     label: "Become a Partner",
-    title: "Become a BESS Distributor in India | TCL & Hithium | Nexera",
+    title: "Become a BESS Distributor in India | NexEra PowerTech",
     description:
       "Become a BESS distributor in India. Sell TCL and Hithium storage with sizing, commissioning, warranty support, installer training and protected territory.",
     faq: BECOME_PARTNER_FAQ,
@@ -181,35 +180,35 @@ const PAGES = [
     label: "About",
     // Preload the hero's first scene (its AVIF set, from the rendered <picture data-lcp>): the LCP image.
     lcpPreload: true,
-    h1: "About Nexera Powertech",
-    title: "About Nexera Powertech | BESS Distributor in India",
+    h1: "About NexEra PowerTech",
+    title: "About NexEra PowerTech | BESS Distributor in India",
     description:
-      "Nexera Powertech brings 15+ years of Indian solar experience to battery energy storage, as an authorised TCL and Hithium partner in India.",
+      "NexEra PowerTech brings 15+ years of Indian solar experience to battery energy storage, as an authorised TCL and Hithium partner in India.",
   },
   {
     path: "/how-it-works",
     label: "How It Works",
     h1: "From First Call to Fully Operational Distributor",
-    title: "Distributor Onboarding: 5 Stages to Go Live | NEXERA",
+    title: "Distributor Onboarding in 5 Stages | NexEra PowerTech",
     description:
-      "How NEXERA's BESS distributor partnership works, step by step: from application and onboarding to technician training, commissioning and support.",
+      "How NexEra PowerTech's BESS distributor partnership works: application, onboarding, technician training, commissioning and support.",
   },
   {
     path: "/service-training",
     h1: "We don't just supply the battery. We train the hands that install it.",
     label: "Service & Training",
-    title: "BESS Installation, Commissioning & Training | NEXERA",
+    title: "BESS Installation Support & Training | NexEra PowerTech",
     description:
-      "BESS installation and commissioning support, sizing, warranty service and technician training at NEXERA's Kalaburagi training centre from 2027.",
+      "BESS installation and commissioning support, sizing, warranty service and technician training at NexEra PowerTech's Kalaburagi training centre from 2027.",
     faq: SERVICE_TRAINING_FAQ,
   },
   {
     path: "/where-we-operate",
     h1: "A growing footprint across India",
     label: "Where We Operate",
-    title: "Where We Operate in India | Nexera Powertech",
+    title: "Where We Operate in India | NexEra PowerTech",
     description:
-      "NEXERA's head office is in Bengaluru, Karnataka, with a technician training centre opening in Kalaburagi in 2027.",
+      "NexEra PowerTech's head office is in Bengaluru, Karnataka, with a technician training centre opening in Kalaburagi in 2027.",
   },
   // The Bengaluru location page (pages/LocationBengaluru.jsx, content in data/locations.js): the same
   // LocalBusiness node as Home and Contact, breadcrumb Home > Where We Operate > Bengaluru, and its FAQ.
@@ -218,29 +217,29 @@ const PAGES = [
     localBusiness: true,
     h1: "Battery Energy Storage in Bengaluru & Karnataka",
     label: "Bengaluru",
-    title: "Battery Energy Storage in Bengaluru | Nexera Powertech",
+    title: "Battery Energy Storage in Bengaluru | NexEra PowerTech",
     description:
-      "Nexera Powertech in Bengaluru: TCL and Hithium battery storage, design support and service for Karnataka projects.",
+      "NexEra PowerTech in Bengaluru: TCL and Hithium battery storage, design support and service for Karnataka projects.",
     crumbs: [["Where We Operate", "/where-we-operate"], ["Bengaluru", BENGALURU_PATH]],
     faq: BENGALURU_FAQ,
   },
   {
     path: "/resources",
-    h1: "Datasheets, answers, and the latest from Nexera",
+    h1: "Datasheets, answers, and the latest from NexEra PowerTech",
     label: "Resources",
-    title: "BESS Guides, Datasheets & FAQs | NEXERA",
+    title: "BESS Guides, Datasheets & FAQs | NexEra PowerTech",
     description:
-      "Battery energy storage datasheets and brochures, answers to common BESS questions, and news and insights from NEXERA for projects in India.",
+      "Battery energy storage datasheets and brochures, answers to common BESS questions, and news and insights from NexEra PowerTech for projects in India.",
     faq: RESOURCES_FAQ,
   },
   // The Blog (pages/Blog.jsx): every article, newest first — written as a Blog with its BlogPostings.
   {
     path: "/blog",
-    h1: "NEXERA Blog",
+    h1: "NexEra PowerTech Blog",
     label: "Blog",
-    title: "BESS Blog: Guides on Battery Energy Storage | NEXERA",
+    title: "BESS Blog: Battery Energy Storage Guides | NexEra PowerTech",
     description:
-      "Plain guides on battery energy storage in India: what a BESS is, battery chemistries, sizing, safety and costs, from NEXERA Powertech.",
+      "Plain guides on battery energy storage in India: what a BESS is, battery chemistries, sizing, safety and costs, from NexEra PowerTech.",
     blog: [...ARTICLES]
       .sort((x, y) => y.datePublished.localeCompare(x.datePublished))
       .map((a) => ({ headline: a.h1, path: `/blog/${a.slug}`, datePublished: a.datePublished })),
@@ -278,25 +277,25 @@ const PAGES = [
     ...(LEGAL_REVIEW && { noindex: true, robots: REVIEW_ROBOTS }),
     h1: "Privacy Policy",
     label: "Privacy Policy",
-    title: "Privacy Policy | Nexera Powertech",
-    description: "How Nexera Powertech collects, uses and protects the details you share through our website and enquiry forms.",
+    title: "Privacy Policy | NexEra PowerTech",
+    description: "How NexEra PowerTech collects, uses and protects the details you share through our website and enquiry forms.",
   },
   {
     path: "/terms-of-use",
     ...(LEGAL_REVIEW && { noindex: true, robots: REVIEW_ROBOTS }),
     h1: "Terms of Use",
     label: "Terms of Use",
-    title: "Terms of Use | Nexera Powertech",
-    description: "The terms that apply when you use the Nexera Powertech website, nexerapower.com.",
+    title: "Terms of Use | NexEra PowerTech",
+    description: "The terms that apply when you use the NexEra PowerTech website, nexerapower.com.",
   },
   {
     path: "/contact",
     localBusiness: true,
-    h1: "Talk to Nexera",
+    h1: "Talk to NexEra PowerTech",
     label: "Contact",
-    title: "Contact Nexera Powertech | BESS Enquiries, Bengaluru",
+    title: "Contact NexEra PowerTech | BESS Enquiries, Bengaluru",
     description:
-      "Talk to Nexera Powertech about battery storage for your project. Call +91 97423 53341 or send an enquiry.",
+      "Talk to NexEra PowerTech about battery storage for your project. Call +91 97423 53341 or send an enquiry.",
   },
 ];
 
@@ -312,11 +311,11 @@ function productPage(p) {
   const label = productLabel(p); // "TCL BlueArk X1"
   const shortType = p.type.replace(/energy storage system/i, "ESS");
   const apps = p.applications.map(applicationLabel).join(" & ");
-  const supplied = ` Supplied in India by NEXERA, authorised ${brand} distributor.`;
+  const supplied = ` Supplied in India by NexEra PowerTech, authorised ${brand} distributor.`;
   // A listed product's own title, description and FAQ (data/productPages.js); the generated ones below
   // are the fallback (a product kept off the catalogue).
   const content = productContent(p.id);
-  const available = " Available in India through NEXERA.";
+  const available = " Available in India through NexEra PowerTech.";
   return {
     path: `/products/${p.id}`,
     // A product kept off the catalogue (`listed: false`, e.g. no product photo yet) keeps its page but

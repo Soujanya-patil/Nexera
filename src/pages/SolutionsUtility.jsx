@@ -94,7 +94,7 @@ export default function SolutionsUtility() {
         line2="Grid of Tomorrow."
         subheading="Grid-Scale Battery Energy Storage Systems Built for Renewable Integration"
         body={[
-          "NEXERA brings utility-scale energy storage solutions from Hithium for large renewable energy projects, grid support, energy shifting and round-the-clock power management.",
+          "NexEra PowerTech brings utility-scale energy storage solutions from Hithium for large renewable energy projects, grid support, energy shifting and round-the-clock power management.",
           "From single multi-MWh blocks to multi-hundred-MWh projects, our solutions are designed for high energy throughput, intelligent thermal management, advanced safety and long-term operation.",
         ]}
         bodyLinks={[{ text: "round-the-clock power management", to: "/blog/why-india-needs-battery-energy-storage" }]}
@@ -155,10 +155,10 @@ export default function SolutionsUtility() {
       <Section
         id="utility-solutions"
         tone="ice"
-        mark="Delivered and Supported by NEXERA"
+        mark="Delivered and Supported by NexEra PowerTech"
         eyebrow="Our global technology platform"
-        title="Utility-Scale Storage from Hithium. Delivered and Supported by NEXERA."
-        intro="NEXERA brings Hithium's dedicated platform for containerised battery storage to project developers, IPPs, EPCs and utilities, so they can select the BESS container architecture that best fits their project."
+        title="Utility-Scale Storage from Hithium. Delivered and Supported by NexEra PowerTech."
+        intro="NexEra PowerTech brings Hithium's dedicated platform for containerised battery storage to project developers, IPPs, EPCs and utilities, so they can select the BESS container architecture that best fits their project."
       >
         {/* One featured system, so no compare selection (the C&I page's portfolio keeps one). */}
         <div className="mt-12 space-y-16">
@@ -201,7 +201,7 @@ export default function SolutionsUtility() {
         mark="What Matters at Grid Scale"
         eyebrow="Built for utility-scale performance"
         title="Compare What Matters at Grid Scale"
-        intro="Instead of simply comparing battery capacity, NEXERA evaluates the complete energy-storage system."
+        intro="Instead of simply comparing battery capacity, NexEra PowerTech evaluates the complete energy-storage system."
       >
         <FeatureGrid
           columns={4}
@@ -278,7 +278,7 @@ export default function SolutionsUtility() {
         />
       </Section>
 
-      <Section id="lifecycle" tone="ice" eyebrow="From MWh to GWh" mark="Complete Project Lifecycle" title="NEXERA Supports the Complete Project Lifecycle">
+      <Section id="lifecycle" tone="ice" eyebrow="From MWh to GWh" mark="Complete Project Lifecycle" title="NexEra PowerTech Supports the Complete Project Lifecycle">
         <NumberedSteps
           surface="bg-paper"
           items={[
@@ -295,7 +295,7 @@ export default function SolutionsUtility() {
 
       <Section
         id="why-nexera"
-        eyebrow="Why NEXERA?"
+        eyebrow="Why NexEra PowerTech?"
         title="Global Technology. Local Expertise."
         intro="You don't just need a battery container. You need a system that works with your solar plant, grid connection, tariff structure, operating strategy and project economics."
       >

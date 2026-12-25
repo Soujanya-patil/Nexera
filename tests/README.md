@@ -58,6 +58,7 @@ The mail suites (`cb`, `e2e`, `docsend`, `forms-server`, `forms-e2e`) need:
 
 ## Notes
 
+- **Check the share images by eye.** `scripts/check-dist-terms.mjs` reads text only, not the words drawn inside pictures: `public/og-default.jpg` still named CLOU, a removed partner, while the check passed (found 2026-12-25). Whenever a partner, a product or the brand name changes, open `public/og-default.jpg` and every file in `public/og/` and read them.
 - Some suites hard-code page h1s or card counts (for example `startfail.mjs`, `filterprobe.mjs`). Update them when an approved h1 or the catalogue changes.
 - `cbdrag.mjs` reads the dragged pill's shadow once the 300 ms lift transition has settled, and checks for the lift shadow itself (`0 24px 44px -14px`), not just any shadow.
 - `checks/a11yscan.mjs` samples pixels. Its "ring 1.00" readings and some low contrast readings over photos are sampling artifacts; confirm with `checks/domcontrast.mjs` and `checks/controlcontrast.mjs`.

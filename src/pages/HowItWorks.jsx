@@ -132,7 +132,7 @@ export default function HowItWorks() {
               to="/about"
               className="font-semibold text-accent underline underline-offset-4 hover:text-link focus-visible:text-link focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              what NEXERA provides
+              what NexEra PowerTech provides
             </Link>{" "}
             when you{" "}
             <Link

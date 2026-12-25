@@ -44,17 +44,17 @@ export { SUPPORT_POINTS as SUPPORT } from "./serviceTraining";
 
 export const BENGALURU_FAQ = [
   {
-    q: "Where is NEXERA's office in Bengaluru?",
+    q: "Where is NexEra PowerTech's office in Bengaluru?",
     // The footer addresses (data/business) and the hours; Where We Operate: Bengaluru, Head office and Branch office.
-    a: `NEXERA's head office is at ${ADDRESS}. It is open ${HOURS_LINE}. We also have a branch office at 2nd Floor, 31, 9th Main Road, Chowdappa Layout, Hampi Nagar, Bengaluru 560104.`,
+    a: `NexEra PowerTech's head office is at ${ADDRESS}. It is open ${HOURS_LINE}. We also have a branch office at 2nd Floor, 31, 9th Main Road, Chowdappa Layout, Hampi Nagar, Bengaluru 560104.`,
   },
   {
-    q: "Which battery brands does NEXERA supply in Karnataka?",
+    q: "Which battery brands does NexEra PowerTech supply in Karnataka?",
     // Where We Operate: "an authorised distributor of TCL and Hithium battery energy storage systems";
     // the Solutions FAQs: "TCL and Hithium design and manufacture the systems. NEXERA supplies them in India …".
-    a: "NEXERA is an authorised distributor of TCL and Hithium battery energy storage systems. TCL and Hithium design and manufacture the systems; NEXERA supplies them in India and provides design, commissioning, training and after-sales support.",
+    a: "NexEra PowerTech is an authorised distributor of TCL and Hithium battery energy storage systems. TCL and Hithium design and manufacture the systems; NexEra PowerTech supplies them in India and provides design, commissioning, training and after-sales support.",
     links: [
-      { text: "NEXERA is an authorised distributor", to: "/about" },
+      { text: "NexEra PowerTech is an authorised distributor", to: "/about" },
       { text: "TCL", to: "/partners/tcl" },
       { text: "Hithium", to: "/partners/hithium" },
     ],
@@ -62,7 +62,7 @@ export const BENGALURU_FAQ = [
   {
     q: "Do you support commercial and industrial sites in Karnataka?",
     // SolutionsCI hero, word for word.
-    a: "Yes. NEXERA brings together advanced C&I Battery Energy Storage Systems from TCL and Hithium, engineered for demanding commercial and industrial applications. See our Commercial & Industrial solutions.",
+    a: "Yes. NexEra PowerTech brings together advanced C&I Battery Energy Storage Systems from TCL and Hithium, engineered for demanding commercial and industrial applications. See our Commercial & Industrial solutions.",
     links: [
       { text: "C&I Battery Energy Storage Systems", to: "/blog/commercial-industrial-bess-india-guide" },
       { text: "Commercial & Industrial solutions", to: SOLUTION_PAGES.ci.path },

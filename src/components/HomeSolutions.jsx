@@ -182,7 +182,7 @@ export default function HomeSolutions() {
             <p className="eyebrow text-muted">Our Solutions</p>
             <AnimatedText id="solutions-title" className="mt-eyebrow text-h2 font-semibold text-ink">BESS Solutions for Residential, C&amp;I and Utility-Scale Projects</AnimatedText>
             <p className="mt-heading max-w-measure text-copy">
-              From a single home to a utility-scale plant, Nexera supplies and supports the right battery storage system for the job.
+              From a single home to a utility-scale plant, NexEra PowerTech supplies and supports the right battery storage system for the job.
             </p>
           </div>
           {/* (A "View All Solutions" link sat here; removed 2026-11-26 so the page's actions centre on a sizing

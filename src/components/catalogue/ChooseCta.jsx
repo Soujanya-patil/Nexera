@@ -28,12 +28,12 @@ export default function ChooseCta({ productId }) {
           </p>
           <AnimatedText className="mt-eyebrow text-h2 font-semibold">Need help choosing the right system?</AnimatedText>
           <p data-sr className="mt-heading max-w-measure text-body text-paper/80">
-            Tell us about your site and load. NEXERA&rsquo;s team will recommend and size a system from our technology partners.
+            Tell us about your site and load. NexEra PowerTech&rsquo;s team will recommend and size a system from our technology partners.
           </p>
         </div>
         <div data-sr className="flex shrink-0 flex-wrap items-center gap-4">
           <MagneticButton to="/contact" arrow>
-            Talk to NEXERA
+            Talk to NexEra PowerTech
           </MagneticButton>
           <MagneticButton to={quote} variant="outline" arrow>
             Request a Quote

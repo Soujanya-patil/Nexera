@@ -1,20 +1,27 @@
 """
-Share images (Open Graph / Twitter, 1200x630 JPG) for product pages and articles, written to public/og/.
+Share images (Open Graph / Twitter, 1200x630 JPG): the site's default (public/og-default.jpg) and those for product
+pages and articles (public/og/). Look at every image by eye afterwards: the build checks can't read words in pictures.
 Run by hand when a product's or article's share image should change (not part of `npm run build`):
 
     python -E -P scripts/share-images.py
 
-Layout follows public/og-default.jpg (dark green ground, the NEXERA wordmark top left) and the /products
+One layout (dark green ground, the logo top left) and the /products
 hero stage (the product on a glowing green floor line, warm dusk glow, contact shadow, faint
 reflection). Every word is the site's own: partner, product name, figure and segment from
 src/data/products.js (copied below), the article's eyebrow, headline and intro from src/data/articles.js.
 Images are the catalogue's official cut-outs (src/assets/catalogue). Type: IBM Plex Sans (public/fonts);
 characters it lacks (the ∞ in Hithium's names) fall back to Segoe UI, as they do on the site.
-Needs Pillow and fontTools (with brotli, for the .woff2 fonts).
+The logo is the site header's own file (src/assets/brand/nexera-logo.svg), drawn by Chrome or Edge and only
+scaled down. It is navy and has no reversed version, so it sits on a white panel.
+Needs Pillow, fontTools (with brotli, for the .woff2 fonts) and Chrome or Edge installed.
 """
 import io
 import os
+import pathlib
+import shutil
+import subprocess
 import sys
+import tempfile
 
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -122,11 +129,37 @@ def ground():
     return img
 
 
-def wordmark(d, x=72, y=162):
-    end = draw_text(d, x, y, "NE", 600, 46, WHITE)
-    end = draw_text(d, end, y, "X", 600, 46, GREEN)
-    draw_text(d, end, y, "ERA", 600, 46, WHITE)
-    draw_text(d, x + 2, y + 30, "POWER TECH", 400, 18, MUTED, tracking=0.24)
+def logo_art():
+    """The header's logo file as the browser draws it, on white, at its own size (viewBox 1984 x 596)."""
+    svg = pathlib.Path(ROOT, "src", "assets", "brand", "nexera-logo.svg")
+    places = [os.path.join(os.environ.get(v, ""), *path) for v in ("ProgramFiles", "ProgramFiles(x86)") for path in
+              (("Google", "Chrome", "Application", "chrome.exe"), ("Microsoft", "Edge", "Application", "msedge.exe"))]
+    browser = next((b for b in places if os.path.isfile(b)), None) or shutil.which("google-chrome") or shutil.which("chromium")
+    if not browser:
+        sys.exit("Chrome or Edge is needed to draw the logo")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        page, shot = pathlib.Path(tmp, "logo.html"), pathlib.Path(tmp, "logo.png")
+        page.write_text(f'<body style="margin:0;background:#fff"><img src="{svg.as_uri()}" width="1984" height="596" style="display:block">',
+                        encoding="utf-8")
+        subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--allow-file-access-from-files", f"--user-data-dir={pathlib.Path(tmp, 'profile')}",
+                        "--window-size=1984,800", f"--screenshot={shot}", page.as_uri()],
+                       check=True, timeout=60, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        art = Image.open(shot).convert("RGB").crop((0, 0, 1984, 596))
+    if art.getextrema()[0][0] > 100:
+        sys.exit("the logo was not drawn")
+    return art
+
+
+def logo(img, x=72, y=106, h=60, pad=(18, 14)):
+    """The logo, h px high, on a white rounded panel with its top-left at (x, y)."""
+    w = round(1984 * h / 596)
+    panel = (w + 2 * pad[0], h + 2 * pad[1])
+    mask = Image.new("L", (panel[0] * 4, panel[1] * 4), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, panel[0] * 4 - 1, panel[1] * 4 - 1), radius=40, fill=255)
+    box = Image.new("RGB", panel, WHITE)
+    box.paste(LOGO.resize((w, h), Image.LANCZOS), pad)
+    img.paste(box, (x, y), mask.resize(panel, Image.LANCZOS))
 
 
 def pill(d, x, y, text):
@@ -196,19 +229,33 @@ def cutout(name):
     return Image.open(os.path.join(ROOT, "src", "assets", "catalogue", name)).convert("RGBA")
 
 
-def save(img, name):
+def save(img, name, quality=86):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, f"{name}.jpg")
-    img.convert("RGB").save(path, "JPEG", quality=86, optimize=True, progressive=True)
+    img.convert("RGB").save(path, "JPEG", quality=quality, optimize=True, progressive=True)
     print(f"{path}  {os.path.getsize(path) // 1024} KB")
 
 
 # --- Images ---------------------------------------------------------------------------------------------
+LOGO = logo_art()
+
+# The default: the logo and headline beside the official TCL and Hithium cut-outs.
+img = ground().convert("RGBA")
+stage(img, [(cutout(n), h) for n, h in (("tcl-blueark-x5.webp", 225), ("hithium-power-cabinet-1022.webp", 262), ("hithium-power-625.webp", 120))],
+      cx=895, floor_y=470, box_w=230)
+logo(img)
+d = ImageDraw.Draw(img)
+for y, line, fill in ((289, "Powering India’s", WHITE), (344, "Transition to", WHITE), (399, "Smart Energy Storage", (134, 217, 138))):
+    draw_text(d, 72, y, line, 600, 50, fill, tracking=-0.022)
+draw_text(d, 72, 457, "Authorised distributor of TCL and Hithium", 400, 21, PAPER)
+draw_text(d, 72, 488, "battery energy storage systems in India.", 400, 21, PAPER)
+save(img, "../og-default", quality=88)
+
 for p in PRODUCTS:
     img = ground().convert("RGBA")
     stage(img, [(cutout(p["image"]), 360)], cx=880, floor_y=500, box_w=470)
+    logo(img)
     d = ImageDraw.Draw(img)
-    wordmark(d)
     y = 236
     y += pill(d, 72, y, p["partner"].upper()) + 58  # first name baseline
     for i, line in enumerate(wrap(p["name"], 600, 50, 470)):
@@ -219,14 +266,14 @@ for p in PRODUCTS:
     end = draw_text(d, 72, y, num, 600, 66, GREEN)
     draw_text(d, end + 12, y, unit, 500, 32, GREEN)
     draw_text(d, 72, y + 40, " · ".join(p["segments"]).upper(), 600, 16, MUTED, tracking=0.2)
-    draw_text(d, 72, 582, f"Supplied in India by NEXERA, authorised {p['partner']} distributor.", 400, 20, PAPER)
+    draw_text(d, 72, 582, f"Supplied in India by NexEra PowerTech, authorised {p['partner']} distributor.", 400, 20, PAPER)
     save(img, p["id"])
 
 for a in ARTICLES:
     img = ground().convert("RGBA")
     stage(img, [(cutout(n), h) for n, h in a["lineup"]], cx=900, floor_y=470, box_w=260)
+    logo(img)
     d = ImageDraw.Draw(img)
-    wordmark(d)
     y = 250
     y += pill(d, 72, y, a["eyebrow"].upper()) + 70
     draw_text(d, 72, y, a["title"], 600, 64, WHITE)

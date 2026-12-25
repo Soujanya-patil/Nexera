@@ -62,11 +62,11 @@ for (const [W, H] of [
       tables: document.querySelectorAll('article [role="region"] table').length,
       faq: document.querySelectorAll("#faq details").length,
       related: [...document.querySelectorAll('section[aria-labelledby="related-title"] a')].map((a) => a.getAttribute("href")),
-      byline: [...document.querySelectorAll("p")].find((x) => x.textContent.startsWith("By Nexera"))?.textContent.trim(),
+      byline: [...document.querySelectorAll("p")].find((x) => x.textContent.startsWith("By NexEra PowerTech"))?.textContent.trim(),
     };
   });
   check(`${tag} one h1; body 16–18px (token), line height 1.7; ${W > 500 ? "sticky contents beside the text" : "collapsible contents (closed) above the text"}`, s.h1 === 1 && (W > 500 ? s.font === "18px" : parseFloat(s.font) >= 16) && s.lh === "1.70" && (W > 500 ? s.navShown && !s.detailsShown : s.detailsShown && !s.navShown && !s.detailsOpen), s);
-  check(`${tag} one diagram, two tables, six FAQs, five related links, byline (published, updated)`, s.figures.length === 1 && s.tables === 2 && s.faq === 6 && s.related.join() === "/solutions/commercial-industrial,/solutions/utility-scale,/solutions/residential,/products,/become-a-partner" && s.byline === "By Nexera Powertech · Published 8 October 2026 · Updated 17 November 2026 · 7 min read", s);
+  check(`${tag} one diagram, two tables, six FAQs, five related links, byline (published, updated)`, s.figures.length === 1 && s.tables === 2 && s.faq === 6 && s.related.join() === "/solutions/commercial-industrial,/solutions/utility-scale,/solutions/residential,/products,/become-a-partner" && s.byline === "By NexEra PowerTech · Published 8 October 2026 · Updated 17 November 2026 · 7 min read", s);
   // The Step 11 posts' text column (no scene stage beside it) is 46rem.
   if (W > 500) check(`${tag} text column at most 46rem`, s.width > 500 && s.width <= 740, { width: s.width });
 
@@ -102,17 +102,17 @@ for (const [W, H] of [
   await p.context().close();
 }
 
-// "Talk to a Nexera BESS expert" (the post's CTA) opens /contact; "Get in Touch" (the closing band, a plain
+// "Talk to a NexEra PowerTech BESS expert" (the post's CTA) opens /contact; "Get in Touch" (the closing band, a plain
 // /#contact from another page) lands on the homepage form.
 {
   const p = await newPage();
   await p.goto(BASE + URL_A, { waitUntil: "networkidle" });
   await p.waitForTimeout(500);
-  const btn = p.getByRole("link", { name: "Talk to a Nexera BESS expert" }).first();
+  const btn = p.getByRole("link", { name: "Talk to a NexEra PowerTech BESS expert" }).first();
   await btn.scrollIntoViewIfNeeded();
   await btn.click();
   await p.waitForURL((u) => u.pathname === "/contact", { timeout: 8000 }).catch(() => {});
-  check('"Talk to a Nexera BESS expert" → /contact', new URL(p.url()).pathname === "/contact", p.url());
+  check('"Talk to a NexEra PowerTech BESS expert" → /contact', new URL(p.url()).pathname === "/contact", p.url());
   await p.context().close();
 }
 for (const name of ["Get in Touch"]) {
@@ -157,7 +157,7 @@ for (const h of ["/solutions/residential", "/solutions/commercial-industrial", "
     const bess = sec?.querySelector('a[data-slug="what-is-bess"]');
     return { h1: document.querySelector("h1")?.textContent.replace(/\s+/g, " ").trim(), cards: sec ? [...sec.querySelectorAll("a[data-slug]")].map((c) => c.getAttribute("href")) : null, bess: bess?.innerText.replace(/\s+/g, " ").trim(), href: bess?.getAttribute("href") };
   });
-  check("/blog: ten cards, What Is a BESS? among them (title, date · reading time) → the article", g.h1 === "NEXERA Blog" && g.cards?.length === 10 && g.cards.includes("/blog/what-is-bess") && g.bess?.includes("What Is a BESS? A Complete Guide to Battery Energy Storage Systems in India") && g.bess.includes("8 October 2026") && g.bess.includes("7 min read") && g.href === URL_A, g);
+  check("/blog: ten cards, What Is a BESS? among them (title, date · reading time) → the article", g.h1 === "NexEra PowerTech Blog" && g.cards?.length === 10 && g.cards.includes("/blog/what-is-bess") && g.bess?.includes("What Is a BESS? A Complete Guide to Battery Energy Storage Systems in India") && g.bess.includes("8 October 2026") && g.bess.includes("7 min read") && g.href === URL_A, g);
   if (SHOTS) {
     await p.locator('section[aria-label="Articles"]').screenshot({ path: "blog-cards-1440.png" });
   }

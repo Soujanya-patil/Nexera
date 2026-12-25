@@ -28,20 +28,20 @@ export default function EpcCta() {
       </svg>
       <div className="relative mx-auto max-w-4xl px-6 py-section text-center">
         <p data-sr className="eyebrow text-label">
-          Partner with NEXERA
+          Partner with NexEra PowerTech
         </p>
         <AnimatedText id="epc-cta-title" className="mx-auto mt-eyebrow max-w-intro text-h2 font-semibold">
           Ready to Build Your Next Energy Storage Project?
         </AnimatedText>
         <p data-sr className="mx-auto mt-heading max-w-measure text-body text-paper/80">
-          Talk to NEXERA about technology access, project requirements, and partnership opportunities.
+          Talk to NexEra PowerTech about technology access, project requirements, and partnership opportunities.
         </p>
         <div data-sr className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <MagneticButton to="#apply" onClick={scrollToId("apply")} arrow className="uppercase tracking-[0.08em]">
             Become a Partner
           </MagneticButton>
           <MagneticButton to="/contact" variant="outline" arrow className="uppercase tracking-[0.08em]">
-            Talk to NEXERA
+            Talk to NexEra PowerTech
           </MagneticButton>
         </div>
       </div>

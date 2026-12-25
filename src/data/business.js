@@ -8,7 +8,7 @@
 const ENV = import.meta.env ?? {};
 
 /** The name on the Google Business Profile. */
-export const BUSINESS_NAME = "NEXERA Power Tech";
+export const BUSINESS_NAME = "NexEra PowerTech Pvt Ltd";
 /** The head office (the address in the structured data). */
 export const ADDRESS = "WeWork Galaxy, 43, Residency Rd, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560025";
 /** The branch office (shown on the site; in the structured data only as its own branch node, since 2026-11-27). */

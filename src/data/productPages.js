@@ -76,9 +76,9 @@ const UTILITY_4H = ["renewable-integration", "peak-shifting", "renewable-firming
 /** Per product: the search title and description, who it's for, its uses and the FAQ's product answers. */
 const PAGES = {
   "tcl-blueark-x1": {
-    title: "TCL BlueArk X1 Home Battery Storage India | NEXERA",
+    title: "TCL BlueArk X1 Home Battery Storage | NexEra PowerTech",
     description:
-      "TCL BlueArk X1 home battery: 8–128 kWh stacked LFP battery with a hybrid inverter up to 15 kW. From NEXERA, TCL authorised distributor in India.",
+      "TCL BlueArk X1 home battery: 8–128 kWh stacked LFP battery with a hybrid inverter up to 15 kW. From NexEra PowerTech, TCL authorised distributor in India.",
     audience: [
       // RESIDENTIAL_BENEFITS "Store the Solar You Generate"; highlight "Made for solar" (3 MPPTs, DC/AC ratio up to 2.0)
       "Homes with rooftop solar that want to store the solar they generate",
@@ -103,9 +103,9 @@ const PAGES = {
   },
   // Everything from TCL's BlueArk X10 datasheet (X10-125K-261); the W10 facts in `extra` are the W10's catalogue entry.
   "tcl-blueark-x10": {
-    title: "TCL BlueArk X10 Hybrid C&I Storage India | Nexera",
+    title: "TCL BlueArk X10 Hybrid C&I Storage India | NexEra PowerTech",
     description:
-      "TCL BlueArk X10 hybrid C&I storage: 125 kW / 261 kWh, PV input up to 250 kWp and genset support. From NEXERA, TCL authorised distributor in India.",
+      "TCL BlueArk X10 hybrid C&I storage: 125 kW / 261 kWh, PV input up to 250 kWp and genset support. From NexEra PowerTech, authorised TCL distributor.",
     audience: [
       // p.1 Multi-energy integration ("Supports PV and diesel generator inputs"); Flexible deployment ("All-in-one integrated design")
       "Commercial and industrial sites that want solar, storage and a diesel generator in one integrated system",
@@ -135,9 +135,9 @@ const PAGES = {
     chemistry: "The TCL BlueArk X10 uses LiFePO4 (lithium iron phosphate) batteries, with liquid cooling for the battery and smart air cooling for the inverter.",
   },
   "tcl-blueark-x5": {
-    title: "TCL BlueArk X5 C&I Energy Storage India | NEXERA",
+    title: "TCL BlueArk X5 C&I Energy Storage India | NexEra PowerTech",
     description:
-      "TCL BlueArk X5 all-in-one C&I storage: 50 kW / 100 kWh, expandable to 1 MWh, 100 kWp PV input. From NEXERA, TCL authorised distributor in India.",
+      "TCL BlueArk X5 all-in-one C&I storage: 50 kW / 100 kWh, expandable to 1 MWh, 100 kWp PV input. From NexEra PowerTech, TCL authorised distributor in India.",
     audience: [
       // TCL presentation slide 23: "designed specifically for the small and medium-sized C&I segment"
       "Small and medium commercial and industrial sites",
@@ -163,9 +163,9 @@ const PAGES = {
     expansion: "Yes. A single cabinet expands from 2 h to 8 h (50 kW / 400 kWh), and up to 10 cabinets run in parallel (500 kW / 1 MWh).",
   },
   "tcl-blueark-w10": {
-    title: "TCL BlueArk W10 C&I Storage Cabinet India | NEXERA",
+    title: "TCL BlueArk W10 C&I Storage Cabinet | NexEra PowerTech",
     description:
-      "TCL BlueArk W10 C&I storage cabinet: 125 kW / 261 kWh, liquid-cooled, expandable to 6.3 MWh. From NEXERA, TCL authorised distributor in India.",
+      "TCL BlueArk W10 C&I storage cabinet: 125 kW / 261 kWh, liquid-cooled, expandable to 6.3 MWh. From NexEra PowerTech, TCL authorised distributor in India.",
     audience: [
       // C&I page: "Designed for businesses requiring higher storage capacity in a compact footprint: 261 kWh in a single cabinet"
       "Businesses that need higher storage capacity in a compact footprint: 261 kWh in a single cabinet",
@@ -188,9 +188,9 @@ const PAGES = {
     expansion: "Yes. It starts at 125 kW / 261 kWh, with modular expansion to 6.3 MWh.",
   },
   "hithium-power-cabinet-1022": {
-    title: "Hithium ∞Power 1022 kWh Cabinet BESS India | NEXERA",
+    title: "Hithium ∞Power 1022 kWh Cabinet BESS | NexEra PowerTech",
     description:
-      "Hithium ∞Power 1022 kWh liquid-cooled cabinet for C&I and utility projects, 400 Vac. From NEXERA, Hithium authorised distributor in India.",
+      "Hithium ∞Power 1022 kWh liquid-cooled cabinet for C&I and utility projects, 400 Vac. From NexEra PowerTech, Hithium authorised distributor in India.",
     audience: [
       // applications: ci, utility
       "Commercial and industrial sites and utility-scale projects",
@@ -213,9 +213,9 @@ const PAGES = {
     expansion: "Yes. Hithium specifies a six-cabinet layout of ≈6 MWh in a minimum footprint of ≈33.6 m² (6.4 × 5.25 m).",
   },
   "hithium-power-625": {
-    title: "Hithium ∞Power 6.25 MWh Utility BESS India | NEXERA",
+    title: "Hithium ∞Power 6.25 MWh Utility BESS | NexEra PowerTech",
     description:
-      "Hithium ∞Power 6.25 MWh liquid-cooled utility BESS: 4-hour (0.25P), IP55, 20-foot container. From NEXERA, Hithium authorised distributor in India.",
+      "Hithium ∞Power 6.25 MWh liquid-cooled utility BESS: 4-hour (0.25P), IP55, 20-foot container. From NexEra PowerTech, authorised Hithium distributor.",
     audience: [
       // Utility page: "so project developers, IPPs, EPCs and utilities can select the BESS container architecture that best fits their project"
       "Project developers, IPPs, EPCs and utilities building utility-scale storage",
@@ -238,7 +238,7 @@ const PAGES = {
 /** "<name> by <Partner>, available in India through NEXERA, an authorised <Partner> distributor." */
 export const introLine = (p) => {
   const brand = partnerOf(p.partner).name;
-  return `${p.name} by ${brand}, available in India through NEXERA, an authorised ${brand} distributor.`;
+  return `${p.name} by ${brand}, available in India through NexEra PowerTech, an authorised ${brand} distributor.`;
 };
 
 /** The product's page content, or undefined (a product kept off the catalogue has none). */
@@ -253,8 +253,8 @@ export function productPage(id) {
       q: `Is the ${label} available in India?`,
       // The brief's pattern; "designs and manufactures… supplies… design, commissioning, training and
       // after-sales support": the Solutions FAQs ("Does NEXERA manufacture these systems?").
-      a: `Yes. The ${label} is available in India through NEXERA, an authorised ${brand} distributor. ${brand} designs and manufactures the system; NEXERA supplies it and provides design, commissioning, training and after-sales support. Contact NEXERA for a quote.`,
-      links: [{ text: "Contact NEXERA for a quote", to: `/contact?product=${p.id}&intent=quote` }],
+      a: `Yes. The ${label} is available in India through NexEra PowerTech, an authorised ${brand} distributor. ${brand} designs and manufactures the system; NexEra PowerTech supplies it and provides design, commissioning, training and after-sales support. Contact NexEra PowerTech for a quote.`,
+      links: [{ text: "Contact NexEra PowerTech for a quote", to: `/contact?product=${p.id}&intent=quote` }],
     },
     page.capacity,
     ...(page.extra ?? []),
@@ -263,7 +263,7 @@ export function productPage(id) {
     {
       q: `Who installs and supports the ${label} in India?`,
       // Service & Training: Design & Commissioning Support, After-Sales & Warranty, the training centre.
-      a: "NEXERA supports it in India. Every partner gets our engineering team for sizing, single-line diagrams, and on-site support with BESS installation and BESS commissioning; from 2027, technicians will train on live hardware at our Kalaburagi Technician Training Centre; and warranty handling is local-first, with NEXERA managing the OEM relationship. More on Service & Training.",
+      a: "NexEra PowerTech supports it in India. Every partner gets our engineering team for sizing, single-line diagrams, and on-site support with BESS installation and BESS commissioning; from 2027, technicians will train on live hardware at our Kalaburagi Technician Training Centre; and warranty handling is local-first, with NexEra PowerTech managing the OEM relationship. More on Service & Training.",
       links: [{ text: "Service & Training", to: "/service-training" }],
     },
   ].filter(Boolean);

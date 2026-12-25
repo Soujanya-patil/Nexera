@@ -454,7 +454,7 @@ function ProductView({ product }) {
           <section className="bg-paper py-section">
             <div className="container-site">
               <p className="eyebrow text-muted">Service &amp; Training</p>
-              <AnimatedText className="mt-eyebrow text-h2 font-semibold text-ink">NEXERA support in India</AnimatedText>
+              <AnimatedText className="mt-eyebrow text-h2 font-semibold text-ink">NexEra PowerTech support in India</AnimatedText>
               <FeatureGrid columns={4} className="mt-10" items={SUPPORT_POINTS.map((s) => ({ ...s, icon: SUPPORT_ICONS[s.key] }))} />
               <ArrowLink to="/service-training" className="mt-10 min-h-11">
                 More on Service &amp; Training
@@ -472,7 +472,7 @@ function ProductView({ product }) {
         <div className="container-site py-6">
           <p className="text-micro text-copy">
             <span className="font-semibold text-ink">Source:</span> {product.sources.join("; ")}. {partner.name} designs and manufactures this
-            system; NEXERA supplies it and provides system design and support as an authorised partner.
+            system; NexEra PowerTech supplies it and provides system design and support as an authorised partner.
           </p>
         </div>
       </section>

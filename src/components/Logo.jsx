@@ -8,7 +8,7 @@ import logo from "../assets/brand/nexera-logo.svg";
  * home link); `alt=""` (and hidden from assistive tech) only where it is purely decorative. `lazy`: load it
  * only as it nears the screen (the footer's copy; the header's stays eager).
  */
-export default function Logo({ alt = "NEXERA Powertech", className = "", lazy = false }) {
+export default function Logo({ alt = "NexEra PowerTech", className = "", lazy = false }) {
   return (
     <img
       src={logo}

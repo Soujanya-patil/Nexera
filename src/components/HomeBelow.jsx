@@ -21,7 +21,7 @@ export default function HomeBelow() {
       <Section
         id="partner-programme"
         title="BESS Partner Programme for EPCs and Distributors"
-        intro="Sell and install storage with Nexera behind you. We provide sizing and single-line diagrams for each project, commissioning support, installer training and certification, warranty-claim filing with TCL, and spares stock in India."
+        intro="Sell and install storage with NexEra PowerTech behind you. We provide sizing and single-line diagrams for each project, commissioning support, installer training and certification, warranty-claim filing with TCL, and spares stock in India."
       >
         <div className="mt-8">
           <ArrowLink to="/become-a-partner" className="min-h-11">

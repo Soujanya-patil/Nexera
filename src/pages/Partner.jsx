@@ -53,7 +53,7 @@ function PartnerPage({ page }) {
       <Section
         id="systems"
         tone="ice"
-        title={`${name} systems available through NEXERA`}
+        title={`${name} systems available through NexEra PowerTech`}
         className="scroll-mt-16"
       >
         {/* Two or four systems: two columns, centred (one on phones); otherwise three columns from 1024 px —
@@ -71,7 +71,7 @@ function PartnerPage({ page }) {
         </ul>
       </Section>
 
-      <Section id="why" title={`Why buy ${name} through NEXERA`}>
+      <Section id="why" title={`Why buy ${name} through NexEra PowerTech`}>
         <FeatureGrid columns={4} items={PARTNER_WHY.map((w, i) => ({ ...w, icon: WHY_ICONS[i] }))} />
       </Section>
 

@@ -9,13 +9,13 @@ export default function TermsOfUse() {
   return (
     <LegalPage title="Terms of Use" crumb="Terms of Use">
       <p>
-        These terms apply when you use nexerapower.com, the website of Nexera Powertech Private Limited (&ldquo;Nexera&rdquo;, &ldquo;we&rdquo;,
+        These terms apply when you use nexerapower.com, the website of NexEra PowerTech Private Limited (&ldquo;NexEra PowerTech&rdquo;, &ldquo;we&rdquo;,
         &ldquo;us&rdquo;). By using the website, you agree to them.
       </p>
 
-      <LegalSection title="About Nexera">
+      <LegalSection title="About NexEra PowerTech">
         <p>
-          Nexera is an authorised distributor of battery energy storage systems from TCL and Hithium in India. We do not manufacture these
+          NexEra PowerTech is an authorised distributor of battery energy storage systems from TCL and Hithium in India. We do not manufacture these
           products.
         </p>
       </LegalSection>
@@ -30,7 +30,7 @@ export default function TermsOfUse() {
       <LegalSection title="Quotes and orders">
         <p>
           Nothing on this website is an offer to sell. Prices, availability, warranty terms and delivery are confirmed only in a written
-          quotation or agreement from Nexera.
+          quotation or agreement from NexEra PowerTech.
         </p>
       </LegalSection>
 
@@ -40,8 +40,8 @@ export default function TermsOfUse() {
 
       <LegalSection title="Trademarks">
         <p>
-          TCL, BlueArk, Hithium and ∞Power are trademarks of their respective owners and are used to identify their products. The Nexera name
-          and logo belong to Nexera Powertech Private Limited.
+          TCL, BlueArk, Hithium and ∞Power are trademarks of their respective owners and are used to identify their products. The NexEra PowerTech name
+          and logo belong to NexEra PowerTech Private Limited.
         </p>
       </LegalSection>
 

@@ -37,34 +37,39 @@ const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').re
   // node gained the public email (sales@nexerapower.com). Step 7: the name is "Nexera Powertech Private
   // Limited" (the Profile's name an alternate), the phone +91-97423-53341, the logo the wordmark, and every
   // page carries og:locale en_IN.
+  // 2026-12-25: one brand spelling, "NexEra PowerTech", in the title, description and JSON-LD, and the branch
+  // office's node on every page (left out of the comparison below; check-dist-terms checks its address).
   // Applied to the reference, so everything else in the head must still match exactly.
   const before = fs
     .readFileSync(`${BEFORE_DIST}/resources.html`, "utf8")
     .replace("for TCL, Hithium, CLOU and Midea battery energy storage systems", "for TCL and Hithium battery energy storage systems")
     .replace("Authorized distributor and solution provider", "Authorised distributor and solution provider")
-    .replace('"name":"NEXERA Powertech","url"', '"name":"Nexera Powertech Private Limited","legalName":"Nexera Powertech Private Limited","alternateName":["NEXERA Powertech","NexEra PowerTech Pvt Ltd","NEXERA Power Tech"],"url"')
+    .replace('"name":"NEXERA Powertech","url"', '"name":"NexEra PowerTech","legalName":"NexEra PowerTech Private Limited","alternateName":["NexEra PowerTech Pvt Ltd"],"url"')
     .replace('"url":"https://nexerapower.com/apple-touch-icon.png"', '"url":"https://nexerapower.com/nexera-logo.svg"')
     .replace('<meta property="og:type"', '<meta property="og:locale" content="en_IN" /><meta property="og:type"')
     .replace('"streetAddress":"2nd Floor, 31, 9th Main Road, Chowdappa Layout, Hampi Nagar, Vijayanagar 2nd Stage"', '"streetAddress":"WeWork Galaxy, 43, Residency Rd, Shanthala Nagar, Ashok Nagar"')
     .replace('"postalCode":"560104"', '"postalCode":"560025"')
-    .replace('"telephone":"+91 97423 53341"', '"telephone":"+91-97423-53341","email":"sales@nexerapower.com"');
+    .replace('"telephone":"+91 97423 53341"', '"telephone":"+91-97423-53341","email":"sales@nexerapower.com"')
+    .replaceAll("FAQs | NEXERA", "FAQs | NexEra PowerTech")
+    .replaceAll("insights from NEXERA for", "insights from NexEra PowerTech for");
   const after = fs.readFileSync(`${AFTER_DIST}/resources.html`, "utf8");
+  const withoutBranch = (ld) => ld.replace(/,"department":\{"@id":"[^"]*#branch-vijayanagar"\}/, "").replace(/,\{"@type":"LocalBusiness","@id":"[^"]*#branch-vijayanagar"[\s\S]*?"hasMap":"[^"]*"\}/, "");
   const pick = (h) => ({
     title: h.match(/<title>[^<]*<\/title>/)[0],
     desc: h.match(/<meta name="description"[^>]*>/)[0],
     canon: h.match(/<link rel="canonical"[^>]*>/)[0],
     og: [...h.matchAll(/<meta property="og:[^>]*>/g)].map((m) => m[0]).join(""),
-    ld: h.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)[0],
+    ld: withoutBranch(h.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)[0]),
   });
   const a = pick(after);
   const bb = pick(before);
-  check("SEO: title, description, canonical, Open Graph and JSON-LD identical to before", JSON.stringify(a) === JSON.stringify(bb));
+  check("SEO: title, description, canonical, Open Graph and JSON-LD identical to before", JSON.stringify(a) === JSON.stringify(bb), { a, bb });
   const h1 = (after.match(/<h1[\s>]/g) || []).length;
   const vis = decode(after.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ");
   const src = fs.readFileSync("src/pages/Resources.jsx", "utf8");
   const strings = [...src.matchAll(/"([^"\n]{14,})"/g)].map((m) => m[1]).filter((t) => /[A-Z]/.test(t) && !/^[./ ]/.test(t) && !/[{=[]/.test(t));
   const texts = [
-    "Datasheets, answers, and the latest from Nexera",
+    "Datasheets, answers, and the latest from NexEra PowerTech",
     "BlueArk X1",
     "BlueArk X5",
     "BlueArk W10",
@@ -328,9 +333,10 @@ for (const [W, H] of [
     cards: document.querySelectorAll(".sheet-card").length,
     faq: document.querySelectorAll("#faqs details").length,
     insights: document.querySelectorAll(".insight-soon").length,
+    insightLinks: [...document.querySelectorAll("#insights a")].map((a) => a.getAttribute("href")).join(),
     hiddenText: [...document.querySelectorAll("main h2, main h3, .insight-soon")].filter((el) => getComputedStyle(el).opacity === "0" || el.getBoundingClientRect().height === 0).length,
   }));
-  check("JS disabled: everything readable (h1, 5 document cards, 3 FAQs, 4 insights)", t.h1 === "Datasheets, answers, and the latest from Nexera" && t.cards === SHEETS.length && t.faq === 3 && t.insights === 4 && t.hiddenText === 0, t);
+  check("JS disabled: everything readable (h1, 5 document cards, 3 FAQs, 3 coming-soon insights and the linked one)", t.h1 === "Datasheets, answers, and the latest from NexEra PowerTech" && t.cards === SHEETS.length && t.faq === 3 && t.insights === 3 && t.insightLinks === "/blog/peak-shaving-demand-charges-bess" && t.hiddenText === 0, t);
   await q.context().close();
 }
 

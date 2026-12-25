@@ -165,9 +165,9 @@ const LFP_VS_NMC = {
     {
       id: "nexera-lfp",
       visual: "nexera-lfp",
-      h2: "Which NEXERA systems use LFP?",
+      h2: "Which NexEra PowerTech systems use LFP?",
       blocks: [
-        { p: "Many of the systems NEXERA offers use LFP cells, including:" },
+        { p: "Many of the systems NexEra PowerTech offers use LFP cells, including:" },
         {
           ul: [
             [{ b: "TCL BlueArk W10" }, " (314 Ah LFP cells)."],
@@ -327,7 +327,7 @@ const SAFETY = {
             "Who handles commissioning, safety checks and after-sales support?",
           ],
         },
-        { p: "NEXERA supplies systems from TCL and Hithium, and supports sizing, commissioning and technician training." },
+        { p: "NexEra PowerTech supplies systems from TCL and Hithium, and supports sizing, commissioning and technician training." },
         {
           actions: [
             { label: "Talk to an expert", to: "/#contact?interest=ci", primary: true },
@@ -425,7 +425,7 @@ const WHAT_IS_BESS_V1 = {
               {
                 lead: "Battery modules:",
                 text: [
-                  "battery cells grouped into modules and racks that store the energy. Many of the systems NEXERA offers, including the TCL BlueArk W10, use ",
+                  "battery cells grouped into modules and racks that store the energy. Many of the systems NexEra PowerTech offers, including the TCL BlueArk W10, use ",
                   { a: "LFP (lithium iron phosphate)", to: "/blog/lfp-vs-nmc" },
                   " cells.",
                 ],
@@ -534,7 +534,7 @@ const WHAT_IS_BESS_V1 = {
               "Where will it be installed: indoors, outdoors, on a rooftop or in a yard?",
             ],
           },
-          { p: "NEXERA's engineers help with sizing, system design and commissioning, with systems from TCL and Hithium." },
+          { p: "NexEra PowerTech's engineers help with sizing, system design and commissioning, with systems from TCL and Hithium." },
           {
             actions: [
               { label: "Talk to an expert", to: "/#contact", primary: true },
@@ -562,8 +562,8 @@ const WHAT_IS_BESS_V1 = {
         a: "The Power Conversion System converts DC power from the battery into AC power for use, and converts AC back to DC to charge the battery.",
       },
       {
-        q: "What battery chemistry do NEXERA's systems use?",
-        a: "Many of the systems NEXERA offers, including the TCL BlueArk W10, use LFP (lithium iron phosphate) cells. Check each product page for its exact specification.",
+        q: "What battery chemistry do NexEra PowerTech's systems use?",
+        a: "Many of the systems NexEra PowerTech offers, including the TCL BlueArk W10, use LFP (lithium iron phosphate) cells. Check each product page for its exact specification.",
       },
     ],
     related: [
