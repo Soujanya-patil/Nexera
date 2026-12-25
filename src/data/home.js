@@ -15,11 +15,11 @@ export const HOME_FAQ = [
   {
     q: "Which battery brands does NexEra PowerTech supply?",
     // + the catalogue (data/products.js: each product's partner and applications).
-    a: "NexEra PowerTech is an authorised distributor of TCL and Hithium energy storage in India. TCL supplies the BlueArk X1 for homes and the BlueArk X5, W10 and X10 for commercial and industrial sites. Hithium supplies the ∞Power 1022 kWh Cabinet and the ∞Power 6.25 MWh for larger and utility-scale projects.",
+    a: "NexEra PowerTech is an authorised distributor of TCL and Hithium energy storage in India. TCL supplies the BlueArk X1 for homes and the BlueArk X5, W10 and TCL BlueArk X10 for commercial and industrial sites. Hithium supplies the ∞Power 1022 kWh Cabinet and the ∞Power 6.25 MWh for larger and utility-scale projects.",
     // `links` only turn words of the answer into links (FaqList).
     links: [
       { text: "BlueArk X1", to: "/products/tcl-blueark-x1" },
-      { text: "X10", to: "/products/tcl-blueark-x10" },
+      { text: "TCL BlueArk X10", to: "/products/tcl-blueark-x10" },
       { text: "∞Power 1022 kWh Cabinet", to: "/products/hithium-power-cabinet-1022" },
     ],
   },

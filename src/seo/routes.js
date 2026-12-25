@@ -76,6 +76,9 @@ export const ORGANIZATION = {
   logo: "/nexera-logo.svg",
   // The business's own profiles (schema sameAs): the Google Business Profile; LinkedIn to follow.
   sameAs: [GBP_URL],
+  // Where the business serves, and its co-founders as named on the About page (src/pages/About.jsx, LEADERS).
+  areaServed: "India",
+  founders: ["Ankit Jain", "Narendra", "Siddhant S Patil"],
 };
 
 /** 1200x630 share image (public/og-default.jpg): the NEXERA wordmark and the official TCL and Hithium units on the dark green (scripts/share-images.py). */

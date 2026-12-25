@@ -167,6 +167,8 @@ const organization = {
       }
     : {}),
   ...(ORGANIZATION.sameAs?.length ? { sameAs: ORGANIZATION.sameAs } : {}),
+  areaServed: ORGANIZATION.areaServed,
+  founder: ORGANIZATION.founders.map((name) => ({ "@type": "Person", name })),
 };
 // The homepage, the contact page and the Bengaluru page: the same node is also the LocalBusiness (same names, address and
 // phone as on every page, plus the opening hours).
@@ -232,13 +234,16 @@ function graphFor(r) {
   } else {
     nodes.push(breadcrumbs(r.crumbs ? [home, ...r.crumbs] : r.product ? [home, productsRoute, r] : [home, r]));
   }
-  // A route with a `modified` date (routes.js): a WebPage node carrying dateModified.
+  // A route with a `modified` date (routes.js): a WebPage node carrying dateModified, the page's meta
+  // description and its share image.
   if (r.modified) {
     nodes.push({
       "@type": "WebPage",
       "@id": `${r.canonical}#webpage`,
       url: r.canonical,
       name: r.title,
+      description: r.description,
+      primaryImageOfPage: { "@type": "ImageObject", url: SITE_URL + r.ogImage },
       dateModified: r.modified,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": ORG_ID },

@@ -127,8 +127,8 @@ const PAGES = {
       {
         q: "How is the TCL BlueArk X10 different from the TCL BlueArk W10?",
         // X10: p.1–2 (PV input, built-in ATS, < 20 ms, black start). W10: its catalogue entry (no PV input; expandable to 6.3 MWh).
-        a: "Both are 125 kW / 261 kWh. The X10 is a hybrid: it takes PV input (up to 250 kWp at 1500 V, with up to 8 MPPTs) and a diesel generator through a built-in ATS, switches between grid-tied and off-grid in under 20 ms, and supports black start. The W10 has no PV input; it is expandable to 6.3 MWh.",
-        links: [{ text: "W10", to: "/products/tcl-blueark-w10" }],
+        a: "Both are 125 kW / 261 kWh. The X10 is a hybrid: it takes PV input (up to 250 kWp at 1500 V, with up to 8 MPPTs) and a diesel generator through a built-in ATS, switches between grid-tied and off-grid in under 20 ms, and supports black start. The TCL BlueArk W10 has no PV input; it is expandable to 6.3 MWh.",
+        links: [{ text: "TCL BlueArk W10", to: "/products/tcl-blueark-w10" }],
       },
     ],
     // p.2 Battery type LiFePO4; cooling method

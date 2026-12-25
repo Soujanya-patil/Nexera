@@ -62,24 +62,28 @@ const PARTNERS = [
 const SYSTEMS = [
   {
     title: "Solar + Grid",
+    ask: "Ask about Solar + Grid",
     lead: "For homes focused on reducing electricity bills.",
     copy: "Solar PV generates electricity during the day and the grid supplies power when required.",
     ideal: "Homes with predictable daytime consumption.",
   },
   {
     title: "Solar + Battery",
+    ask: "Ask about Solar + Battery",
     lead: "For greater solar self-consumption.",
     copy: "Store excess daytime solar and use it when your home needs it.",
     ideal: "Homes with significant evening and night-time consumption.",
   },
   {
     title: "Solar + Battery + Backup",
+    ask: "Ask about Battery + Backup",
     lead: "For energy independence and backup.",
     copy: "Solar generates. Battery stores. The system automatically supports selected loads during grid outages.",
     ideal: "Premium homes, villas and locations where reliable backup is important.",
   },
   {
     title: "Complete Smart Home Energy",
+    ask: "Ask about a Smart Home",
     lead: "Solar + Battery + EV + Intelligent Energy Management.",
     copy: "Bring your home's energy ecosystem together: solar generation, battery storage, EV charging and household consumption working together through an intelligent energy-management platform.",
   },
@@ -342,7 +346,7 @@ function HomeSystems() {
                 </p>
               )}
               <ArrowLink to="/contact?intent=residential" className="mt-auto self-start pt-6">
-                Learn More
+                {s.ask}
               </ArrowLink>
             </article>
           );
