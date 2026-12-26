@@ -21,7 +21,14 @@
  *    else → sales@).
  *  - `source` (optional): "full" (the default, a full enquiry form), "quick" (the call-back widget:
  *    name, mobile, state and interest) or "partner" (the Become a Partner form), each with its own
- *    subject and source line.
+ *    subject and source line; or "lp" (the Google Ads landing pages under /lp/, added 2026-12-10): `lp`
+ *    names the page (LP_PAGES, which also sets the interest), email and state are required as the
+ *    page's forms require them (lp_rules(): /lp/form-rules.json, written by the landing-page build from
+ *    its site.config.js FORM_RULES; both required if that file can't be read). City is optional on lp,
+ *    and any supplied value is validated and sent. Landing enquiries have their own rate-limit
+ *    counter (not shared with the site's forms), and `tracking` (UTMs, gclid, page URL) is passed on to
+ *    the email and to Zoho (api/zoho-lp-fields.php maps them to webform fields). The other form types
+ *    are unchanged.
  *  - `state` (required on every form): one of the 36 values in api/indian-states.json (written by the
  *    build from src/data/indianStates.json — the Zoho webform's "State (HQ)" picklist). A request
  *    without the key at all (a page loaded before State was added) is still accepted.
@@ -69,7 +76,31 @@ const QUICK_INTERESTS = [
 // An optional field left empty, as the email shows it.
 const NOT_GIVEN = "Not given";
 const STATE_MESSAGE = "Please choose your state or union territory.";
-const SOURCES = ["full", "quick", "partner"];
+const SOURCES = ["full", "quick", "partner", "lp"];
+// The landing pages (source "lp"): the `lp` value -> the page's name (Zoho: "Google Ads LP: <name>") and the
+// interest it stands for (Hospitals has none of its own: C&I).
+const LP_PAGES = [
+    "commercial-industrial" => ["name" => "C&I", "interest" => "ci"],
+    "residential" => ["name" => "Residential", "interest" => "home"],
+    "utility" => ["name" => "Utility", "interest" => "utility"],
+    "hospitals" => ["name" => "Hospitals", "interest" => "ci"],
+];
+// The landing pages' tracking values (source "lp" only) and their longest kept length.
+const LP_TRACKING = ["utm_source" => 100, "utm_medium" => 100, "utm_campaign" => 150, "gclid" => 200, "page_url" => 500];
+/**
+ * Whether a landing page's forms require email and state: <web root>/lp/form-rules.json (the landing-page
+ * build writes it from its site.config.js FORM_RULES: { "<page>": { "REQUIRE_EMAIL": bool, "REQUIRE_STATE":
+ * bool } }). Missing file, page or value: required (the stricter rule).
+ */
+function lp_rules(string $page): array {
+    static $all = null;
+    if ($all === null) {
+        $all = @json_decode((string) @file_get_contents(dirname(__DIR__) . DIRECTORY_SEPARATOR . "lp" . DIRECTORY_SEPARATOR . "form-rules.json"), true);
+        if (!is_array($all)) $all = [];
+    }
+    $r = isset($all[$page]) && is_array($all[$page]) ? $all[$page] : [];
+    return ["email" => ($r["REQUIRE_EMAIL"] ?? true) !== false, "state" => ($r["REQUIRE_STATE"] ?? true) !== false];
+}
 // The field rules (as in src/lib/enquiry.js): length limits, minimum lengths and letters.
 const LIMITS = ["name" => 60, "mobile" => 20, "email" => 160, "company" => 100, "city" => 80, "requirement" => 100, "message" => 1000, "page" => 200];
 const MIN_LEN = ["name" => 2, "company" => 2, "city" => 2, "requirement" => 2, "message" => 10];
@@ -215,6 +246,22 @@ $honeypot = $text("website");
 $source = $text("source") !== "" ? $text("source") : "full";
 $startedAt = isset($in["startedAt"]) && is_numeric($in["startedAt"]) ? (float) $in["startedAt"] : 0;
 $sentAt = isset($in["sentAt"]) && is_numeric($in["sentAt"]) ? (float) $in["sentAt"] : 0;
+// The landing pages only: which page (it sets the interest) and the tracking values (single-line, cut to
+// their length; anything else in `tracking` is ignored).
+$lp = null;
+$tracking = [];
+$lpRequire = ["email" => false, "state" => false]; // the site's own forms: as before
+if ($source === "lp") {
+    $lp = LP_PAGES[$text("lp")] ?? null;
+    $lpRequire = lp_rules($text("lp"));
+    if ($lp !== null) $interest = $lp["interest"];
+    if (isset($in["tracking"]) && is_array($in["tracking"])) {
+        foreach (LP_TRACKING as $k => $max) {
+            $v = isset($in["tracking"][$k]) && is_scalar($in["tracking"][$k]) ? tidy(header_safe((string) $in["tracking"][$k])) : "";
+            if ($v !== "") $tracking[$k] = function_exists("mb_substr") ? mb_substr($v, 0, $max, "UTF-8") : substr($v, 0, $max);
+        }
+    }
+}
 
 // Spam: honeypot and minimum fill time.
 if ($honeypot !== "") respond(400, ["ok" => false, "error" => "rejected"]);
@@ -226,20 +273,21 @@ if ($startedAt <= 0 || $sentAt <= 0 || $elapsed < MIN_FILL_MS || $elapsed > 8640
 // Validation: { field: message }, the forms' own messages.
 $errors = [];
 $partner = $source === "partner";
-$required = ["name" => true, "mobile" => !$partner, "email" => $partner, "company" => $partner || $interest === "oem", "city" => $partner];
+$required = ["name" => true, "mobile" => !$partner, "email" => $partner || $lpRequire["email"], "company" => $partner || $interest === "oem", "city" => $partner];
 foreach (["name", "company", "email", "mobile", "city", "requirement", "message"] as $k) {
     $v = (string) ${$k};
     if ($v === "" ? !empty($required[$k]) : !valid_field($k, $v)) $errors[$k] = MESSAGES[$k];
 }
 if (!array_key_exists($interest, INTERESTS)) $errors["interest"] = MESSAGES["interest"];
 // State: one of the list. (If the list file were ever missing, any short plain name is accepted rather
-// than turning every enquiry away.)
-if ($hasState) {
+// than turning every enquiry away.) A landing page that requires it: checked even when not sent.
+if ($hasState || $lpRequire["state"]) {
     $states = state_list();
     $okState = $states !== null ? in_array($state, $states, true) : ($state !== "" && len($state) <= 60 && preg_match("/^[\\p{L} .'-]+$/u", $state));
     if (!$okState) $errors["state"] = STATE_MESSAGE;
 }
 if (!in_array($source, SOURCES, true)) $errors["source"] = "Please reload the page and try again.";
+if ($source === "lp" && $lp === null) $errors["lp"] = "Please reload the page and try again.";
 if (len($page) > LIMITS["page"]) $errors["page"] = "Please reload the page and try again.";
 // Extra context from a form (product, site, proposal …): short string values only.
 $details = [];
@@ -277,7 +325,8 @@ function rate_dir(): ?string {
 $dir = rate_dir();
 if ($dir === null) respond(503, ["ok" => false, "error" => "unavailable"]);
 $ip = $_SERVER["REMOTE_ADDR"] ?? "unknown";
-$file = $dir . DIRECTORY_SEPARATOR . hash("sha256", "nexera|" . $ip) . ".json";
+// The landing pages count on their own (a separate file per IP), so they never use up the site forms' 5.
+$file = $dir . DIRECTORY_SEPARATOR . hash("sha256", ($source === "lp" ? "nexera-lp|" : "nexera|") . $ip) . ".json";
 $now = time();
 $fh = @fopen($file, "c+");
 if (!$fh) respond(503, ["ok" => false, "error" => "unavailable"]);
@@ -301,10 +350,12 @@ fclose($fh);
 $when = (new DateTime("now", new DateTimeZone("Asia/Kolkata")))->format("d M Y, H:i") . " IST";
 $quick = $source === "quick";
 $label = $quick ? (QUICK_INTERESTS[$interest] ?? INTERESTS[$interest]) : INTERESTS[$interest];
-$kind = $quick ? "Call-back request" : ($partner ? "Partner enquiry" : "New website enquiry");
+$isLp = $lp !== null;
+$kind = $quick ? "Call-back request" : ($partner ? "Partner enquiry" : ($isLp ? "Landing page enquiry (" . $lp["name"] . ")" : "New website enquiry"));
 $lines = [
     ...($quick ? ["Source: Homepage quick call-back strip", ""] : []),
     ...($partner ? ["Source: Become a Partner form", ""] : []),
+    ...($isLp ? ["Source: Google Ads LP: " . $lp["name"], ""] : []),
     $kind,
     "",
     // The form's fields, in the form's order; an optional one left empty says so.
@@ -312,22 +363,26 @@ $lines = [
     "Mobile:        " . ($mobile !== "" ? $mobile : NOT_GIVEN),
     "Email:         " . ($email !== "" ? $email : NOT_GIVEN),
     "Company:       " . ($company !== "" ? $company : NOT_GIVEN),
-    "City:          " . ($city !== "" ? $city : NOT_GIVEN),
+    ...(!$isLp || $city !== "" ? ["City:          " . ($city !== "" ? $city : NOT_GIVEN)] : []),
     ...($hasState ? ["State:         $state"] : []),
     "Interested in: $label",
-    ...($quick ? [] : [($partner ? "Requirement:   " : "Project size:  ") . ($requirement !== "" ? $requirement : NOT_GIVEN)]),
+    ...($quick || ($isLp && $requirement === "") ? [] : [($partner ? "Requirement:   " : "Project size:  ") . ($requirement !== "" ? $requirement : NOT_GIVEN)]),
     $message !== "" ? "Message:" : "Message:       " . NOT_GIVEN,
 ];
 if ($message !== "") $lines[] = $message;
 // Context the form adds (the enquiry kind, a product, the Solutions topics …).
 if ($details) $lines[] = "";
 foreach ($details as $k => $v) $lines[] = str_pad(ucfirst(str_replace("_", " ", $k)) . ":", 15) . $v;
+// The landing pages' tracking values (UTMs, gclid, the full page URL).
+if ($tracking) $lines[] = "";
+$trackLabels = ["utm_source" => "UTM source:", "utm_medium" => "UTM medium:", "utm_campaign" => "UTM campaign:", "gclid" => "gclid:", "page_url" => "Page URL:"];
+foreach ($tracking as $k => $v) $lines[] = str_pad($trackLabels[$k], 15) . $v;
 array_push($lines, "", "Page:          " . ($page !== "" ? $page : "—"), "Received:      $when");
 $body = implode("\n", $lines) . "\n";
 
 $subject = "=?UTF-8?B?" . base64_encode(header_safe("$kind: $label – $name")) . "?=";
 $headers = [
-    "From: NEXERA website <" . NEXERA_FROM . ">",
+    "From: NexEra PowerTech website <" . NEXERA_FROM . ">",
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: 8bit",
@@ -367,6 +422,8 @@ try {
         "message" => $message,
         "details" => $details,
         "page" => $page,
+        "lp" => $isLp ? $lp["name"] : "",
+        "tracking" => $tracking,
         "host" => header_safe($_SERVER["HTTP_HOST"] ?? ""),
         "received" => $when,
         "to" => $to,

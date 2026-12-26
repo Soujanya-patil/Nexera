@@ -123,6 +123,7 @@ function nexera_zoho_transport(string $url): ?string {
 
 /** Which form an enquiry came from, as Zoho sees it (first line of the Description). */
 function nexera_zoho_form(array $e): string {
+    if ($e["source"] === "lp") return "Google Ads LP: " . ($e["lp"] ?? "");
     if ($e["source"] === "quick") return "Website – Call-back";
     if ($e["source"] === "partner") return "Website – Partner form";
     if (($e["details"]["enquiry"] ?? "") === "Datasheet request") return "Website – Datasheet request";
@@ -138,6 +139,34 @@ function nexera_zoho_mobile(string $m): string {
 
 function nexera_zoho_cut(string $s, int $max): string {
     return function_exists("mb_substr") ? mb_substr($s, 0, $max, "UTF-8") : substr($s, 0, $max);
+}
+
+/**
+ * A landing-page value as Zoho gets it: plain text (HTML tags and control characters removed, spaces
+ * collapsed), trimmed, at most $max characters.
+ */
+function nexera_zoho_plain(string $v, int $max = 255): string {
+    $v = strip_tags($v);
+    $v = preg_replace('/[\x00-\x1F\x7F]+/u', " ", $v) ?? "";
+    $v = trim(preg_replace('/\s+/u', " ", $v) ?? "");
+    return nexera_zoho_cut($v, $max);
+}
+
+/**
+ * The landing pages' extra values and the webform field each goes to (api/zoho-lp-fields.php): a code
+ * (e.g. "LEADCF21") or "" (no webform field yet: the value goes into the Description). A code that isn't a
+ * plain field name is treated as "".
+ */
+function nexera_zoho_lp_fields(): array {
+    $keys = ["landing_page", "lead_source_detail", "utm_source", "utm_medium", "utm_campaign", "business_entity", "gclid", "page_url"];
+    $file = __DIR__ . DIRECTORY_SEPARATOR . "zoho-lp-fields.php";
+    $map = is_file($file) ? include $file : [];
+    $out = [];
+    foreach ($keys as $k) {
+        $code = is_array($map) && isset($map[$k]) && is_string($map[$k]) ? trim($map[$k]) : "";
+        $out[$k] = preg_match('/^[A-Za-z][A-Za-z0-9_ -]{0,59}$/', $code) ? $code : "";
+    }
+    return $out;
 }
 
 /**
@@ -161,11 +190,45 @@ function nexera_zoho_fields(array $cfg, array $e): array {
     // Description: which form, then everything the webform has no field for.
     $lines = [($cfg["test"] ? "TEST – " : "") . "Form: $form"];
     $lines[] = "Interested in: " . $e["interest"];
-    if ($e["source"] !== "quick") $lines[] = ($partner ? "Expected requirement: " : "Project size: ") . ($e["requirement"] !== "" ? $e["requirement"] : "Not given");
-    if ($partner && $e["city"] !== "") $lines[] = "Location: " . $e["city"];
+    // (A landing page without a project size: no line; as its email.)
+    if ($e["source"] !== "quick" && !($e["source"] === "lp" && $e["requirement"] === "")) $lines[] = ($partner ? "Expected requirement: " : "Project size: ") . ($e["requirement"] !== "" ? $e["requirement"] : "Not given");
+    if (($partner || $e["source"] === "lp") && $e["city"] !== "") $lines[] = "Location: " . $e["city"];
     foreach ($details as $k => $v) $lines[] = ucfirst(str_replace("_", " ", (string) $k)) . ": " . $v;
     if ($e["message"] !== "") array_push($lines, "Message:", $e["message"]);
     $page = (string) ($e["page"] ?? "");
+    // The landing pages: their extra values go to their webform field where the map names one, otherwise into
+    // the Description (as the site forms' page and UTMs do). The page path is not repeated (page_url has it).
+    $lpFields = [];
+    if ($e["source"] === "lp") {
+        $t = is_array($e["tracking"] ?? null) ? $e["tracking"] : [];
+        $lpName = (string) ($e["lp"] ?? "");
+        $values = [
+            "landing_page" => $lpName,
+            "lead_source_detail" => "Google Ads LP: " . $lpName,
+            "utm_source" => (string) ($t["utm_source"] ?? ""),
+            "utm_medium" => (string) ($t["utm_medium"] ?? ""),
+            "utm_campaign" => (string) ($t["utm_campaign"] ?? ""),
+            "business_entity" => "Nexera", // mandatory on the webform: always exactly this, on every landing-page lead
+            "gclid" => (string) ($t["gclid"] ?? ""),
+            "page_url" => (string) ($t["page_url"] ?? ""),
+        ];
+        $labels = ["landing_page" => "Landing page", "lead_source_detail" => "Lead source detail", "business_entity" => "Business entity", "gclid" => "gclid", "page_url" => "Page"];
+        $map = nexera_zoho_lp_fields();
+        $utm = [];
+        foreach ($values as $k => $v) {
+            $v = nexera_zoho_plain($v, 500);
+            if ($v === "") continue;
+            if ($map[$k] !== "") {
+                $lpFields[$map[$k]] = nexera_zoho_plain($v, 255);
+            } elseif (str_starts_with($k, "utm_")) {
+                $utm[] = "$k=$v";
+            } else {
+                $lines[] = $labels[$k] . ": " . $v;
+            }
+        }
+        if ($utm) $lines[] = "UTM: " . implode(", ", $utm);
+        $page = "";
+    }
     if ($page !== "") {
         $lines[] = "Page: " . ($e["host"] !== "" ? "https://" . $e["host"] : "") . $page;
         parse_str((string) (parse_url("http://x" . $page, PHP_URL_QUERY) ?? ""), $q);
@@ -180,8 +243,10 @@ function nexera_zoho_fields(array $cfg, array $e): array {
     $product = (string) ($details["product"] ?? "");
     $brand = preg_match('/^\s*TCL\b/i', $product) ? "TCL" : (preg_match('/^\s*Hithium\b/i', $product) ? "Hithium" : "");
     // Customer Type (webform picklist EPC Company / Solar Installer or Integrator / Channel Partner): the
-    // partner form's company type only where it means the same ("EPC").
+    // partner form's company type only where it means the same ("EPC"); the Residential landing page's
+    // "I am a: Installer".
     $customer = $partner && ($details["company_type"] ?? "") === "EPC" ? "EPC Company" : "";
+    if ($e["source"] === "lp" && ($details["i_am_a"] ?? "") === "Installer") $customer = "Solar Installer or Integrator";
 
     $f = [
         "Company" => $e["company"] !== "" ? $e["company"] : "Not given",
@@ -197,6 +262,8 @@ function nexera_zoho_fields(array $cfg, array $e): array {
         "Description" => implode("\n", $lines),
     ];
     foreach (ZOHO_MAX as $k => $max) $f[$k] = nexera_zoho_cut($f[$k], $max);
+    // The landing pages' mapped fields (never over the fields above: Lead Source stays the config's "Website").
+    foreach ($lpFields as $k => $v) if (!array_key_exists($k, $f)) $f[$k] = $v;
     return array_filter($f, fn($v) => $v !== "");
 }
 
@@ -323,7 +390,7 @@ function nexera_zoho_alert(array $entry, string $why): void {
         ($entry["queued"] ?? false) ? "The website keeps trying for up to " . ZOHO_KEEP_DAYS . " days." : "It could not be queued for another try.",
     ]) . "\n";
     $subject = "=?UTF-8?B?" . base64_encode("Zoho CRM: a website enquiry could not be added – " . preg_replace('/[\x00-\x1F\x7F]+/', " ", $name)) . "?=";
-    $headers = ["From: NEXERA website <$from>", "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: 8bit"];
+    $headers = ["From: NexEra PowerTech website <$from>", "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: 8bit"];
     @mail($to, $subject, $body, implode("\r\n", $headers), "-f" . $from);
 }
 
